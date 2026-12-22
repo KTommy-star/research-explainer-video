@@ -1,0 +1,158 @@
+{
+  "act": 2,
+  "title": "46–84s · 04 / DESIGN QUESTION",
+  "style_lock": "v1:3a26ef81410a5ce0",
+  "scenes": [
+    {
+      "id": "s07",
+      "type": "fork",
+      "start": 46.0,
+      "end": 56.0,
+      "mode": "dark",
+      "trans": "flash",
+      "chapter": "04 / DESIGN QUESTION",
+      "eyebrow": "04 / DESIGN QUESTION",
+      "title": [
+        {
+          "t": "Thicker pouch."
+        }
+      ],
+      "subtitle": [
+        {
+          "t": "Does the thicker pouch bend better?",
+          "s": "serif-i c-mint"
+        }
+      ],
+      "startLabel": "Same lamp · same limb",
+      "branches": [
+        {
+          "label": "Thick pouch",
+          "sub": "8.5 mm expansion",
+          "color": "amber"
+        },
+        {
+          "label": "Flat pouch",
+          "sub": "1.91 °/kJ efficiency",
+          "color": "mint"
+        }
+      ],
+      "drawAt": 1.3,
+      "caption": "Thick: 0.4 mL vs 0.2 mL — spacer and fill both change.",
+      "captionAt": 5.0
+    },
+    {
+      "id": "s08",
+      "type": "chart",
+      "start": 56.0,
+      "end": 70.0,
+      "mode": "light",
+      "trans": "curtain",
+      "chapter": "05 / GEOMETRY",
+      "eyebrow": "FIG. 4 & TABLE II",
+      "claimId": "C3",
+      "title": [
+        {
+          "t": "Does a thicker pouch\nexpand more?"
+        }
+      ],
+      "meta": [
+        "Reported values · same 100 W lamp at 10 cm",
+        "Fig. 4 curves N = 2 · 0.4 mL vs 0.2 mL",
+        "Efficiency: Table II (thick 1.875 → 1.88); flat slightly higher at 1.91"
+      ],
+      "headers": [
+        "Geometry",
+        "Peak expansion (mm)",
+        "Efficiency (°/kJ)"
+      ],
+      "rows": [
+        {
+          "key": "T",
+          "label": "Thick pouch (2 mm spacer)",
+          "sub": "0.4 mL HFE-71DE",
+          "steps": 8.5,
+          "passes": 1.88,
+          "decimals": 1,
+          "passDecimals": 2,
+          "color": "gold",
+          "at": 1.8
+        },
+        {
+          "key": "F",
+          "label": "Flat pouch (no spacer)",
+          "sub": "0.2 mL HFE-71DE",
+          "steps": 5.8,
+          "passes": 1.91,
+          "decimals": 1,
+          "passDecimals": 2,
+          "color": "green",
+          "at": 6.2
+        }
+      ],
+      "scaleMax": 10,
+      "delta": {
+        "at": 9.2,
+        "label": "Reported thick − flat",
+        "values": [
+          "+2.7 mm",
+          "−0.035 °/kJ"
+        ]
+      }
+    },
+    {
+      "id": "s09",
+      "type": "chart",
+      "start": 70.0,
+      "end": 84.0,
+      "mode": "light",
+      "trans": "flash",
+      "chapter": "06 / WATER TEST",
+      "eyebrow": "FIG. 6 & TABLE III",
+      "claimId": "C5",
+      "title": [
+        {
+          "t": "Which water\nbends the limb?"
+        }
+      ],
+      "meta": [
+        "Partially submerged · thick pouch",
+        "Normal 25 °C vs warm 55 °C (kettle-preheated)"
+      ],
+      "headers": [
+        "Water condition",
+        "Peak joint angle (°)",
+        "Input energy (kJ)"
+      ],
+      "rows": [
+        {
+          "key": "N",
+          "label": "Normal water (25 °C)",
+          "sub": "600 s of lamp heating",
+          "steps": 33,
+          "passes": 60,
+          "color": "gold",
+          "at": 3.6
+        },
+        {
+          "key": "W",
+          "label": "Warm water (55 °C)",
+          "sub": "345 s · kettle 48 s / 14.4 kJ",
+          "steps": 90,
+          "passes": 48.9,
+          "passDecimals": 1,
+          "color": "green",
+          "at": 6.4
+        }
+      ],
+      "scaleMax": 100,
+      "delta": {
+        "at": 11.2,
+        "label": "Warm minus normal",
+        "values": [
+          "+57°",
+          "−11.1 kJ"
+        ]
+      }
+    }
+  ]
+}

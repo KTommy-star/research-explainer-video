@@ -1,0 +1,1087 @@
+{
+  "schema": "readme-inventory/1.0",
+  "sha256_raw": "af290573a81c89fac2a730784e1f0935af551118f51849337ac2e04f01224996",
+  "content_sha256": "25191fb6e30b72734fcb84a3754ee2a22943debdbbda8ac92328c3e4a208f121",
+  "stats": {
+    "lines": 246,
+    "blocks": 61,
+    "headings": 14,
+    "code_blocks": 5,
+    "links": 17,
+    "images": 12,
+    "inline_code": 115,
+    "numbers": 130
+  },
+  "blocks": [
+    {
+      "kind": "html",
+      "text": "research-explainer-video"
+    },
+    {
+      "kind": "html",
+      "text": "把一篇论文做成一支 2–3 分钟的科研宣传片：配色、母题、分镜、旁白、配乐都从论文自己长出来，交付前过五道闸。 Turn any research paper into a 2–3 minute research promo film — palette, motif, shots, narration and soundtrack derived from the paper itself, gated before delivery."
+    },
+    {
+      "kind": "html",
+      "text": "是什么 · 一条命令 · 流水线 · 镜头语法 · 闸门 · 快速开始 · 公开成片 · 长片 · 仓库结构"
+    },
+    {
+      "kind": "heading",
+      "text": "What it is · 这是什么"
+    },
+    {
+      "kind": "quote",
+      "text": "TL;DR — 给一篇论文（PDF 或 LaTeX 任一）+ 仓库 / README + 网站，运行 python tools/pipeline.py full --storyboard storyboard.json 即可出片：生成语音并自动排程 → 混音 → 四道预检 → 自动分块渲染 → 质量闸 → 接触表 / 评审包 / 海报。成片 1920×1080@60fps、H.264 High + AAC 立体声、−14 LUFS，时长 2:00–2:30（另有 90 / 60 / 30 s 剪辑版）。"
+    },
+    {
+      "kind": "paragraph",
+      "text": "research-explainer-video 是一个装在本地 Agent 里的独立 Skill。输入是一篇论文（PDF 或 LaTeX，给一个即可）、它的 README / 仓库 和 网站；输出是一支可直接发布的成片：1920×1080、60 fps、H.264 High + AAC 立体声，含真实论文页、真实数字、二维码、神经语音旁白、氛围垫与设计音效。"
+    },
+    {
+      "kind": "paragraph",
+      "text": "它的原则是借语法，不借身份。拆解参考片只为提炼通用语法：暗场讲概念、亮场摆论文证据的双模节奏，9 类镜头，5 类转场，以及声音与响度的刻度。至于配色、字体、母题、道具、品牌、章节词和文案，全部由这一篇论文自己的图、CSS 和机制推导（见 references/06、08）。引擎自带的是中性默认主题；参考片的任何身份信息（配色、文案、母题、片名）都不随本仓库分发。"
+    },
+    {
+      "kind": "table",
+      "text": "你给 | 引擎做什么 | 得到 论文 PDF 或 LaTeX（扫描件可 OCR） | 逐字抽取摘要、作者与单位、章节、图表标题；另挑出 60 条含数字的候选句子，以及 LaTeX 宏定义 | paper-digest.json / paper-digest.md README / 仓库（init_project.py --repo 一条参数全找到） | 读取站点配色、品牌词、数据文件与图版；生成起始主题与风格简报 | theme.extracted.json、style-brief.md 你的判断（references/04 的 P0–P4 提示词） | 证据台账 → 叙事结构 → 旁白 → 分镜 JSON → 母题素材 | evidence-ledger.json、script.md、storyboard.json、assets/"
+    },
+    {
+      "kind": "paragraph",
+      "text": "为什么同一份分镜总能出同一支片：分镜是一份 JSON，引擎（assets/template/）把它渲染成一条只由绝对时间 t 决定的 HTML 时间线（没有 CSS 过渡，没有依赖真实时钟的定时器），再由 Playwright 逐帧截图、ffmpeg 编码。没有随机性，所以分段并行渲染再拼接，也能和单次渲染逐帧对上。"
+    },
+    {
+      "kind": "heading",
+      "text": "One command · 一条命令"
+    },
+    {
+      "kind": "paragraph",
+      "text": "作者阶段写完 storyboard.json 后，一条命令走完全部流程并产出交付物："
+    },
+    {
+      "kind": "code",
+      "text": "python tools/pipeline.py full --storyboard <project>/storyboard.json # 依次执行：audio（TTS → 自动排程 → 混音） # → preflight（剧本 / 布局 / 语义 / 素材 四道预检） # → render（自动分块并行渲染 + 无损拼接） # → qa（0 FAIL 才放行） # → deliver（接触表 · 评审包 · 海报）",
+      "lang": "bash"
+    },
+    {
+      "kind": "html",
+      "text": "pipeline.py 也可以单跑某一站：audio | preflight | render | qa | deliver | doctor。长片加 --merge-acts，会先合并分段写好的各幕（含风格锁校验），再进入流水线。"
+    },
+    {
+      "kind": "heading",
+      "text": "The pipeline · 五站流水线"
+    },
+    {
+      "kind": "table",
+      "text": "站 | 做的事 | 用到的工具 01 audio | 神经语音合成（Edge TTS，每句可调语速 / 音调）。改过文案或语速的句子会自动重配（旁写 .json 记录）。然后按实测时长自动排每句起点：场景开始后 0.24 s 起句，下一转场预卷前至少留 0.20 s，句距 0.45 s；放不下就自动提高该句语速（最多 +20%）并只重配那一句。最后混入 4 和弦氛围垫与 9 类音效，测到 −14.0 LUFS。 | tts_edge.py · fit_narration.py · make_audio.py 02 preflight | 四道预检：剧本（词数 / 句长 / 问句比 / 语速 / 覆盖率）、布局（溢出 / 重叠 / 标题行数 / 缺图）、语义（数字溯源等）、素材（安全区 / 配色）。 | qa_script.py · qa_layout.py · qa_semantics.py · qa_art.py 03 render | 逐帧截图 → libx264 High。45 s 以内单次渲染；更长的片子自动切成每块约 35 s（最多 6 块，取场景边界并帧对齐）并行渲染，以流拷贝拼接，整片音频只混一次，最后校验帧数和时长。 | render.py --chunks N --jobs J 04 qa | 检查容器与编码、响度、帧扫描、逐镜运动、布局、语义、二维码解码。0 FAIL 才放行。 | qa.py --video out/final.mp4 05 deliver | 生成接触表、评审包（冷读问题 + 审计清单 + 签署块）和成片海报。 | snap.py · review_packet.py"
+    },
+    {
+      "kind": "heading",
+      "text": "Grammar · 镜头与转场"
+    },
+    {
+      "kind": "list",
+      "text": "9 类镜头：hero（可做两段式变体）· paper（真实论文页 + 统计数字）· chapter（母题或卡片 + 系列页签 + 节点链）· matrix · chart（柱形 + 差值）· gauge · fork · lanes · outro（二维码 / 页脚）。"
+    },
+    {
+      "kind": "list",
+      "text": "5 类转场：cut（硬切）· curtain（幕布，用于明暗切换）· flash（闪光，同场强调）· tunnel（隧道，全片只用一次，进入亮场证据章节时用）· whip（甩镜，同场章节之间用，可指定左右方向）。"
+    },
+    {
+      "kind": "list",
+      "text": "明暗各有分工：暗场讲概念、机制和实验装置；亮场放论文页、矩阵、图表、结果和片尾。时长大约 6:4。"
+    },
+    {
+      "kind": "list",
+      "text": "旁白刻度：350±25 词；每句不超过 16 词；整体语速 140–150 wpm；问句不超过 35%；口播和屏上文字的重叠不超过 4 个词。"
+    },
+    {
+      "kind": "list",
+      "text": "默认节奏：150 s ±10 s，15–17 个镜头，切点都落在整秒上；转场的时间包络见 references/01-video-anatomy.md 与 03-design-system.md。"
+    },
+    {
+      "kind": "heading",
+      "text": "Gates · 交付前的五道闸"
+    },
+    {
+      "kind": "table",
+      "text": "闸 | 检查什么 | 检查不了什么（如实说明） qa_script.py | 词数与时长是否匹配；单句超过 20 词判 FAIL；问句占比；整体语速与发音速率；静音段与覆盖率 | 修辞好坏、信息密度（交给评分表与冷读） qa_layout.py | 分镜格式；缺图、破图；标题超过 3 行；出框、裁切、重叠、文字溢出 | 审美与可读性（靠抽帧和人看） qa_semantics.py | 数字能否溯源到证据台账（带正负号）；乘式复算；图表方向绑定；派生差值来源与复算；条件词是否保留；素材出处是否逐字可查；口播与屏显是否照抄；讲稿数字是否与论文逐值一致。还可开启可选的种子素材指纹 / 配色 / 品牌词 / 旁白检查 | 语义等价但说错的句子、只换标签不换数值（交给第二模型或人） qa_art.py | 生成图的分辨率、文字区安全亮度比、主色是否贴近深色背景、是否混入异色 | 画面好不好看 qa.py --video | 以上全部 + 编码（H.264 High）、分辨率、帧率、色域标记、响度 / 真峰 / 动态范围、近黑帧、逐镜运动、二维码解码 | —"
+    },
+    {
+      "kind": "quote",
+      "text": "身份类检查是可选的，而且由数据驱动：仓库里的 seed_manifest.json 和 identity_blocklist.json 都是空模板。若要防止误用某支参考片的品牌词、配色、旁白或素材，把私有清单写进被 git 忽略的 *.local.json 文件即可。"
+    },
+    {
+      "kind": "heading",
+      "text": "Quickstart · 安装与使用"
+    },
+    {
+      "kind": "code",
+      "text": "# 0) 环境（需要 Google Chrome；imageio-ffmpeg 自带 libx264 的静态 ffmpeg；poppler 用于读 PDF 和渲染页面） python3 -m venv .venv && . .venv/bin/activate pip install playwright pillow numpy imageio-ffmpeg edge-tts jsonschema opencv-python-headless \"qrcode[pil]\" python assets/template/tools/doctor.py # 环境自检：16 项全过 # 1) 新建项目。有仓库时用 --repo 一条参数自动找到论文、README、站点和图；也可以显式指定 python assets/template/tools/init_project.py --dir ../paperx --short-name \"PaperX\" --repo ../PaperX-repo \\ --brand PX --brand-sub \"SHORT TAGLINE\" # 或： --tex paper/main.tex --readme README.md --site site/index.html --images figs/fig1.png # 2) 按 references/04 的 P0–P4 依次写好：证据台账 → 旁白 → 分镜（长片按 P3b 逐幕写）→ 母题素材 # 3) 运行流水线（下文 tools/ 指 assets/template/tools/） T=assets/template/tools python $T/pipeline.py full --storyboard ../paperx/storyboard.json # 或加 --out 指定输出位置 python $T/pipeline.py preflight --storyboard ../paperx/storyboard.json # 只跑四道预检 python $T/qa.py --storyboard ../paperx/storyboard.json --video ../paperx/out/final.mp4 --fps 60",
+      "lang": "bash"
+    },
+    {
+      "kind": "quote",
+      "text": "所有工具都通过 _workspace.py 在临时目录里为外部项目建立软链：Skill 目录保持只读，多头并行渲染互不干扰。*.wav 可由 tts_edge.py + make_audio.py 重新生成，所以没有入库。"
+    },
+    {
+      "kind": "heading",
+      "text": "Skill 入口文件"
+    },
+    {
+      "kind": "table",
+      "text": "文件 | 内容 SKILL.md | 入口：13 条硬规则、工作流 0–9 步、分镜字段速查、文件清单 references/01–10 | ① 参考语法笔记 ② 材料到故事的 7 种结构 ③ 设计系统 ④ 提示词 P0–P7 ⑤ 流水线与 QA ⑥ 风格方向 ⑦ 剧本评分表 ⑧ 任意论文的语义理解 ⑨ 冷读与审计协议 ⑩ 长片分段生产 assets/storyboard.schema.json | 分镜 JSON 的格式定义（镜头、转场、主题、音频、字体） assets/template/ | 引擎（index.html、engine.css、engine.js）、18 个工具脚本、字体、中性 starter demo、模板回归夹具、空的身份守卫模板 examples/ | 公开示例：第三方公开论文的 150 s 成片项目 + 合成的 starter demo assets/editorial/ | README 插图（浅色 / 深色各一套）"
+    },
+    {
+      "kind": "heading",
+      "text": "Examples · 公开成片"
+    },
+    {
+      "kind": "table",
+      "text": "成片 | 论文 / 输入 | 时长 · 镜头 | 结果 SoftLimb 150 s · mp4 | 第三方公开论文 arXiv:2612.25893（金泽大学，软体机械臂相变驱动；只给 1 个 PDF，与作者无关） | 150 s · 15 镜 · 30 句 | 自动切 5 块 3 路并行，179.9 s 渲完（单次需 350 s）；qa.py 0 FAIL · 1 WARN · 23 PASS；分段与单次渲染逐帧一致；日志见 qa/pipeline_full_chunked.log Starter demo 21 s · mp4 | 合成的中性示例（虚构内容；不用任何图片素材，只用内置母题 flow / stack / branch 和默认主题） | 21 s · 4 镜 · 4 句 | 一条命令 53 s 渲完；qa.py 0 FAIL · 0 WARN · 23 PASS（−14.0 LUFS，H.264 High 1080p60，二维码指向本仓库）；日志见 qa/qa.log"
+    },
+    {
+      "kind": "paragraph",
+      "text": "下图为 SoftLimb 成片第 2.6 s 的画面："
+    },
+    {
+      "kind": "quote",
+      "text": "SoftLimb 示例引用的论文 PDF、图版与页图不随仓库分发，audio/*.wav 可以用 tts_edge.py + make_audio.py 重新生成。"
+    },
+    {
+      "kind": "heading",
+      "text": "Long films · 长片：分段写作 + 风格锁 + 分块渲染"
+    },
+    {
+      "kind": "paragraph",
+      "text": "150 s 一次写 15 个镜头容易前后走样。这里把「分段」放在两个层面，但全程只有一个风格源、一条时间线："
+    },
+    {
+      "kind": "code",
+      "text": "T=assets/template/tools python $T/acts.py split --storyboard storyboard.json --n 4 --out-dir acts # 拆成 4 幕，生成 meta.json（每幕带 style_lock） python $T/acts.py lock --meta acts/meta.json # 查看当前风格锁 python $T/acts.py merge --meta acts/meta.json --acts acts/act*.json --out storyboard.json # 校验后合并回分镜 python $T/pipeline.py full --storyboard storyboard.json --merge-acts # 先合并，再走全流程（自动分块）",
+      "lang": "bash"
+    },
+    {
+      "kind": "list",
+      "text": "写作分段（acts）：风格相关的字段只放在 meta.json（主题、字体、品牌、素材表、音频风格）。每一幕只写场景，并带上 style_lock（上述字段的哈希值）。merge 会拒绝风格锁不一致、幕间空隙或重叠、重复 id、夹带 meta 以及格式错误。SoftLimb 的 15 镜拆成 4 幕再合回，与原分镜 JSON 完全一致；10 项破坏测试全部被拒绝。"
+    },
+    {
+      "kind": "list",
+      "text": "渲染分段（chunks）：每一帧只由绝对时间决定（颗粒用绝对帧号、转场锚定场景边界、没有 CSS 过渡），每块用相同参数、以关键帧开头；流拷贝拼接后整片音频只混一次，并校验帧数。24 s 窗口用 4 块 3 并行是 31.5 s（单次 53.7 s，1.7×），150 s 全片 1.9×；与单次渲染的解码帧 MAE 为 0.000。"
+    },
+    {
+      "kind": "paragraph",
+      "text": "细节和故障处理见 references/10-segment-production.md。"
+    },
+    {
+      "kind": "heading",
+      "text": "Repository map · 仓库结构"
+    },
+    {
+      "kind": "code",
+      "text": "research-explainer-video/ ├── SKILL.md # Skill 入口（规则 · 工作流 · 字段速查） ├── references/ # 01–10 十本手册 ├── assets/ │ ├── storyboard.schema.json │ ├── template/ # 引擎 · fonts · tools/ (18) · 中性 starter demo · 空守卫模板 │ └── editorial/ # README 插图（浅色 / 深色各一套） ├── examples/ │ ├── starter-demo/ # 合成 starter demo 21 s（零素材 · 默认主题） │ └── softlimb-150s/ # 第三方公开论文 PDF-only 150 s（acts/ · qa/ · out/） ├── site/ # 介绍网站（GitHub Pages） ├── docs/ # README 体检与内容锁报告（readme-refit） └── .github/workflows/pages.yml",
+      "lang": ""
+    },
+    {
+      "kind": "paragraph",
+      "text": "assets/template/tools/ 里有 18 个脚本：pipeline · acts · render · tts_edge · fit_narration · make_audio · qa · qa_script · qa_layout · qa_semantics · qa_art · snap · review_packet · paper_digest · init_project · style_extract · doctor · _workspace。"
+    },
+    {
+      "kind": "heading",
+      "text": "Limits · 如实保留"
+    },
+    {
+      "kind": "list",
+      "text": "写什么旁白、选哪些数字、生成什么主视觉仍然要由作者或 Agent 完成。脚本负责辅助理解、排程、验证与交付，不能代替创作和事实判断。"
+    },
+    {
+      "kind": "list",
+      "text": "冷读目前用的是 LLM 代理（3 位独立读者），不是真人。第二模型审计和破坏测试能抓住结构性错误，语义等价说错仍需人看。"
+    },
+    {
+      "kind": "list",
+      "text": "公开的第三方 150 s 成片目前只有 1 部（SoftLimb）。Windows 和 Linux 未实测（只在 macOS + Chrome 159 上测过）。"
+    },
+    {
+      "kind": "list",
+      "text": "qa_script.py 的语速区间（整体 135–155、发音 155–195 wpm）是经验值，对 30–60 s 的短片偏严，只报 WARN。"
+    },
+    {
+      "kind": "list",
+      "text": "分块并行省的是实际等待时间（3 路并行时每块约 16–17 fps，单次约 27 fps），不省总 CPU。"
+    },
+    {
+      "kind": "list",
+      "text": "引擎自带的身份 / 种子守卫默认关闭（清单为空），需要时自己在 *.local.json 里配置。"
+    },
+    {
+      "kind": "heading",
+      "text": "Website · 介绍网站"
+    },
+    {
+      "kind": "list",
+      "text": "**** —— 由 site/index.html 通过 .github/workflows/pages.yml 发布到 gh-pages。要改站点，改 site/src/index.src.html，再运行 python3 site/src/build_site.py。"
+    },
+    {
+      "kind": "heading",
+      "text": "Citation & contributing · 引用与反馈"
+    },
+    {
+      "kind": "paragraph",
+      "text": "引用本仓库（GitHub 会渲染成 BibTeX）："
+    },
+    {
+      "kind": "code",
+      "text": "@misc{ktommy_star_research_explainer_video_2026, author = {KTommy-star}, title = {research-explainer-video: a dual-mode editorial research promo film skill (v3.7)}, year = {2026}, url = {https://github.com/KTommy-star/research-explainer-video} }",
+      "lang": "bibtex"
+    },
+    {
+      "kind": "list",
+      "text": "反馈、报错或想贡献一个公开论文示例，直接开 Issue 或 PR（检查清单在 CONTRIBUTING.md）。"
+    },
+    {
+      "kind": "list",
+      "text": "改 README 之前，先跑 docs/readme-baseline.json 的内容锁比对（说明见 docs/change-report.md）。改站点要重新构建，并在浅色 / 深色 / 390 宽下各看一眼。改工具后跑 python assets/template/tools/doctor.py 和 python assets/template/tools/pipeline.py preflight --storyboard assets/template/storyboard.demo.json --allow-reference-demo。"
+    },
+    {
+      "kind": "list",
+      "text": "相关项目：survey-repo-builder · readme-refit。"
+    },
+    {
+      "kind": "heading",
+      "text": "License & third-party material"
+    },
+    {
+      "kind": "list",
+      "text": "本仓库的代码、工具、文档与 Skill 文本以 MIT 发布（见 LICENSE）。"
+    },
+    {
+      "kind": "list",
+      "text": "examples/softlimb-150s/ 演示的是一篇第三方公开论文（arXiv:2612.25893）的解说片，仅作能力示例；论文原文、图版与页图的版权归原作者，相关原始文件未随仓库分发。"
+    },
+    {
+      "kind": "list",
+      "text": "examples/starter-demo/ 和 assets/template/storyboard.demo.json 里的文案与数字都是虚构样例，只用于演示模板。"
+    }
+  ],
+  "links": [
+    {
+      "url": "#examples--公开成片",
+      "text": "",
+      "count": 1
+    },
+    {
+      "url": "#gates--交付前的五道闸",
+      "text": "",
+      "count": 1
+    },
+    {
+      "url": "#grammar--镜头与转场",
+      "text": "",
+      "count": 1
+    },
+    {
+      "url": "#long-films--长片分段写作--风格锁--分块渲染",
+      "text": "",
+      "count": 1
+    },
+    {
+      "url": "#one-command--一条命令",
+      "text": "",
+      "count": 1
+    },
+    {
+      "url": "#quickstart--安装与使用",
+      "text": "",
+      "count": 1
+    },
+    {
+      "url": "#repository-map--仓库结构",
+      "text": "",
+      "count": 1
+    },
+    {
+      "url": "#the-pipeline--五站流水线",
+      "text": "",
+      "count": 1
+    },
+    {
+      "url": "#what-it-is--这是什么",
+      "text": "",
+      "count": 1
+    },
+    {
+      "url": "LICENSE",
+      "text": "`LICENSE`",
+      "count": 1
+    },
+    {
+      "url": "examples/softlimb-150s/out/README.md",
+      "text": "SoftLimb 150 s",
+      "count": 1
+    },
+    {
+      "url": "examples/softlimb-150s/out/softlimb_150s.mp4",
+      "text": "mp4",
+      "count": 1
+    },
+    {
+      "url": "examples/starter-demo/out/starter_demo_21s.mp4",
+      "text": "mp4",
+      "count": 1
+    },
+    {
+      "url": "examples/starter-demo/storyboard.json",
+      "text": "Starter demo 21 s",
+      "count": 1
+    },
+    {
+      "url": "https://github.com/KTommy-star/readme-refit",
+      "text": "readme-refit",
+      "count": 1
+    },
+    {
+      "url": "https://github.com/KTommy-star/research-explainer-video/issues",
+      "text": "Issue",
+      "count": 1
+    },
+    {
+      "url": "https://github.com/KTommy-star/survey-repo-builder",
+      "text": "survey-repo-builder",
+      "count": 1
+    }
+  ],
+  "images": [
+    {
+      "src": "assets/editorial/banner-dark.svg",
+      "alt": "",
+      "via": "source",
+      "count": 1
+    },
+    {
+      "src": "assets/editorial/banner.svg",
+      "alt": "一篇论文（PDF 或 TeX）经过一条 17 镜的暗/亮胶片时间线（带隧道、甩镜、幕布、闪光转场标记和 0–150 秒刻度），变成一支 1080p60 成片",
+      "via": "html",
+      "count": 1
+    },
+    {
+      "src": "assets/editorial/strip-dark.svg",
+      "alt": "",
+      "via": "source",
+      "count": 1
+    },
+    {
+      "src": "assets/editorial/strip.svg",
+      "alt": "五站流水线：01 音频、02 预检、03 渲染、04 质量闸、05 交付",
+      "via": "html",
+      "count": 1
+    },
+    {
+      "src": "assets/editorial/templates-dark.svg",
+      "alt": "",
+      "via": "source",
+      "count": 1
+    },
+    {
+      "src": "assets/editorial/templates.svg",
+      "alt": "九类镜头模板：hero、paper、chapter、matrix、chart、gauge、fork、lanes、outro，以及 tunnel、whip、curtain、flash 四种转场",
+      "via": "html",
+      "count": 1
+    },
+    {
+      "src": "examples/softlimb-150s/out/poster.jpg",
+      "alt": "SoftLimb 150 s 成片第 2.6 秒真实画面：拾取式软体机械臂原型在暖灯下抬起，暗场标题为 No pump. No motor. Just heat?",
+      "via": "html",
+      "count": 1
+    },
+    {
+      "src": "https://img.shields.io/badge/doctor-16%20PASS-b0413e?style=flat-square&labelColor=343B4F",
+      "alt": "doctor 16 PASS",
+      "via": "html",
+      "count": 1
+    },
+    {
+      "src": "https://img.shields.io/badge/license-MIT-b0622a?style=flat-square&labelColor=343B4F",
+      "alt": "license MIT",
+      "via": "html",
+      "count": 1
+    },
+    {
+      "src": "https://img.shields.io/badge/python-3.10%2B-2b6a5a?style=flat-square&labelColor=343B4F",
+      "alt": "python 3.10+",
+      "via": "html",
+      "count": 1
+    },
+    {
+      "src": "https://img.shields.io/badge/references-10%20·%20tools-18-4b5a78?style=flat-square&labelColor=343B4F",
+      "alt": "references 10 · tools 18",
+      "via": "html",
+      "count": 1
+    },
+    {
+      "src": "https://img.shields.io/badge/version-3.7-1f5f8b?style=flat-square&labelColor=343B4F",
+      "alt": "version 3.7",
+      "via": "html",
+      "count": 1
+    }
+  ],
+  "inline_code": [
+    {
+      "value": "*.local.json",
+      "count": 2
+    },
+    {
+      "value": "*.wav",
+      "count": 1
+    },
+    {
+      "value": "--merge-acts",
+      "count": 1
+    },
+    {
+      "value": ".github/workflows/pages.yml",
+      "count": 1
+    },
+    {
+      "value": ".json",
+      "count": 1
+    },
+    {
+      "value": "03-design-system.md",
+      "count": 1
+    },
+    {
+      "value": "08",
+      "count": 1
+    },
+    {
+      "value": "10",
+      "count": 1
+    },
+    {
+      "value": "CONTRIBUTING.md",
+      "count": 1
+    },
+    {
+      "value": "LICENSE",
+      "count": 1
+    },
+    {
+      "value": "SKILL.md",
+      "count": 1
+    },
+    {
+      "value": "_workspace",
+      "count": 1
+    },
+    {
+      "value": "_workspace.py",
+      "count": 1
+    },
+    {
+      "value": "acts",
+      "count": 1
+    },
+    {
+      "value": "assets/",
+      "count": 1
+    },
+    {
+      "value": "assets/editorial/",
+      "count": 1
+    },
+    {
+      "value": "assets/storyboard.schema.json",
+      "count": 1
+    },
+    {
+      "value": "assets/template/",
+      "count": 2
+    },
+    {
+      "value": "assets/template/storyboard.demo.json",
+      "count": 1
+    },
+    {
+      "value": "assets/template/tools/",
+      "count": 1
+    },
+    {
+      "value": "audio | preflight | render | qa | deliver | doctor",
+      "count": 1
+    },
+    {
+      "value": "audio/*.wav",
+      "count": 1
+    },
+    {
+      "value": "chapter",
+      "count": 1
+    },
+    {
+      "value": "chart",
+      "count": 1
+    },
+    {
+      "value": "curtain",
+      "count": 1
+    },
+    {
+      "value": "cut",
+      "count": 1
+    },
+    {
+      "value": "docs/change-report.md",
+      "count": 1
+    },
+    {
+      "value": "docs/readme-baseline.json",
+      "count": 1
+    },
+    {
+      "value": "doctor",
+      "count": 1
+    },
+    {
+      "value": "engine.css",
+      "count": 1
+    },
+    {
+      "value": "engine.js",
+      "count": 1
+    },
+    {
+      "value": "evidence-ledger.json",
+      "count": 1
+    },
+    {
+      "value": "examples/",
+      "count": 1
+    },
+    {
+      "value": "examples/softlimb-150s/",
+      "count": 1
+    },
+    {
+      "value": "examples/starter-demo/",
+      "count": 1
+    },
+    {
+      "value": "fit_narration",
+      "count": 1
+    },
+    {
+      "value": "fit_narration.py",
+      "count": 1
+    },
+    {
+      "value": "flash",
+      "count": 1
+    },
+    {
+      "value": "fork",
+      "count": 1
+    },
+    {
+      "value": "gauge",
+      "count": 1
+    },
+    {
+      "value": "gh-pages",
+      "count": 1
+    },
+    {
+      "value": "hero",
+      "count": 1
+    },
+    {
+      "value": "identity_blocklist.json",
+      "count": 1
+    },
+    {
+      "value": "index.html",
+      "count": 1
+    },
+    {
+      "value": "init_project",
+      "count": 1
+    },
+    {
+      "value": "init_project.py --repo",
+      "count": 1
+    },
+    {
+      "value": "lanes",
+      "count": 1
+    },
+    {
+      "value": "make_audio",
+      "count": 1
+    },
+    {
+      "value": "make_audio.py",
+      "count": 3
+    },
+    {
+      "value": "matrix",
+      "count": 1
+    },
+    {
+      "value": "merge",
+      "count": 1
+    },
+    {
+      "value": "meta.json",
+      "count": 1
+    },
+    {
+      "value": "outro",
+      "count": 1
+    },
+    {
+      "value": "paper",
+      "count": 1
+    },
+    {
+      "value": "paper-digest.json",
+      "count": 1
+    },
+    {
+      "value": "paper-digest.md",
+      "count": 1
+    },
+    {
+      "value": "paper_digest",
+      "count": 1
+    },
+    {
+      "value": "pipeline",
+      "count": 1
+    },
+    {
+      "value": "pipeline.py",
+      "count": 1
+    },
+    {
+      "value": "python assets/template/tools/doctor.py",
+      "count": 1
+    },
+    {
+      "value": "python assets/template/tools/pipeline.py preflight --storyboard assets/template/storyboard.demo.json --allow-reference-demo",
+      "count": 1
+    },
+    {
+      "value": "python tools/pipeline.py full --storyboard storyboard.json",
+      "count": 1
+    },
+    {
+      "value": "python3 site/src/build_site.py",
+      "count": 1
+    },
+    {
+      "value": "qa",
+      "count": 1
+    },
+    {
+      "value": "qa.py",
+      "count": 2
+    },
+    {
+      "value": "qa.py --video",
+      "count": 1
+    },
+    {
+      "value": "qa.py --video out/final.mp4",
+      "count": 1
+    },
+    {
+      "value": "qa/pipeline_full_chunked.log",
+      "count": 1
+    },
+    {
+      "value": "qa/qa.log",
+      "count": 1
+    },
+    {
+      "value": "qa_art",
+      "count": 1
+    },
+    {
+      "value": "qa_art.py",
+      "count": 2
+    },
+    {
+      "value": "qa_layout",
+      "count": 1
+    },
+    {
+      "value": "qa_layout.py",
+      "count": 2
+    },
+    {
+      "value": "qa_script",
+      "count": 1
+    },
+    {
+      "value": "qa_script.py",
+      "count": 3
+    },
+    {
+      "value": "qa_semantics",
+      "count": 1
+    },
+    {
+      "value": "qa_semantics.py",
+      "count": 2
+    },
+    {
+      "value": "references/01",
+      "count": 1
+    },
+    {
+      "value": "references/01-video-anatomy.md",
+      "count": 1
+    },
+    {
+      "value": "references/04",
+      "count": 1
+    },
+    {
+      "value": "references/06",
+      "count": 1
+    },
+    {
+      "value": "references/10-segment-production.md",
+      "count": 1
+    },
+    {
+      "value": "render",
+      "count": 1
+    },
+    {
+      "value": "render.py --chunks N --jobs J",
+      "count": 1
+    },
+    {
+      "value": "research-explainer-video",
+      "count": 1
+    },
+    {
+      "value": "review_packet",
+      "count": 1
+    },
+    {
+      "value": "review_packet.py",
+      "count": 1
+    },
+    {
+      "value": "script.md",
+      "count": 1
+    },
+    {
+      "value": "seed_manifest.json",
+      "count": 1
+    },
+    {
+      "value": "site/index.html",
+      "count": 1
+    },
+    {
+      "value": "site/src/index.src.html",
+      "count": 1
+    },
+    {
+      "value": "snap",
+      "count": 1
+    },
+    {
+      "value": "snap.py",
+      "count": 1
+    },
+    {
+      "value": "storyboard.json",
+      "count": 2
+    },
+    {
+      "value": "style-brief.md",
+      "count": 1
+    },
+    {
+      "value": "style_extract",
+      "count": 1
+    },
+    {
+      "value": "style_lock",
+      "count": 1
+    },
+    {
+      "value": "theme.extracted.json",
+      "count": 1
+    },
+    {
+      "value": "tts_edge",
+      "count": 1
+    },
+    {
+      "value": "tts_edge.py",
+      "count": 3
+    },
+    {
+      "value": "tunnel",
+      "count": 1
+    },
+    {
+      "value": "whip",
+      "count": 1
+    }
+  ],
+  "numbers": [
+    {
+      "value": "0",
+      "count": 6
+    },
+    {
+      "value": "0.000",
+      "count": 1
+    },
+    {
+      "value": "0.20",
+      "count": 1
+    },
+    {
+      "value": "0.24",
+      "count": 1
+    },
+    {
+      "value": "0.45",
+      "count": 1
+    },
+    {
+      "value": "00",
+      "count": 1
+    },
+    {
+      "value": "01",
+      "count": 3
+    },
+    {
+      "value": "02",
+      "count": 1
+    },
+    {
+      "value": "03",
+      "count": 2
+    },
+    {
+      "value": "04",
+      "count": 2
+    },
+    {
+      "value": "05",
+      "count": 1
+    },
+    {
+      "value": "06",
+      "count": 1
+    },
+    {
+      "value": "08",
+      "count": 1
+    },
+    {
+      "value": "1",
+      "count": 3
+    },
+    {
+      "value": "1.7",
+      "count": 1
+    },
+    {
+      "value": "1.9",
+      "count": 1
+    },
+    {
+      "value": "10",
+      "count": 4
+    },
+    {
+      "value": "1080",
+      "count": 3
+    },
+    {
+      "value": "13",
+      "count": 1
+    },
+    {
+      "value": "135",
+      "count": 1
+    },
+    {
+      "value": "14",
+      "count": 1
+    },
+    {
+      "value": "14.0",
+      "count": 2
+    },
+    {
+      "value": "140",
+      "count": 1
+    },
+    {
+      "value": "15",
+      "count": 4
+    },
+    {
+      "value": "150",
+      "count": 9
+    },
+    {
+      "value": "155",
+      "count": 2
+    },
+    {
+      "value": "159",
+      "count": 1
+    },
+    {
+      "value": "16",
+      "count": 2
+    },
+    {
+      "value": "17",
+      "count": 2
+    },
+    {
+      "value": "179.9",
+      "count": 1
+    },
+    {
+      "value": "18",
+      "count": 2
+    },
+    {
+      "value": "1920",
+      "count": 2
+    },
+    {
+      "value": "195",
+      "count": 1
+    },
+    {
+      "value": "2",
+      "count": 4
+    },
+    {
+      "value": "2.6",
+      "count": 1
+    },
+    {
+      "value": "20",
+      "count": 1
+    },
+    {
+      "value": "20%",
+      "count": 1
+    },
+    {
+      "value": "21",
+      "count": 2
+    },
+    {
+      "value": "23",
+      "count": 2
+    },
+    {
+      "value": "24",
+      "count": 1
+    },
+    {
+      "value": "25",
+      "count": 1
+    },
+    {
+      "value": "2612.25893",
+      "count": 2
+    },
+    {
+      "value": "264",
+      "count": 4
+    },
+    {
+      "value": "27",
+      "count": 1
+    },
+    {
+      "value": "3",
+      "count": 7
+    },
+    {
+      "value": "30",
+      "count": 4
+    },
+    {
+      "value": "31.5",
+      "count": 1
+    },
+    {
+      "value": "35",
+      "count": 1
+    },
+    {
+      "value": "35%",
+      "count": 1
+    },
+    {
+      "value": "350",
+      "count": 2
+    },
+    {
+      "value": "390",
+      "count": 1
+    },
+    {
+      "value": "4",
+      "count": 7
+    },
+    {
+      "value": "45",
+      "count": 1
+    },
+    {
+      "value": "5",
+      "count": 3
+    },
+    {
+      "value": "53",
+      "count": 1
+    },
+    {
+      "value": "53.7",
+      "count": 1
+    },
+    {
+      "value": "6",
+      "count": 2
+    },
+    {
+      "value": "60",
+      "count": 5
+    },
+    {
+      "value": "64",
+      "count": 1
+    },
+    {
+      "value": "7",
+      "count": 1
+    },
+    {
+      "value": "9",
+      "count": 4
+    },
+    {
+      "value": "90",
+      "count": 1
+    }
+  ]
+}

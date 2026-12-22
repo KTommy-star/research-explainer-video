@@ -1,0 +1,135 @@
+{
+  "theme": {
+    "dark": {
+      "bg0": "#0E0A16",
+      "bg1": "#09060E",
+      "deep": "#1C142A",
+      "mid": "#201730",
+      "glow": "#2C1D45",
+      "ink": "#FFF7EB",
+      "accent1": "#966CE0",
+      "accent2": "#E06C70",
+      "accent3": "#E0BB6C",
+      "muted": "#9A9391"
+    },
+    "light": {
+      "bg": "#F4F4F4",
+      "wash1": "#E4E2E8",
+      "wash2": "#E9E4E4",
+      "wash3": "#E9E7E8",
+      "ink": "#20192B",
+      "inkSoft": "#6C6874",
+      "accent1": "#503B75",
+      "accent2": "#753B3D",
+      "accent3": "#75633B",
+      "navy": "#180E29",
+      "track": "#DDDCDE"
+    },
+    "chips": {
+      "T": [
+        "#DDD7E9",
+        "#382C4C"
+      ],
+      "C": [
+        "#DDD7E9",
+        "#382C4C"
+      ],
+      "S": [
+        "#D9D1E8",
+        "#423061"
+      ],
+      "A": [
+        "#E8D1D1",
+        "#613032"
+      ],
+      "E": [
+        "#E8E0D1",
+        "#615130"
+      ],
+      "H": [
+        "#E8D4DD",
+        "#61384B"
+      ],
+      "V": [
+        "#E8D4E3",
+        "#613857"
+      ],
+      "X": [
+        "#E8D8D1",
+        "#614131"
+      ]
+    },
+    "fx": {
+      "curtainDark": "#291D3E",
+      "curtainDark2": "#211732",
+      "curtainLight": "#F7F7F7",
+      "curtainLight2": "#F6F6F6",
+      "stripe": [
+        "#B28DF2",
+        "#8553DB",
+        "#6735BD"
+      ],
+      "tunnelBg": "9,6,15",
+      "tunnelGold": "228,129,133",
+      "tunnelCyan": "150,107,224",
+      "flashDark": "#E5D4E8",
+      "flashLight": "#FFFFFF",
+      "star": "254,249,240",
+      "starGlow": "150,107,224"
+    }
+  },
+  "_sources": {
+    "images": [
+      "/private/tmp/p25893/img-000.png",
+      "/private/tmp/p25893/img-008.png",
+      "/private/tmp/p25893/img-012.png",
+      "/private/tmp/p25893/img-020.png"
+    ],
+    "css": [],
+    "clusters": [
+      {
+        "hex": "#FFFFFF",
+        "share": 0.481
+      },
+      {
+        "hex": "#C1B9AD",
+        "share": 0.113
+      },
+      {
+        "hex": "#3F3158",
+        "share": 0.109
+      },
+      {
+        "hex": "#D7D4CC",
+        "share": 0.091
+      },
+      {
+        "hex": "#9F6465",
+        "share": 0.07
+      },
+      {
+        "hex": "#A99F8A",
+        "share": 0.069
+      },
+      {
+        "hex": "#F4F3F3",
+        "share": 0.044
+      },
+      {
+        "hex": "#E8E4E2",
+        "share": 0.024
+      }
+    ]
+  },
+  "contrast_wcag": {
+    "dark ink/bg": 18.4,
+    "dark accent1/bg": 5.14,
+    "dark accent2/bg": 6.1,
+    "dark accent3/bg": 10.71,
+    "light ink/bg": 15.46,
+    "light accent1/bg": 8.59,
+    "light accent2/bg": 7.8,
+    "light accent3/bg": 5.3,
+    "light inkSoft/bg": 4.93
+  }
+}

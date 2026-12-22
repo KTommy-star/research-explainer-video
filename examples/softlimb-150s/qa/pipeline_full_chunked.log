@@ -1,0 +1,122 @@
+[audio] keep existing examples/softlimb-150s/audio/final_mix.wav
+
+===== [script] assets/template/tools/qa_script.py --storyboard examples/softlimb-150s/storyboard.json =====
+PASS  word count: 328 words for 150.0s (target 358 ±15%, ratio 0.92)
+WARN  sentence length: 1 sentence(s) of 17–20 words — worst 19: "Three loose ends remain: heat leakage, only the thick pouch in water, …"
+PASS  questions: 2/33 sentences are questions (6% ≤ 35%)
+WARN  cue 08: 273 wpm (cue rate outlier, 9 words in 1.98s)
+WARN  cue 11: 240 wpm (cue rate outlier, 7 words in 1.75s)
+WARN  cue 24: 100 wpm (cue rate outlier, 5 words in 3.01s)
+WARN  cue 27: 258 wpm (cue rate outlier, 12 words in 2.79s)
+WARN  overall pace: 131 wpm (words ÷ film duration; reference film 142.6; target 135–155)
+PASS  articulation rate: 166 wpm over 118.4s of speech (calm neural TTS ≈ 165–185)
+PASS  speech occupies 79% of the film (breathing room 21%)
+PASS  coverage: every scene longer than 9 s has narration
+PASS  no start-to-start stretch longer than 8 s (max 8.0 s)
+
+==== QA-SCRIPT: 0 FAIL · 6 WARN · 6 PASS ====
+  WARN: sentence length: 1 sentence(s) of 17–20 words — worst 19: "Three loose ends remain: heat leakage, only the thick pouch in water, …"
+  WARN: cue 08: 273 wpm (cue rate outlier, 9 words in 1.98s)
+  WARN: cue 11: 240 wpm (cue rate outlier, 7 words in 1.75s)
+  WARN: cue 24: 100 wpm (cue rate outlier, 5 words in 3.01s)
+  WARN: cue 27: 258 wpm (cue rate outlier, 12 words in 2.79s)
+  WARN: overall pace: 131 wpm (words ÷ film duration; reference film 142.6; target 135–155)
+----- [script] exit=0 (0.1s)
+
+===== [layout] assets/template/tools/qa_layout.py --storyboard examples/softlimb-150s/storyboard.json --every 1.5 =====
+
+==== QA-LAYOUT: 0 issue(s) over 130 samples ====
+----- [layout] exit=0 (1.9s)
+
+===== [semantics] assets/template/tools/qa_semantics.py --storyboard examples/softlimb-150s/storyboard.json =====
+PASS  seed-asset quarantine: manifest empty — 4 referenced files checked (SHA + dHash n/a)
+PASS  identity quarantine: blocklist empty — no reference identity configured
+PASS  overclaim watchdog: no absolute/overclaim wording in copy or narration
+PASS  number grounding: all 95 numeric tokens trace to core ledger numbers (12 claims)
+PASS  arithmetic in claim.n: all 'a × b = c' expressions check out
+WARN  second source: all claims rely on typeset (main.tex) sources — no independent site/repo data yet; add site/data when available
+PASS  recompute: C2 8.5-5.8 = 2.7 ✓
+PASS  recompute: C2 1.875-1.91 = -0.035 ✓
+PASS  recompute: C6 90-33 = 57 ✓
+PASS  recompute: C6 48.9-60 = -11.1 ✓
+PASS  recompute: C9 35-81 = -46 ✓
+PASS  recompute: C9 63.9-61.2 = 2.7 ✓
+PASS  delta-origin @ s08: delta values trace to derived claim ['C2']
+PASS  delta-origin @ s09: delta values trace to derived claim ['C6']
+PASS  delta-origin @ s12: delta values trace to derived claim ['C9']
+PASS  digest cross-check: every core value of 9 non-derived claim(s) appears verbatim in the paper digest
+PASS  art coverage: 3 image-art scene(s), 2 real paper page(s)/figure slot(s)
+PASS  cast grounding: 8 entities have source + digest-verified quote
+PASS  pronunciation: tricky tokens ['HFE'] covered by ledger `say` entries
+PASS  spoken vs screen: longest verbatim overlap = 4 word(s) (no pump no motor) <= 4
+PASS  reference narration reuse: no reference narration list configured
+==== QA-SEMANTICS: 0 FAIL · 1 WARN · 20 PASS ====
+  WARN: second source: all claims rely on typeset (main.tex) sources — no independent site/repo data yet; add site/data when available
+----- [semantics] exit=0 (0.2s)
+
+===== [art] assets/template/tools/qa_art.py --storyboard examples/softlimb-150s/storyboard.json =====
+PASS  assets/hero_softlimb.png  2688x1536  opaque=100%  left/right luma=0.30  domΔE=3  | WARN strong pixels hue median 128° away from accent1
+==== QA-ART: 0 FAIL · 1 WARN · 1 assets ====
+----- [art] exit=0 (0.1s)
+
+===== [render] assets/template/tools/render.py --storyboard examples/softlimb-150s/storyboard.json --out examples/softlimb-150s/out/softlimb_150s_chunked.mp4 --fps 60 --crf 14 --chunks 5 --audio examples/softlimb-150s/audio/final_mix.wav =====
+[render] chunked render: 5 chunks, 3 parallel job(s), 9000 frames @ 60 fps -> examples/softlimb-150s/out/softlimb_150s_chunked.mp4
+[render]   chunk 1:   0.00s →  25.00s  (1500 frames, scenes s01..s04)
+[render]   chunk 2:  25.00s →  56.00s  (1860 frames, scenes s05..s07)
+[render]   chunk 3:  56.00s →  94.00s  (2280 frames, scenes s08..s10)
+[render]   chunk 4:  94.00s → 116.00s  (1320 frames, scenes s11..s12)
+[render]   chunk 5: 116.00s → 150.00s  (2040 frames, scenes s13..s15)
+[render] chunk 1/5 done in 75.8s (23.0 MB)
+[render] chunk 2/5 done in 93.4s (35.1 MB)
+[render] chunk 3/5 done in 110.7s (11.5 MB)
+[render] chunk 4/5 done in 58.8s (7.5 MB)
+[render] chunk 5/5 done in 86.4s (21.1 MB)
+[render] all chunks rendered in 179.9s wall; concatenating…
+[render] verified: 9000 frames, 150.00s (expected 9000 frames, 150.00s)
+[render] done in 181.5s -> examples/softlimb-150s/out/softlimb_150s_chunked.mp4
+----- [render] exit=0 (181.7s)
+
+===== [qa] assets/template/tools/qa.py --storyboard examples/softlimb-150s/storyboard.json --video examples/softlimb-150s/out/softlimb_150s_chunked.mp4 --fps 60 --layout-every 2.0 =====
+PASS  schema valid (storyboard.schema.json)
+PASS  storyboard duration consistent: 150.00s, 15 scenes
+PASS  scenes contiguous, no gaps/overlaps
+PASS  chapter numbers monotonic: [1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+PASS  modes dark=10 light=5; transitions: cutx4, curtainx6, flashx4, tunnelx1
+PASS  audio lint: 30 narration cues sit inside their scenes with pre-roll margins
+PASS  assets on disk: 34 referenced files found
+PASS  QR decodes: assets/qr_arxiv.png -> https://arxiv.org/abs/2612.25893
+PASS  video duration 150.000s matches storyboard
+PASS  video codec h264 (High)
+PASS  H.264 profile High
+PASS  resolution 1920x1080
+PASS  fps 60.000
+PASS  pixel format yuv420p(tv, bt709, progressive)
+PASS  colour tags bt709 (yuv420p(tv, bt709, progressive))
+PASS  audio aac 48000 Hz stereo
+PASS  integrated loudness -14.0 LUFS (target −14)
+PASS  true peak -3.2 dBTP (≤ −1.0)
+PASS  LRA 2.7 LU
+PASS  frame scan: 900 samples, 0 near-black
+PASS  motion gate: every scene has visible motion
+PASS  layout gate: 0 issues over 105 samples (no overflow/overlap/>3-line titles/broken assets)
+PASS  semantics gate: QA-SEMANTICS: 0 FAIL · 1 WARN · 20 PASS
+WARN  semantics WARN  second source: all claims rely on typeset (main.tex) sources — no independent site/repo data yet; add site/data when available
+
+==== QA SUMMARY: 0 FAIL · 1 WARN · 23 PASS ====
+  WARN: semantics WARN  second source: all claims rely on typeset (main.tex) sources — no independent site/repo data yet; add site/data when available
+----- [qa] exit=0 (44.2s)
+
+===== [sheet] assets/template/tools/snap.py --storyboard examples/softlimb-150s/storyboard.json --every 2.5 --cols 6 --width 480 --out examples/softlimb-150s/qa/snap_all.jpg =====
+[console] Failed to load resource: the server responded with a status of 404 (File not found)
+saved examples/softlimb-150s/qa/snap_all.jpg (2880, 2700)
+----- [sheet] exit=0 (15.4s)
+
+===== [review] assets/template/tools/review_packet.py --storyboard examples/softlimb-150s/storyboard.json --sheet qa/snap_all.jpg --video out/softlimb_150s_chunked.mp4 --out qa/review_packet.md =====
+saved examples/softlimb-150s/qa/review_packet.md
+----- [review] exit=0 (0.0s)
+
+===== [poster] -y -hide_banner -loglevel error -ss 2.60 -i examples/softlimb-150s/out/softlimb_150s_chunked.mp4 -frames:v 1 -q:v 2 examples/softlimb-150s/out/poster.jpg =====
+----- [poster] exit=0 (0.1s)
+
+PIPELINE OK → examples/softlimb-150s/out/softlimb_150s_chunked.mp4
+EXIT=0

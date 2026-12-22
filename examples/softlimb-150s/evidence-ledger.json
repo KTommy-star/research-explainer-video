@@ -1,0 +1,415 @@
+{
+  "_note": "third-party paper (arXiv:2612.25893) — every on-screen/spoken number maps here; core numbers = value/screen_copy/direction/n",
+  "claims": [
+    {
+      "id": "C1",
+      "claim_type": "empirical",
+      "value": "8.5 mm thick pouch expansion · 5.8 mm flat pouch expansion · 90° joint angle in air",
+      "unit": "mm / degrees",
+      "comparator": "thick vs flat pouch under the same 100 W lamp",
+      "n": "N = 2 (Fig. 4 mean ± SD); 100 W lamp at 10 cm",
+      "condition": "isolated pouch actuators and the exoskeletal limb in air",
+      "direction": "thick − flat = +2.7 mm expansion",
+      "uncertainty": "± SD over N = 2 (Fig. 4)",
+      "scope": "air, 100 W basking lamp at 10 cm",
+      "screen_copy": [
+        "8.5",
+        "Thick pouch expansion (mm)",
+        "5.8",
+        "Flat pouch expansion (mm)",
+        "90",
+        "Joint angle in air (°)"
+      ],
+      "spoken": "With the same lamp, the thick pouch expands to 8.5 millimetres, the flat design to 5.8, and both bend the limb to 90 degrees.",
+      "say": "eight point five millimetres; five point eight millimetres; ninety degrees; H-F-E seventy-one D-E",
+      "source_1": "paper.pdf p.1 abstract; p.4 §IV-B",
+      "source_2": "paper.pdf p.4 Fig. 4 (N = 2); p.5 Table II",
+      "source_2_kind": "typeset",
+      "visual_kind": "stat3",
+      "caution": "Reported expansion: thick maximum 8.5 mm, flat expanded to about 5.8 mm (Fig. 4a curve plateau visually lower, ≈7.5 mm).",
+      "must_show": [
+        "8.5",
+        "5.8",
+        "90"
+      ]
+    },
+    {
+      "id": "C2",
+      "claim_type": "derived",
+      "value": "reported thick minus flat: 8.5 − 5.8 = 2.7 mm expansion; 1.875 − 1.91 = −0.035 °/kJ efficiency",
+      "unit": "",
+      "comparator": "",
+      "n": "computed from C3 (8.5, 5.8, 1.88, 1.91)",
+      "condition": "",
+      "direction": "",
+      "uncertainty": "",
+      "scope": "",
+      "screen_copy": [
+        "+2.7 mm",
+        "−0.035 °/kJ"
+      ],
+      "spoken": "",
+      "say": "",
+      "source_1": "computed from C3 (8.5, 5.8, 1.875, 1.91)",
+      "source_2": "paper.pdf p.5 Table II",
+      "source_2_kind": "typeset",
+      "visual_kind": "chain",
+      "caution": "Reported values: text gives max 8.5 mm vs about 5.8 mm; Fig. 4a thick plateau is visually ≈7.5 mm. Table II lists 1.875 for thick (abstract rounds to 1.88); efficiency gap is −0.035 °/kJ.",
+      "derived_from": "C3",
+      "for_scene": "s08",
+      "recompute": [
+        {
+          "expr": "8.5-5.8",
+          "expect": 2.7,
+          "tol": 0.001
+        },
+        {
+          "expr": "1.875-1.91",
+          "expect": -0.035,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "claim_type": "empirical",
+      "value": "thick pouch: 8.5 mm expansion (text), 1.88 °/kJ (Table II: 1.875), 480 s, ~48 kJ; flat pouch: 5.8 mm expansion, 1.91 °/kJ, 470 s, ~47 kJ — both reach 90°",
+      "unit": "mm / °/kJ / s / kJ / °",
+      "comparator": "flat pouch vs thick pouch, same lamp and limb",
+      "n": "N = 2 (Fig. 4); 100 W lamp at 10 cm; 0.4 mL thick vs 0.2 mL flat",
+      "condition": "90° joint angle in air, 100 W basking lamp at 10 cm",
+      "direction": "thick: +2.7 mm expansion (higher); flat: +0.03 °/kJ efficiency",
+      "uncertainty": "single reported value per geometry (Table II); N = 2 for expansion curves",
+      "scope": "air only",
+      "screen_copy": [
+        "8.5",
+        "5.8",
+        "1.88",
+        "1.91",
+        "0.4 mL",
+        "0.2 mL",
+        "2 mm"
+      ],
+      "spoken": "The flat pouch is slightly more efficient: 1.91 degrees per kilojoule, against 1.88 for the thick pouch.",
+      "say": "degrees per kilojoule",
+      "source_1": "paper.pdf p.5 Table II; p.4 §IV-B",
+      "source_2": "paper.pdf p.1 abstract",
+      "source_2_kind": "typeset",
+      "visual_kind": "bar_delta",
+      "caution": "Thick differs from flat in BOTH spacer geometry (2 mm) and fill volume (0.4 mL vs 0.2 mL); the paper says geometry and fluid volume need to be investigated independently. Efficiency μ = angle / estimated electrical input energy.",
+      "better": "higher",
+      "ours_key": "T",
+      "deltaSigns": [
+        "+",
+        "−"
+      ],
+      "secondary_better": "higher",
+      "secondary_ours_key": "F",
+      "hedge_words": [
+        "slightly",
+        "slight",
+        "a touch",
+        "tiny",
+        "fraction"
+      ],
+      "must_show": [
+        "0.4",
+        "0.2",
+        "90",
+        "1.875"
+      ]
+    },
+    {
+      "id": "C5",
+      "claim_type": "empirical",
+      "value": "warm water 55 °C: 90° in 345 s with 48.9 kJ (1.84 °/kJ); normal water 25 °C: 33° after 600 s, about 60 kJ (0.55 °/kJ)",
+      "unit": "° / s / kJ / °/kJ",
+      "comparator": "warm 55 °C vs normal 25 °C water, same thick-pouch limb",
+      "n": "single thick-pouch limb, partially submerged; water 25 °C vs 55 °C",
+      "condition": "submerged experiments; lamp heating for normal water, kettle-preheated water for warm",
+      "direction": "warm water: +57° angle, −11.1 kJ energy",
+      "uncertainty": "no error bars reported for submerged runs",
+      "scope": "thick pouch only",
+      "screen_copy": [
+        "55 °C",
+        "90",
+        "345 s",
+        "48.9 kJ",
+        "1.84 °/kJ",
+        "25 °C",
+        "33",
+        "600 s",
+        "60 kJ",
+        "0.55 °/kJ",
+        "60",
+        "48.9"
+      ],
+      "spoken": "Warm water at 55 degrees reaches 90 degrees in 345 seconds.",
+      "say": "forty-eight point nine kilojoules; degrees per kilojoule",
+      "source_1": "paper.pdf p.5–6 §IV-C; Table III",
+      "source_2": "paper.pdf p.1 abstract",
+      "source_2_kind": "typeset",
+      "visual_kind": "bar_delta",
+      "caution": "Normal-water run used ~60 kJ over 600 s and reached only ~33°; warm-water run used 48.9 kJ over 345 s for ~90°, with the 55 °C water preheated by a 300 W kettle (48 s, 14.4 kJ).",
+      "better": "higher",
+      "ours_key": "W",
+      "deltaSigns": [
+        "+",
+        "−"
+      ],
+      "secondary_better": "lower",
+      "secondary_ours_key": "W",
+      "must_show": [
+        "25",
+        "55",
+        "90",
+        "33"
+      ]
+    },
+    {
+      "id": "C6",
+      "claim_type": "derived",
+      "value": "warm minus normal: 90 − 33 = +57°; 48.9 − 60 = −11.1 kJ",
+      "unit": "",
+      "comparator": "",
+      "n": "computed from C5",
+      "condition": "",
+      "direction": "warm water: +57° angle, −11.1 kJ energy",
+      "uncertainty": "",
+      "scope": "",
+      "screen_copy": [
+        "+57°",
+        "−11.1 kJ"
+      ],
+      "spoken": "",
+      "say": "",
+      "source_1": "computed from C5",
+      "source_2": "paper.pdf p.5–6 §IV-C; Table III",
+      "source_2_kind": "typeset",
+      "visual_kind": "chain",
+      "caution": "60 kJ is the paper's approximate value ('approximately 60 kJ').",
+      "derived_from": "C5",
+      "for_scene": "s09",
+      "recompute": [
+        {
+          "expr": "90-33",
+          "expect": 57,
+          "tol": 0.01
+        },
+        {
+          "expr": "48.9-60",
+          "expect": -11.1,
+          "tol": 0.01
+        }
+      ]
+    },
+    {
+      "id": "C7",
+      "claim_type": "empirical",
+      "value": "single-pouch lamp test in 100 mL normal water 25 °C: exposed pouch reached 47.8 °C, surrounding water near 39.6 °C, no actuation; warm water 55 °C enables complete bending",
+      "unit": "°C",
+      "comparator": "exposed pouch vs surrounding water in the submerged lamp test",
+      "n": "100 mL water, lamp at 10 cm",
+      "condition": "submerged normal-water condition, 25 °C",
+      "direction": "water stays ~8 °C cooler than the exposed pouch",
+      "uncertainty": "approximate temperature readings",
+      "scope": "submerged lamp-heating test",
+      "screen_copy": [
+        "Water steals the heat.",
+        "No phase change, no actuation.",
+        "47.8 °C",
+        "39.6 °C"
+      ],
+      "spoken": "In cold water, the exposed pouch reached 47.8 degrees, while the water stayed near 39.6.",
+      "say": "forty-seven point eight degrees Celsius; thirty-nine point six",
+      "source_1": "paper.pdf p.4 §IV-A",
+      "source_2": "paper.pdf p.1 abstract",
+      "source_2_kind": "typeset",
+      "visual_kind": "chain",
+      "caution": "From the single-pouch submerged lamp test (§IV-A, 100 mL water) — a different setup from the limb experiment that stalled near 33° (§IV-C).",
+      "must_show": [
+        "47.8",
+        "39.6",
+        "100"
+      ]
+    },
+    {
+      "id": "C8",
+      "claim_type": "empirical",
+      "value": "100 W lamp at 10 cm: 35 s, 3.5 kJ, 63.9 °C; at 15 cm: 81 s, 8.1 kJ, 61.2 °C (partial); kettle 300 W in 100 mL water: 48 s, 14.4 kJ, 100 °C; lamp in water never reached 40 °C",
+      "unit": "s / kJ / °C / W",
+      "comparator": "heating method and lamp distance, time to raise actuator from 25 °C to 40 °C",
+      "n": "Table I; 100 mL water; 25 °C start, 40 °C threshold",
+      "condition": "air vs 100 mL water; 100 W lamp at 10 or 15 cm; 300 W kettle",
+      "direction": "10 cm is faster: 35 s vs 81 s; peak 63.9 °C vs 61.2 °C",
+      "uncertainty": "estimated input energy",
+      "scope": "single pouch actuator heating tests",
+      "screen_copy": [
+        "35",
+        "81",
+        "63.9",
+        "61.2",
+        "100 W",
+        "300 W",
+        "48 s",
+        "14.4 kJ",
+        "40 °C"
+      ],
+      "spoken": "A 100 watt lamp at ten centimetres: 35 seconds, 3.5 kilojoules.",
+      "say": "one hundred watt; three point five kilojoules",
+      "source_1": "paper.pdf p.3–4 §IV-A; Table I",
+      "source_2": "paper.pdf p.3 Fig. 3a setup",
+      "source_2_kind": "typeset",
+      "visual_kind": "bar_delta",
+      "caution": "Lamp-in-water case never reached 40 °C; 15 cm lamp gave only partial actuation. In water the lamp never reached 40 °C; a kettle is required.",
+      "better": "lower",
+      "ours_key": "A",
+      "deltaSigns": [
+        "−",
+        "+"
+      ],
+      "must_show": [
+        "40",
+        "14.4",
+        "48",
+        "35",
+        "81"
+      ]
+    },
+    {
+      "id": "C9",
+      "claim_type": "derived",
+      "value": "10 cm minus 15 cm: 35 − 81 = −46 s to reach 40 °C; 63.9 − 61.2 = +2.7 °C",
+      "unit": "",
+      "comparator": "",
+      "n": "computed from C8",
+      "condition": "",
+      "direction": "",
+      "uncertainty": "",
+      "scope": "",
+      "screen_copy": [
+        "−46 s",
+        "+2.7 °C"
+      ],
+      "spoken": "",
+      "say": "",
+      "source_1": "computed from C8",
+      "source_2": "paper.pdf p.4 Table I",
+      "source_2_kind": "typeset",
+      "visual_kind": "chain",
+      "caution": "Peak temperature of the 15 cm run (61.2 °C) exceeded the activation threshold but gave only partial actuation.",
+      "derived_from": "C8",
+      "for_scene": "s12",
+      "recompute": [
+        {
+          "expr": "35-81",
+          "expect": -46,
+          "tol": 0.01
+        },
+        {
+          "expr": "63.9-61.2",
+          "expect": 2.7,
+          "tol": 0.01
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "claim_type": "design",
+      "value": "HFE-71DE boils near 41 °C; expansion onset near 45 °C; thick pouch uses a 2 mm spacer with 0.4 mL; flat pouch has no spacer and 0.2 mL; heat-sealing edge 2.5 mm; 100 W basking lamp at 10 cm",
+      "unit": "°C / mm / mL / W",
+      "comparator": "thick (with spacer) vs flat (no spacer) pouch",
+      "n": "two pouch geometries; 100 W lamp at 10 cm",
+      "condition": "air, 100 W basking lamp",
+      "direction": "",
+      "uncertainty": "boiling point is approximate; onset observed near 45 °C",
+      "scope": "actuator design and working principle",
+      "screen_copy": [
+        "41 °C",
+        "45 °C",
+        "2 mm",
+        "2.5 mm",
+        "0.4 mL",
+        "0.2 mL",
+        "HFE-71DE"
+      ],
+      "spoken": "Heat the fluid to about 45 degrees, and vapour pressure builds inside the sealed pouch.",
+      "say": "H-F-E seventy-one D-E",
+      "source_1": "paper.pdf p.2 §II-A; p.3 §III-B",
+      "source_2": "paper.pdf p.4 §IV-B",
+      "source_2_kind": "typeset",
+      "visual_kind": "chain",
+      "caution": "Boiling point is approximate (≈41 °C); expansion onset observed near 45 °C."
+    },
+    {
+      "id": "C11",
+      "claim_type": "design",
+      "value": "quantitative heat leakage was not evaluated in this study; the thick configuration was selected for the submerged experiments; geometry and fluid volume changed together and need to be investigated independently; future work: embedded heating elements, faster actuation and control strategies",
+      "unit": "",
+      "comparator": "",
+      "n": "",
+      "condition": "",
+      "direction": "",
+      "uncertainty": "",
+      "scope": "",
+      "screen_copy": [
+        "Heat leakage",
+        "Not quantified in this study.",
+        "Thick-only water tests; spacer and fill changed together.",
+        "Slow actuation."
+      ],
+      "spoken": "Three loose ends remain: heat leakage, only the thick pouch in water, and spacer and fluid volume changing together.",
+      "say": "",
+      "source_1": "paper.pdf p.3 §III-A; p.5 §IV-C; p.6 §IV-D (Discussion)",
+      "source_2": "paper.pdf p.6 §IV-D",
+      "source_2_kind": "typeset",
+      "visual_kind": "chain",
+      "caution": "Stated by the authors as limitations."
+    },
+    {
+      "id": "C12",
+      "claim_type": "design",
+      "value": "warm water enables complete limb bending with an efficiency of 1.84 °/kJ; cold water suppresses phase change acting as a thermal sink; environmentally assisted actuation for amphibious soft robotics; efficiency is angle per estimated electrical input energy",
+      "unit": "°/kJ",
+      "comparator": "",
+      "n": "",
+      "condition": "warm water 55 °C, thick pouch, partially submerged",
+      "direction": "",
+      "uncertainty": "",
+      "scope": "",
+      "screen_copy": [
+        "Ambient heat becomes motion.",
+        "Environmentally assisted actuation for amphibious soft robots."
+      ],
+      "spoken": "Warm water, convective heat, and a hinge: ambient heat becomes motion.",
+      "say": "",
+      "source_1": "paper.pdf p.1 abstract",
+      "source_2": "paper.pdf p.6 §IV-D",
+      "source_2_kind": "typeset",
+      "visual_kind": "chain",
+      "caution": "Demonstration is a single-joint prototype; practical control and efficiency remain future work."
+    },
+    {
+      "id": "C13",
+      "claim_type": "metadata",
+      "value": "© 2026 IEEE · arXiv:2612.25893",
+      "unit": "",
+      "comparator": "",
+      "n": "",
+      "condition": "",
+      "direction": "",
+      "uncertainty": "",
+      "scope": "",
+      "screen_copy": [
+        "© 2026 IEEE · arXiv:2612.25893"
+      ],
+      "spoken": "",
+      "say": "",
+      "source_1": "paper.pdf p.1 margin (arXiv:2612.25893v1 [cs.RO] 16 Dec 2026) and copyright footer (© 2026 IEEE; DOI: 10.1109/AIM65483.2026.11658089)",
+      "source_2": "paper.pdf p.1 © 2026 IEEE",
+      "source_2_kind": "typeset",
+      "visual_kind": "chain",
+      "caution": "Venue not named on the PDF; only the IEEE copyright line and DOI are printed."
+    }
+  ]
+}

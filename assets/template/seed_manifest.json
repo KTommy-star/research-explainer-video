@@ -1,0 +1,4 @@
+{
+  "_howto": "Optional seed quarantine. Shipped empty. To protect a reference project's own art from being reused by other films, copy this file to seed_manifest.local.json (git-ignored) and add entries: {\"assets\": {\"<sha256>\": {\"name\": \"<file>\", \"dhash16\": \"<256-bit hex>\", \"note\": \"...\"}}}. qa_semantics.py merges both files; an exact SHA-256 match or a 16x16 dHash Hamming distance <= 24/256 FAILs unless --allow-reference-demo is passed.",
+  "assets": {}
+}

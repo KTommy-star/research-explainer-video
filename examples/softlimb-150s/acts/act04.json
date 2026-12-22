@@ -1,0 +1,150 @@
+{
+  "act": 4,
+  "title": "116–150s · 10 / SCOPE",
+  "style_lock": "v1:3a26ef81410a5ce0",
+  "scenes": [
+    {
+      "id": "s13",
+      "type": "chapter",
+      "start": 116.0,
+      "end": 128.0,
+      "mode": "dark",
+      "trans": "curtain",
+      "chapter": "10 / SCOPE",
+      "accent": "mint",
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "SCOPE",
+          "accent": "mint",
+          "title": [
+            {
+              "t": "What stays\n"
+            },
+            {
+              "t": "open?",
+              "s": "serif-i c-mint"
+            }
+          ],
+          "subtitle": "Two limits of this first prototype.",
+          "subColor": "mint"
+        },
+        {
+          "at": 4.4,
+          "eyebrow": "LIMITATIONS",
+          "accent": "amber",
+          "title": [
+            {
+              "t": "What the prototype leaves open."
+            }
+          ],
+          "items": [
+            {
+              "eyebrow": "HEAT LEAKAGE",
+              "text": "Not quantified in this study.",
+              "c": "amber"
+            },
+            {
+              "eyebrow": "SCOPE & CONFOUND",
+              "text": "Thick-only water tests; spacer and fill changed together.",
+              "c": "mint"
+            }
+          ],
+          "itemsAt": [
+            0.7,
+            2.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "type": "chapter",
+      "start": 128.0,
+      "end": 138.0,
+      "mode": "dark",
+      "trans": "flash",
+      "chapter": "11 / TAKEAWAY",
+      "accent": "amber",
+      "art": "assets/hero_softlimb.png",
+      "camPan": [
+        -40,
+        -14
+      ],
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "TAKEAWAY",
+          "accent": "amber",
+          "title": [
+            {
+              "t": "Warm water.\nOne hinge.\n"
+            },
+            {
+              "t": "No pump.",
+              "s": "serif-i c-amber"
+            }
+          ],
+          "subtitle": "Ambient heat and buoyancy can share the work.",
+          "subColor": "amber"
+        },
+        {
+          "at": 4.9,
+          "eyebrow": "TAKEAWAY",
+          "accent": "amber",
+          "title": [
+            {
+              "t": "Ambient heat\n"
+            },
+            {
+              "t": "becomes motion.",
+              "s": "serif-i c-amber"
+            }
+          ],
+          "subtitle": "Environmentally assisted actuation for amphibious soft robots.",
+          "subColor": "amber"
+        }
+      ],
+      "caption": "Warm water was preheated to 55 °C by a 300 W kettle.",
+      "captionAt": 6.6
+    },
+    {
+      "id": "s15",
+      "type": "outro",
+      "start": 138.0,
+      "end": 150.0,
+      "mode": "light",
+      "trans": "curtain",
+      "chapter": "ARXIV:2612.25893",
+      "title": [
+        {
+          "t": "Buoyancy-Assisted\nPhase-Change Actuation\n"
+        },
+        {
+          "t": "of a Soft Robotic Limb",
+          "s": "serif c-green"
+        }
+      ],
+      "subtitle": "Using Ambient Thermal Stimuli\n© 2026 IEEE · arXiv:2612.25893",
+      "authors": [
+        "Kawinna Nipatphonsakun",
+        "Tetsuyou Watanabe"
+      ],
+      "qr": [
+        {
+          "img": "assets/qr_arxiv.png",
+          "label": "Read the paper",
+          "sub": "ARXIV:2612.25893"
+        }
+      ],
+      "footer": [
+        {
+          "mark": "KU",
+          "name": "KANAZAWA UNIVERSITY",
+          "sub": "Institute of Science and Engineering"
+        }
+      ],
+      "titlePx": 70
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "style_lock": "v1:3a26ef81410a5ce0",
+  "covered": {
+    "meta": {
+      "title": "Warm water, one hinge — a 150 s promo for a third-party soft-robotics paper",
+      "brand": "S-LIMB",
+      "brandSub": "AMBIENT THERMAL ACTUATION",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "theme": {
+        "dark": {
+          "bg0": "#0e0a16",
+          "bg1": "#06040c",
+          "deep": "#150e24",
+          "mid": "#1f1636",
+          "glow": "#2c1d45",
+          "ink": "#fdf6ec",
+          "accent1": "#9b7bf0",
+          "accent2": "#ffb054",
+          "accent3": "#e06c70",
+          "muted": "#a79bc2"
+        },
+        "light": {
+          "bg": "#f7f4ef",
+          "wash1": "#ece7f8",
+          "wash2": "#fff0dd",
+          "wash3": "#f3e8ef",
+          "ink": "#171326",
+          "inkSoft": "#4a4560",
+          "accent1": "#4f38a0",
+          "accent2": "#a85a0e",
+          "accent3": "#b03a3a",
+          "navy": "#180f2b",
+          "track": "#e3ddec"
+        },
+        "fx": {
+          "curtainDark": "#1b1330",
+          "curtainDark2": "#120c22",
+          "curtainLight": "#f5f1ea",
+          "curtainLight2": "#ece7dd",
+          "stripe": [
+            "#d6c9ff",
+            "#a98bf5",
+            "#8a69e8"
+          ],
+          "tunnelBg": "14,10,22",
+          "tunnelGold": "255,176,84",
+          "tunnelCyan": "155,123,240",
+          "flashDark": "#a79bc2",
+          "flashLight": "#FFFFFF",
+          "star": "215,205,240",
+          "starGlow": "155,123,240"
+        }
+      },
+      "project": {
+        "title": "Buoyancy-Assisted Phase-Change Actuation of a Soft Robotic Limb Using Ambient Thermal Stimuli",
+        "venue": "IEEE AIM 2026 · arXiv:2612.25893",
+        "anonymized": false
+      },
+      "cast": [
+        {
+          "id": "g1",
+          "role": "hero — 3D re-creation of the paper's single-limb robot: two 3D-printed limb segments joined by a hinge with a sealed transparent pouch actuator, under a warm basking lamp",
+          "source": "generated",
+          "grounding": "Prototype of the single-limb robot with a phase-change soft actuator embedded in a 3D-printed exoskeletal limb",
+          "asset": "assets/hero_softlimb.png"
+        },
+        {
+          "id": "m1",
+          "role": "layered pouch motif (thick pouch with 2 mm spacer vs flat pouch)",
+          "source": "builtin",
+          "grounding": "The thick actuator includes an internal spacer with a thickness of 2 mm to maintain the internal cavity during fabrication and provide additional expansion space for the working fluid.",
+          "asset": "builtin:motif:stack"
+        },
+        {
+          "id": "m2",
+          "role": "thermal-to-torque chain motif (pressure, buoyancy, gravity torques)",
+          "source": "builtin",
+          "grounding": "The net torque acting on the limb can therefore be expressed as",
+          "asset": "builtin:motif:flow"
+        },
+        {
+          "id": "p1",
+          "role": "real title page",
+          "source": "paper_page",
+          "grounding": "paper.pdf p.1",
+          "asset": "assets/paper_page1.png"
+        },
+        {
+          "id": "p2",
+          "role": "real page 4 with Fig. 4 and Table I",
+          "source": "paper_page",
+          "grounding": "paper.pdf p.4 Fig. 4 / Table I",
+          "asset": "assets/paper_page4.png"
+        },
+        {
+          "id": "p3",
+          "role": "real Fig. 1 prototype photo",
+          "source": "paper_figure",
+          "grounding": "Fig. 1 prototype of the single-limb robot",
+          "asset": "assets/figs/fig1_prototype.png"
+        },
+        {
+          "id": "p4",
+          "role": "real Fig. 3b pouch designs (thick vs flat)",
+          "source": "paper_figure",
+          "grounding": "Fig. 3b dimensions of the pouch actuators with the thick and the flat design",
+          "asset": "assets/figs/fig3b_pouch_designs.png"
+        },
+        {
+          "id": "p5",
+          "role": "real Fig. 6a submerged normal-water data",
+          "source": "paper_figure",
+          "grounding": "Fig. 6 joint angle in different conditions submerged normal water",
+          "asset": "assets/figs/fig6a_normal_water.png"
+        }
+      ],
+      "referenceDemo": false
+    },
+    "audio": {
+      "edgeVoice": "en-US-EmmaNeural",
+      "edgeRate": "+4%",
+      "bedGainDb": -27.0,
+      "sfxGain": 0.32,
+      "targetLufs": -14.0,
+      "truePeakDb": -2.2,
+      "bed": "synth"
+    }
+  },
+  "acts": [
+    {
+      "act": 1,
+      "title": "0–46s · s01",
+      "scenes": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s06"
+      ],
+      "start": 0.0,
+      "end": 46.0,
+      "trans_in": "cut",
+      "dark_s": 35.0,
+      "light_s": 11.0,
+      "file": "act01.json"
+    },
+    {
+      "act": 2,
+      "title": "46–84s · 04 / DESIGN QUESTION",
+      "scenes": [
+        "s07",
+        "s08",
+        "s09"
+      ],
+      "start": 46.0,
+      "end": 84.0,
+      "trans_in": "flash",
+      "dark_s": 10.0,
+      "light_s": 28.0,
+      "file": "act02.json"
+    },
+    {
+      "act": 3,
+      "title": "84–116s · 07 / ENERGY",
+      "scenes": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "start": 84.0,
+      "end": 116.0,
+      "trans_in": "curtain",
+      "dark_s": 18.0,
+      "light_s": 14.0,
+      "file": "act03.json"
+    },
+    {
+      "act": 4,
+      "title": "116–150s · 10 / SCOPE",
+      "scenes": [
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "start": 116.0,
+      "end": 150.0,
+      "trans_in": "curtain",
+      "dark_s": 22.0,
+      "light_s": 12.0,
+      "file": "act04.json"
+    }
+  ],
+  "duration": 150.0,
+  "scenes": 15,
+  "dark_s": 85.0,
+  "light_s": 65.0
+}

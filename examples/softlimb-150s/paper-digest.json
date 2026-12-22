@@ -1,0 +1,624 @@
+{
+  "title": "Buoyancy-Assisted Phase-Change Actuation of a Soft Robotic Limb Using Ambient Thermal Stimuli",
+  "abstract": "Phase-change actuators provide a compact approach for untethered soft robotics by converting thermal energy into volumetric expansion of a working fluid. This study investigates a phase-change pouch actuator operating in a hybrid air-water environment, where thermal excitation and buoyancy jointly influence motion. A pouch filled with HFE-71DE was integrated into a lightweight exoskeletal limb that produces rotational bending at a hinge. Temperature response under different heating methods was examined, followed by evaluation of actuator geometries, energy consumption for vapor expansion, limb actuation, and submerged conditions. Experimental results show that the thick pouch actuator generated a larger volumetric expansion of 8.5 mm, compared with 5.8 mm for the flat design, while the flat actuator exhibited slightly higher actuation efficiency of 1.91 °/kJ compared with 1.88 °/kJ. Submerged experiments reveal that cold water suppresses phase change by acting as a thermal sink, whereas warm water provides convective heating and buoyancy assistance, enabling complete limb bending with an efficiency of 1.84 °/kJ. These results demonstrate the potential of environmentally assisted actuation for amphibious soft robotics.",
+  "sections": [
+    "I. I NTRODUCTION",
+    "II. ACTUATOR D ESIGN AND W ORKING P RINCIPLE",
+    "III. E XPERIMENTAL D ESIGN",
+    "IV. R ESULT AND D ISCUSSION",
+    "V. C ONCLUSION"
+  ],
+  "captions": [
+    {
+      "label": "",
+      "caption": "Fig. 1. Prototype of the single-limb robot with a phase-change soft actuator embedded in a 3D-printed exoskeletal limb. Actuator expansion at the hinge generates rotational motion defined by the joint angle."
+    },
+    {
+      "label": "",
+      "caption": "Fig. 2. Actuation mechanism of the limb in water. Initially, the low-stiffness limb rotates downward under gravity Fg and buoyancy Fb . When the phasechange actuator expands, the pressure force Fp increases the stiffness. All forces combined generate torque τ ."
+    },
+    {
+      "label": "",
+      "caption": "Fig. 2. Prior to phase change, the pressure-temperature relation of the vapor can be approximated by the ideal gas law. As the"
+    },
+    {
+      "label": "",
+      "caption": "Fig. 3. The experimental setup and different pouch designs. (a) The setup included a heating lamp and an infrared camera. A tube was connected to supply water in the submerged conditions. (b) The dimensions of the pouch"
+    },
+    {
+      "label": "",
+      "caption": "Fig. 4. The results of phase-change actuators’ expansion during (a), (b) heating and cooling of the thick actuator, (c), (d) heating and cooling of the flat actuator. Lines indicate mean values with standard deviation (N = 2)."
+    },
+    {
+      "label": "",
+      "caption": "Fig. 5. The comparison of the exoskeletal limb’s joint angle in different conditions. The actuation of the limb using (a) a flat pouch, (b) a thick pouch."
+    },
+    {
+      "label": "",
+      "caption": "Fig. 6. The comparison of the exoskeletal limb’s joint angle in different conditions. (a) submerged/normal water, (b) submerged/warm water."
+    },
+    {
+      "label": "table_i",
+      "caption": "TABLE I T EMPERATURE R ESPONSE FOR E ACH M ETHOD Medium Air"
+    },
+    {
+      "label": "table_iii",
+      "caption": "TABLE III E NERGY C OMPARISON FOR E ACH C ONDITION"
+    },
+    {
+      "label": "table_ii",
+      "caption": "TABLE II E NERGY C OMPARISON FOR E ACH G EOMETRY D ESIGN Pouch geometry"
+    }
+  ],
+  "newcommand": {},
+  "graphics": [],
+  "numbers": [
+    {
+      "page": 3,
+      "text": "Radiative Thermal Excitation Experiments were conducted in a plastic box container (540 × 450 × 310 mm) with an open lid (Fig. 3a).",
+      "numbers": [
+        "540 ×",
+        "450 ×",
+        "310",
+        "3"
+      ],
+      "score": 3.9
+    },
+    {
+      "page": 4,
+      "text": "During cooling (Fig. 4b, 4d), both actuators gradually returned to their original thickness as vapor condensed back (a) (b) (c) (d) Fig. 4.",
+      "numbers": [
+        "4",
+        "4",
+        "4"
+      ],
+      "score": 2.9
+    },
+    {
+      "page": 5,
+      "text": "The combined effect of convective heating and buoyancy assistance enabled the limb to approach 90° rotation within a shorter time period compared with the dry condition (Fig. 5b), where the joint angle dropped sharply at around 75 s, suggesting that the partial expansion alone could not maintain stable bending under gravitational load.",
+      "numbers": [
+        "90",
+        "5",
+        "75 s"
+      ],
+      "score": 2.9
+    },
+    {
+      "page": 2,
+      "text": "As shown in Fig. 1, the actuator is mechanically integrated into a 3D-printed exoskeletal limb near the hinge region.",
+      "numbers": [
+        "1,",
+        "3"
+      ],
+      "score": 2.6
+    },
+    {
+      "page": 3,
+      "text": "As illustrated in Fig. 3b, both designs share the same overall outline with a heat-sealing edge of 2.5 mm.",
+      "numbers": [
+        "3",
+        "2.5"
+      ],
+      "score": 2.6
+    },
+    {
+      "page": 4,
+      "text": "During heating (Fig. 4a, 4c), both actuators exhibited repeatable expansion as the actuator temperature approached the phase-change region.",
+      "numbers": [
+        "4",
+        "4"
+      ],
+      "score": 2.6
+    },
+    {
+      "page": 4,
+      "text": "Under radiative heating from the basking lamp, both actuators generated smooth and repeatable bending of the limb (Fig. 5a,5b).",
+      "numbers": [
+        "5",
+        "5"
+      ],
+      "score": 2.6
+    },
+    {
+      "page": 3,
+      "text": "The soft actuators were folded along the dotted line shown in Fig. 3b, enabling directional bending along a single axis in a low stiffness state.",
+      "numbers": [
+        "3"
+      ],
+      "score": 2.3
+    },
+    {
+      "page": 3,
+      "text": "Unlike the dry condition described in the previous section, where heating was provided only through radiative excitation from the heating lamp, the submerged experiments (a) (b) Fig. 3.",
+      "numbers": [
+        "3"
+      ],
+      "score": 2.3
+    },
+    {
+      "page": 5,
+      "text": "Under normal water conditions (Fig. 6a), buoyancy partially reduced the gravitational load acting on the hinge and produced a small initial upward displacement of the limb.",
+      "numbers": [
+        "6"
+      ],
+      "score": 2.3
+    },
+    {
+      "page": 1,
+      "text": "Experimental results show that the thick pouch actuator generated a larger volumetric expansion of 8.5 mm, compared with 5.8 mm for the flat design, while the flat actuator exhibited slightly higher actuation efficiency of 1.91 °/kJ compared with 1.88 °/kJ.",
+      "numbers": [
+        "8.5",
+        "5.8",
+        "1.91",
+        "1.88"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 1,
+      "text": "DOI: 10.1109/AIM65483.2026.11658089. phase-change actuators can operate as compact, self-contained devices without requiring bulky pneumatic components [11]– [14].",
+      "numbers": [
+        "10.1109",
+        "11",
+        "14"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 1,
+      "text": "Previous studies have demonstrated underwater hovering systems [19], robotic swim bladders [20], and buoyancy-mediated structures [21].",
+      "numbers": [
+        "19",
+        "20",
+        "21"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 3,
+      "text": "For the warm-water experiments, preheated water at approximately 55 °C was prepared using an electric water kettle (SEKAER, SY-618A) and delivered into the container through a 50 mL syringe (TERUMO, SS-50ESZ) connected to the tube.",
+      "numbers": [
+        "55",
+        "618",
+        "50",
+        "50"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 3,
+      "text": "When positioned 10 cm above the actuator, the lamp raised the maximum temperature to 63.9 °C, exceeding the activation threshold of 57.3 °C and producing full actuator expansion.",
+      "numbers": [
+        "10",
+        "63.9",
+        "57.3"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 3,
+      "text": "The corresponding input energy required to reach 40 °C was estimated to be 3.5 kJ and 8.1 kJ, respectively.",
+      "numbers": [
+        "40",
+        "3.5",
+        "8.1"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 4,
+      "text": "(kJ) (◦ C) 3.5 63.9 8.1 61.2 Not reach 40°C 14.4 100 A halogen illumination source was also tested as an alternative heating method, but the localized heating was insufficient to uniformly heat the actuator for phase-change activation.",
+      "numbers": [
+        "3.5",
+        "63.9",
+        "8.1",
+        "61.2",
+        "40",
+        "14.4",
+        "100"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 4,
+      "text": "Water heated to 55 °C in 48 s using a kettle was supplied instead, allowing the surrounding fluid to transfer heat to the actuator through convection and raise the working fluid above 40 °C.",
+      "numbers": [
+        "55",
+        "48 s",
+        "40"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 4,
+      "text": "The preheating process took about 2-5 minutes to preheat the surrounding space to raise the actuator temperature to slightly below the phase-change region (38 °C), after which rapid deformation occurred, causing the pouch to reach the maximum expansion.",
+      "numbers": [
+        "2",
+        "5",
+        "38"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 5,
+      "text": "Under normal water conditions, approximately 60 kJ of input energy was supplied through radiative heating over an extended period of 600 s, yet the actuator produced only limited motion with an efficiency of 0.55 °/kJ.",
+      "numbers": [
+        "60",
+        "600 s",
+        "0.55"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 6,
+      "text": "within 345 s using 48.9 kJ, corresponding to an efficiency of 1.84 °/kJ.",
+      "numbers": [
+        "345 s",
+        "48.9",
+        "1.84"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 6,
+      "text": "Tolley, “Design, fabrication and control of soft robots,” Nature, vol. 521, no. 7553, pp. 467–475, May 2015. [2] Z.",
+      "numbers": [
+        "521,",
+        "7553,",
+        "467",
+        "475,",
+        "2015",
+        "2"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 6,
+      "text": "Sameoto, “A review of electrically driven soft actuators for soft robotics,” Micromachines, vol. 13, no. 11, p. 1881, Nov. 2022. [3] A.",
+      "numbers": [
+        "13,",
+        "11,",
+        "1881,",
+        "2022",
+        "3"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 6,
+      "text": "Yang et al., “A novel, soft, cable-driven parallel robot for minimally invasive surgeries based on folded pouch actuators,” Applied Sciences, vol. 14, no. 10, p. 4095, May 2024. [5] Y.",
+      "numbers": [
+        "14,",
+        "10,",
+        "4095,",
+        "2024",
+        "5"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 6,
+      "text": "Yoon et al., “Bioinspired untethered soft robot with pumpless phase change soft actuators by bidirectional thermoelectrics,” Chemical Engineering Journal, vol. 451, p. 138794, Aug. 2022. [6] Q.",
+      "numbers": [
+        "451,",
+        "138794,",
+        "2022",
+        "6"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 6,
+      "text": "Matsumoto, “A design of fully soft robot actuated by gas-liquid phase change,” Advanced Robotics, vol. 33, no. 12, pp. 567–575, Jun. 2019. [9] X.",
+      "numbers": [
+        "33,",
+        "12,",
+        "567",
+        "575,",
+        "2019",
+        "9"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 6,
+      "text": "Yi, “Soft actuators based on liquid-vapor phase change composites,” Soft Robotics, vol. 8, no. 3, pp. 251–261, Jun. 2020. [10] D.",
+      "numbers": [
+        "8,",
+        "3,",
+        "251",
+        "261,",
+        "2020",
+        "10"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 6,
+      "text": "Neto, “Electrically-driven phase transition actuators to power soft robot designs,” Nature Communications, vol. 16, no. 1, Apr. 2025. [11] J.",
+      "numbers": [
+        "16,",
+        "1,",
+        "2025",
+        "11"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 6,
+      "text": "Han et al., “Untethered soft actuators by liquid-vapor phase transition: remote and programmable actuation,” Advanced Intelligent Systems, vol. 1, no. 8, Oct. 2019. [12] B.",
+      "numbers": [
+        "1,",
+        "8,",
+        "2019",
+        "12"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 6,
+      "text": "Hao et al., “Focused ultrasound enables selective actuation and Newton-level force output of untethered soft robots,” Nature Communications, vol. 15, no. 1, Jun. 2024. [13] L.",
+      "numbers": [
+        "15,",
+        "1,",
+        "2024",
+        "13"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 6,
+      "text": "Decroly et al., “Optimization of phase-change material–elastomer composite and integration in Kirigami-inspired Voxel-based actuators,” Frontiers in Robotics and AI, vol. 8, May 2021. [15] R.",
+      "numbers": [
+        "8,",
+        "2021",
+        "15"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 6,
+      "text": "Kim, “Pouch Motors: Printable Soft Actuators Integrated with Computational Design,” Soft Robotics, vol. 2, no. 2, pp. 59–70, May 2015. [16] A.",
+      "numbers": [
+        "2,",
+        "2,",
+        "59",
+        "70,",
+        "2015",
+        "16"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 6,
+      "text": "Yilmaz et al., “Design and scalable fast fabrication of biaxial fabric pouch motors for soft robotic artificial muscle applications,” Advanced Intelligent Systems, vol. 6, no. 8, Jun. 2024. [17] P.",
+      "numbers": [
+        "6,",
+        "8,",
+        "2024",
+        "17"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 6,
+      "text": "Zhang, “Design and computational modeling of fabric soft pneumatic actuators for wearable assistive devices,” Scientific Reports, vol. 10, no. 1, Jun. 2020. [18] N.",
+      "numbers": [
+        "10,",
+        "1,",
+        "2020",
+        "18"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 6,
+      "text": "Rodrigue, “Design of paired pouch motors for robotic applications,” Advanced Materials Technologies, vol. 4, no. 1, Oct. 2018. [19] J.",
+      "numbers": [
+        "4,",
+        "1,",
+        "2018",
+        "19"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 6,
+      "text": "Liu, “Submersible Soft-Robotic platform for Noise-Free hovering utilizing Liquid–Vapor phase transition,” Advanced Intelligent Systems, vol. 3, no. 1, Jan. 2021.",
+      "numbers": [
+        "3,",
+        "1,",
+        "2021"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 7,
+      "text": "Byun et al., “Underwater maneuvering of robotic sheets through buoyancy-mediated active flutter,” Science Robotics, vol. 6, no. 53, Apr. 2021. [22] Y.",
+      "numbers": [
+        "6,",
+        "53,",
+        "2021",
+        "22"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 7,
+      "text": "Sun et al., “Origami-inspired folding assembly of dielectric elastomers for programmable soft robots,” Microsystems & Nanoengineering, vol. 8, no. 1, Mar. 2022. [23] Y.",
+      "numbers": [
+        "8,",
+        "1,",
+        "2022",
+        "23"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 7,
+      "text": "Zhang, “Modeling and characterizing two dielectric elastomer folding actuators for Origami-Inspired robot,” IEEE Robotics and Automation Letters, vol. 7, no. 4, pp. 11775–11782, Sep. 2022. [24] H.",
+      "numbers": [
+        "7,",
+        "4,",
+        "11775",
+        "11782,",
+        "2022",
+        "24"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 7,
+      "text": "Liu, “Dielectric Elastomer-Based Actuators: A Modeling and Control Review for Non-Experts,” Actuators, vol. 13, no. 4, p. 151, Apr. 2024.",
+      "numbers": [
+        "13,",
+        "4,",
+        "151,",
+        "2024"
+      ],
+      "score": 1.9
+    },
+    {
+      "page": 1,
+      "text": "Unlike traditional rigid robots, soft robots achieve motion and manipulation through material-level deformation, enabling applications in wearable technologies, biomedical devices, and biomimetic robotic systems [3]–[7].",
+      "numbers": [
+        "3",
+        "7"
+      ],
+      "score": 1.6
+    },
+    {
+      "page": 1,
+      "text": "In these systems, a working fluid undergoes a liquid-vapor transition when heated, producing volumetric expansion that can drive bending, extension, or contraction [8]–[10].",
+      "numbers": [
+        "8",
+        "10"
+      ],
+      "score": 1.6
+    },
+    {
+      "page": 1,
+      "text": "By heat-sealing thin membranes to enclose a working fluid, pouch motors can generate directional deformation with minimal structural complexity [15]–[18].",
+      "numbers": [
+        "15",
+        "18"
+      ],
+      "score": 1.6
+    },
+    {
+      "page": 2,
+      "text": "HFE-71DE was selected as the working fluid due to its low boiling point (approximately 41 °C) and chemical stability.",
+      "numbers": [
+        "71",
+        "41"
+      ],
+      "score": 1.6
+    },
+    {
+      "page": 3,
+      "text": "A reptile basking lamp (MARUKAN, RPS-26) positioned approximately 10 cm above the actuator served as the primary heating source, providing localized radiative heating.",
+      "numbers": [
+        "26",
+        "10"
+      ],
+      "score": 1.6
+    },
+    {
+      "page": 3,
+      "text": "This folding-joint concept is inspired by folding actuators used in origami-inspired soft robots [22]–[24].",
+      "numbers": [
+        "22",
+        "24"
+      ],
+      "score": 1.6
+    },
+    {
+      "page": 3,
+      "text": "Table I summarizes the heating sources, input power, heating time required to raise the actuator temperature from 25 °C to 40 °C, which corresponds to the onset of the phase-change process, and the estimated input energy for each method.",
+      "numbers": [
+        "25",
+        "40"
+      ],
+      "score": 1.6
+    },
+    {
+      "page": 3,
+      "text": "Increasing the lamp distance to 15 cm reduced the maximum temperature to 61.2 °C, resulting in partial actuation due to the lower heating intensity and uneven temperature distribution.",
+      "numbers": [
+        "15",
+        "61.2"
+      ],
+      "score": 1.6
+    },
+    {
+      "page": 4,
+      "text": "Although the exposed portion of the submerged actuator reached 47.8 °C, the surrounding water absorbed part of the heat, reaching approximately 39.6 °C and preventing the submerged portion of the working fluid from reaching the phase-change temperature.",
+      "numbers": [
+        "47.8",
+        "39.6"
+      ],
+      "score": 1.6
+    },
+    {
+      "page": 4,
+      "text": "The thick pouch showed a larger volumetric deformation, reaching a maximum thickness of approximately 8.5 mm, whereas the flat pouch expanded to about 5.8 mm.",
+      "numbers": [
+        "8.5",
+        "5.8"
+      ],
+      "score": 1.6
+    },
+    {
+      "page": 4,
+      "text": "The flat actuator required approximately 47 kJ, while the thick actuator required approximately 48 kJ of input energy under identical heating conditions.",
+      "numbers": [
+        "47",
+        "48"
+      ],
+      "score": 1.6
+    },
+    {
+      "page": 5,
+      "text": "This result suggests that the thick actuator provides larger volumetric expansion (8.5 mm versus 5.8 mm thickness), while the flat geometry converts thermal energy into mechanical motion more efficiently due to its lower thermal mass.",
+      "numbers": [
+        "8.5",
+        "5.8"
+      ],
+      "score": 1.6
+    },
+    {
+      "page": 5,
+      "text": "Buoyancy-Assisted Motion in Submerged Conditions In Fig. 4a and Fig. 4c, the red dotted line indicates the inner frame space.",
+      "numbers": [
+        "4",
+        "4"
+      ],
+      "score": 1.6
+    },
+    {
+      "page": 5,
+      "text": "The limb was placed in the stand chamber and partially submerged to evaluate the interaction between thermal actuation and buoyancy under two water conditions: normal water (25 °C) and warm water (55 °C).",
+      "numbers": [
+        "25",
+        "55"
+      ],
+      "score": 1.6
+    },
+    {
+      "page": 6,
+      "text": "Gockowski et al., “Improving the efficiency of soft phase-change actuators using thermodynamic analysis,” Soft Robotics, Jul. 2025. [14] G.",
+      "numbers": [
+        "2025",
+        "14"
+      ],
+      "score": 1.6
+    }
+  ],
+  "readme_excerpt": "",
+  "links": [],
+  "site_colors": [],
+  "full_text_excerpt": "arXiv:2612.25893v1 [cs.RO] 16 Dec 2026\n\nBuoyancy-Assisted Phase-Change Actuation of a\nSoft Robotic Limb Using Ambient Thermal Stimuli\n1st Kawinna Nipatphonsakun\n\n2nd Tetsuyou Watanabe\n\nInstitute of Science and Engineering\nKanazawa University\nKanazawa, Japan\nkawinna-nipat@se.kanazawa-u.ac.jp\n\nInstitute of Science and Engineering\nKanazawa University\nKanazawa, Japan\ntwata@se.kanazawa-u.ac.jp\n\nAbstract—Phase-change actuators provide a compact approach\nfor untethered soft robotics by converting thermal energy into\nvolumetric expansion of a working fluid. This study investigates\na phase-change pouch actuator operating in a hybrid air-water\nenvironment, where thermal excitation and buoyancy jointly\ninfluence motion. A pouch filled with HFE-71DE was integrated\ninto a lightweight exoskeletal limb that produces rotational\nbending at a hinge. Temperature response under different heating\nmethods was … [truncated for demonstration; see NOTICE.md]",
+  "pages": 7,
+  "_note": "Third-party public paper (arXiv:2612.25893). Verbatim excerpts are kept short for commentary and demonstration; regenerate the full digest from your own copy of the PDF."
+}

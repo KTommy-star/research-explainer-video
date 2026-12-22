@@ -1,0 +1,417 @@
+{
+  "meta": {
+    "title": "Template regression fixture — matrix, chart, gauge, fork, lanes, outro (neutral, fictional sample data)",
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "duration": 47.0,
+    "brand": "DEMO",
+    "brandSub": "TEMPLATE REGRESSION",
+    "theme": {
+      "dark": {
+        "bg0": "#0f141b",
+        "bg1": "#080c11",
+        "deep": "#141b25",
+        "mid": "#1b2532",
+        "glow": "#26384a",
+        "ink": "#f3f1ea",
+        "accent1": "#7cc4ff",
+        "accent2": "#ffb27c",
+        "accent3": "#ff8a8a",
+        "muted": "#9aa7b8"
+      },
+      "light": {
+        "bg": "#f4f2ec",
+        "wash1": "#e9eef5",
+        "wash2": "#f7ecdf",
+        "wash3": "#e8eef0",
+        "ink": "#141a24",
+        "inkSoft": "#46546a",
+        "accent1": "#1f5f8b",
+        "accent2": "#b0622a",
+        "accent3": "#b0413e",
+        "navy": "#141d2c",
+        "track": "#dde1e8"
+      }
+    },
+    "themeNote": "Neutral default theme; all copy and numbers below are fictional placeholders for layout regression only (not a paper claim).",
+    "referenceDemo": false,
+    "project": {
+      "title": "Template regression fixture (fictional sample data)",
+      "venue": "",
+      "anonymized": false
+    },
+    "cast": []
+  },
+  "audio": {
+    "bed": "none"
+  },
+  "scenes": [
+    {
+      "id": "mx",
+      "type": "matrix",
+      "start": 0,
+      "end": 8,
+      "mode": "light",
+      "trans": "cut",
+      "chapter": "05 / COVERAGE MATRIX",
+      "eyebrow": "WORKED EXAMPLE",
+      "title": [
+        {
+          "t": "Who reports\n"
+        },
+        {
+          "t": "what?",
+          "s": "serif c-green"
+        }
+      ],
+      "columns": [
+        "PLAN",
+        "RUN",
+        "CHECK",
+        "SHARE",
+        "LOG"
+      ],
+      "rows": [
+        {
+          "label": "Study A",
+          "cells": [
+            "T C",
+            "S",
+            "-",
+            "S",
+            "S"
+          ]
+        },
+        {
+          "label": "Study B",
+          "cells": [
+            "T A",
+            "C",
+            "-",
+            "C",
+            "-"
+          ]
+        },
+        {
+          "label": "Study C",
+          "cells": [
+            "C",
+            "S",
+            "-",
+            "A",
+            "S"
+          ]
+        },
+        {
+          "label": "Study D",
+          "cells": [
+            "T S",
+            "C S",
+            "-",
+            "C S A",
+            "A"
+          ]
+        },
+        {
+          "label": "Study E",
+          "cells": [
+            "C A",
+            "A",
+            "-",
+            "C A",
+            "S"
+          ]
+        },
+        {
+          "label": "Study F",
+          "cells": [
+            "T",
+            "S",
+            "S",
+            "S A E",
+            "-"
+          ]
+        },
+        {
+          "label": "Study G",
+          "cells": [
+            "X",
+            "-",
+            "X",
+            "S A",
+            "-"
+          ]
+        }
+      ],
+      "legend": [
+        {
+          "code": "T",
+          "label": "in theory"
+        },
+        {
+          "code": "C",
+          "label": "in code"
+        },
+        {
+          "code": "S",
+          "label": "in study"
+        },
+        {
+          "code": "A",
+          "label": "in appendix"
+        },
+        {
+          "code": "E",
+          "label": "in extra runs"
+        },
+        {
+          "code": "X",
+          "label": "not reported"
+        }
+      ],
+      "note": "Placeholder matrix — fictional rows for template regression only",
+      "focus": {
+        "at": 4.5,
+        "row": 3,
+        "q": "FOCAL ROW",
+        "title": "Study D",
+        "sub": "Which columns are covered?"
+      }
+    },
+    {
+      "id": "ch",
+      "type": "chart",
+      "start": 8,
+      "end": 19,
+      "mode": "light",
+      "trans": "cut",
+      "chapter": "06 / EFFORT",
+      "eyebrow": "WORKED EXAMPLE",
+      "title": [
+        {
+          "t": "Does the guided\n"
+        },
+        {
+          "t": "path cost less?",
+          "s": "serif c-green"
+        }
+      ],
+      "meta": [
+        "Fictional sample data (not a paper claim)",
+        "Same budget on both arms"
+      ],
+      "headers": [
+        "Route",
+        "Steps",
+        "Passes"
+      ],
+      "rows": [
+        {
+          "key": "A",
+          "label": "Baseline path",
+          "steps": 1260,
+          "passes": 42,
+          "color": "green",
+          "at": 1.8
+        },
+        {
+          "key": "B",
+          "label": "Guided path",
+          "sub": "Checks before the edit",
+          "steps": 980,
+          "passes": 44,
+          "color": "gold",
+          "at": 6.5
+        }
+      ],
+      "scaleMax": 1400,
+      "delta": {
+        "at": 8.2,
+        "label": "B minus A",
+        "values": [
+          "-280 steps",
+          "+2 passes"
+        ]
+      }
+    },
+    {
+      "id": "gg",
+      "type": "gauge",
+      "start": 19,
+      "end": 28,
+      "mode": "light",
+      "trans": "cut",
+      "chapter": "07 / GAIN",
+      "eyebrow": "WORKED EXAMPLE",
+      "title": [
+        {
+          "t": "How large is "
+        },
+        {
+          "t": "the gain?",
+          "s": "serif-i c-green"
+        }
+      ],
+      "gauge": {
+        "from": 4,
+        "to": 8,
+        "max": 10,
+        "at": 1.6,
+        "dur": 3.2
+      },
+      "stat": {
+        "label": "Mean paired gain",
+        "from": 0.4,
+        "to": 1.3,
+        "unit": "points",
+        "at": 4.0,
+        "dur": 2.2
+      },
+      "ci": {
+        "at": 5.6,
+        "text": "95% interval",
+        "from": "0.5",
+        "to": "2.1"
+      },
+      "caption": "Placeholder gauge — fictional sample data.",
+      "captionAt": 6.5,
+      "footnote": "Fictional values for template regression only."
+    },
+    {
+      "id": "fk",
+      "type": "fork",
+      "start": 28,
+      "end": 34,
+      "mode": "dark",
+      "trans": "cut",
+      "chapter": "08 / DECISION",
+      "eyebrow": "08 / DECISION",
+      "title": [
+        {
+          "t": "Two ways forward"
+        }
+      ],
+      "subtitle": [
+        {
+          "t": "Which path do you pay for?",
+          "s": "serif-i c-mint"
+        }
+      ],
+      "startLabel": "Same starting point",
+      "branches": [
+        {
+          "label": "Keep the current plan",
+          "color": "mint"
+        },
+        {
+          "label": "Adopt the guided plan",
+          "color": "amber"
+        }
+      ],
+      "drawAt": 1.4,
+      "caption": "Placeholder copy for the fork template.",
+      "captionAt": 5.0
+    },
+    {
+      "id": "ln",
+      "type": "lanes",
+      "start": 34,
+      "end": 41,
+      "mode": "dark",
+      "trans": "cut",
+      "chapter": "09 / PLAN",
+      "eyebrow": "09 / PLAN",
+      "title": [
+        {
+          "t": "Two ways to spend the budget"
+        }
+      ],
+      "subtitle": "PLAN A / PLAN B",
+      "lanes": [
+        {
+          "label": "Plan A",
+          "color": "mint",
+          "at": 1.0,
+          "steps": [
+            {
+              "l": "Draft",
+              "sub": "START",
+              "at": 1.0
+            },
+            {
+              "l": "Test",
+              "sub": "RUN",
+              "at": 1.5
+            },
+            {
+              "l": "Share",
+              "sub": "LOG",
+              "at": 2.0
+            }
+          ]
+        },
+        {
+          "label": "Plan B",
+          "color": "amber",
+          "at": 1.6,
+          "steps": [
+            {
+              "l": "Draft",
+              "sub": "START",
+              "at": 1.6
+            },
+            {
+              "l": "Test",
+              "sub": "RUN",
+              "at": 2.1
+            },
+            {
+              "l": "Share",
+              "sub": "LOG",
+              "at": 2.6
+            }
+          ]
+        }
+      ],
+      "caption": "Placeholder copy for the lanes template.",
+      "captionAt": 4.0
+    },
+    {
+      "id": "ou",
+      "type": "outro",
+      "start": 41,
+      "end": 47,
+      "mode": "light",
+      "trans": "cut",
+      "chapter": "10 / OUTRO",
+      "title": [
+        {
+          "t": "Your title\n"
+        },
+        {
+          "t": "here.",
+          "s": "serif c-green"
+        }
+      ],
+      "subtitle": "Your venue and one-line claim",
+      "authors": [
+        "Your Name"
+      ],
+      "footer": [
+        {
+          "mark": "YOU",
+          "name": "YOUR AFFILIATION",
+          "sub": "placeholder footer"
+        }
+      ],
+      "qr": [
+        {
+          "img": "assets/qr_repo.png",
+          "label": "Source code",
+          "sub": "GITHUB"
+        }
+      ]
+    }
+  ]
+}

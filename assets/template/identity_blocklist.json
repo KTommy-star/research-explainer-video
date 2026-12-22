@@ -1,0 +1,7 @@
+{
+  "_howto": "Optional reference-identity guards. Shipped empty. Copy to identity_blocklist.local.json (git-ignored) and fill: banned_phrases (unicode-normalised, lower-case), brand_words (lower-case), signature_colours {\"dark.accent1\": \"#RRGGBB\", ...}, reference_narration (one sentence per item). qa_semantics.py merges both files; empty lists disable the corresponding check.",
+  "banned_phrases": [],
+  "brand_words": [],
+  "signature_colours": {},
+  "reference_narration": []
+}

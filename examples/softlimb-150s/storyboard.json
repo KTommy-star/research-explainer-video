@@ -1,0 +1,1197 @@
+{
+  "meta": {
+    "title": "Warm water, one hinge — a 150 s promo for a third-party soft-robotics paper",
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "duration": 150.0,
+    "brand": "S-LIMB",
+    "brandSub": "AMBIENT THERMAL ACTUATION",
+    "project": {
+      "title": "Buoyancy-Assisted Phase-Change Actuation of a Soft Robotic Limb Using Ambient Thermal Stimuli",
+      "venue": "IEEE AIM 2026 · arXiv:2612.25893",
+      "anonymized": false
+    },
+    "referenceDemo": false,
+    "theme": {
+      "dark": {
+        "bg0": "#0e0a16",
+        "bg1": "#06040c",
+        "deep": "#150e24",
+        "mid": "#1f1636",
+        "glow": "#2c1d45",
+        "ink": "#fdf6ec",
+        "accent1": "#9b7bf0",
+        "accent2": "#ffb054",
+        "accent3": "#e06c70",
+        "muted": "#a79bc2"
+      },
+      "light": {
+        "bg": "#f7f4ef",
+        "wash1": "#ece7f8",
+        "wash2": "#fff0dd",
+        "wash3": "#f3e8ef",
+        "ink": "#171326",
+        "inkSoft": "#4a4560",
+        "accent1": "#4f38a0",
+        "accent2": "#a85a0e",
+        "accent3": "#b03a3a",
+        "navy": "#180f2b",
+        "track": "#e3ddec"
+      },
+      "fx": {
+        "curtainDark": "#1b1330",
+        "curtainDark2": "#120c22",
+        "curtainLight": "#f5f1ea",
+        "curtainLight2": "#ece7dd",
+        "stripe": [
+          "#d6c9ff",
+          "#a98bf5",
+          "#8a69e8"
+        ],
+        "tunnelBg": "14,10,22",
+        "tunnelGold": "255,176,84",
+        "tunnelCyan": "155,123,240",
+        "flashDark": "#a79bc2",
+        "flashLight": "#FFFFFF",
+        "star": "215,205,240",
+        "starGlow": "155,123,240"
+      }
+    },
+    "themeNote": "Palette from the paper's own figures via tools/style_extract.py (FLIR thermal plots img-012/020 + prototype photo img-000): extracted #0E0A16 / #2C1D45 / #966CE0 / #E0BB6C / #E06C70; contrast-reviewed tokens (ink/bg 18.4:1, accents 5.1–10.7:1). No reference tokens; the paper has no website, so no site colours were used.",
+    "cast": [
+      {
+        "id": "g1",
+        "role": "hero — 3D re-creation of the paper's single-limb robot: two 3D-printed limb segments joined by a hinge with a sealed transparent pouch actuator, under a warm basking lamp",
+        "source": "generated",
+        "grounding": "Prototype of the single-limb robot with a phase-change soft actuator embedded in a 3D-printed exoskeletal limb",
+        "asset": "assets/hero_softlimb.png"
+      },
+      {
+        "id": "m1",
+        "role": "layered pouch motif (thick pouch with 2 mm spacer vs flat pouch)",
+        "source": "builtin",
+        "grounding": "The thick actuator includes an internal spacer with a thickness of 2 mm to maintain the internal cavity during fabrication and provide additional expansion space for the working fluid.",
+        "asset": "builtin:motif:stack"
+      },
+      {
+        "id": "m2",
+        "role": "thermal-to-torque chain motif (pressure, buoyancy, gravity torques)",
+        "source": "builtin",
+        "grounding": "The net torque acting on the limb can therefore be expressed as",
+        "asset": "builtin:motif:flow"
+      },
+      {
+        "id": "p1",
+        "role": "real title page",
+        "source": "paper_page",
+        "grounding": "paper.pdf p.1",
+        "asset": "assets/paper_page1.png"
+      },
+      {
+        "id": "p2",
+        "role": "real page 4 with Fig. 4 and Table I",
+        "source": "paper_page",
+        "grounding": "paper.pdf p.4 Fig. 4 / Table I",
+        "asset": "assets/paper_page4.png"
+      },
+      {
+        "id": "p3",
+        "role": "real Fig. 1 prototype photo",
+        "source": "paper_figure",
+        "grounding": "Fig. 1 prototype of the single-limb robot",
+        "asset": "assets/figs/fig1_prototype.png"
+      },
+      {
+        "id": "p4",
+        "role": "real Fig. 3b pouch designs (thick vs flat)",
+        "source": "paper_figure",
+        "grounding": "Fig. 3b dimensions of the pouch actuators with the thick and the flat design",
+        "asset": "assets/figs/fig3b_pouch_designs.png"
+      },
+      {
+        "id": "p5",
+        "role": "real Fig. 6a submerged normal-water data",
+        "source": "paper_figure",
+        "grounding": "Fig. 6 joint angle in different conditions submerged normal water",
+        "asset": "assets/figs/fig6a_normal_water.png"
+      }
+    ]
+  },
+  "audio": {
+    "bed": "synth",
+    "bedGainDb": -27.0,
+    "sfxGain": 0.32,
+    "targetLufs": -14.0,
+    "truePeakDb": -2.2,
+    "edgeVoice": "en-US-EmmaNeural",
+    "edgeRate": "+4%",
+    "narration": [
+      {
+        "start": 0.25,
+        "file": "audio/narr_01.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "No pump. No motor. Can warm water and ambient heat bend a soft robotic limb?"
+      },
+      {
+        "start": 6.15,
+        "file": "audio/narr_02.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "A single pouch, a hinge, and a little fluid."
+      },
+      {
+        "start": 10.3,
+        "file": "audio/narr_03.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+8%",
+        "text": "A sealed polyethylene pouch holds a few drops of HFE-71DE fluid."
+      },
+      {
+        "start": 15.3,
+        "file": "audio/narr_04.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "Partially submerged, buoyancy lifts the limb and eases the load on the hinge."
+      },
+      {
+        "start": 20.2,
+        "file": "audio/narr_05.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+12%",
+        "text": "When it warms, the expanding pouch pushes the hinge, rotating the lower limb."
+      },
+      {
+        "start": 25.55,
+        "file": "audio/narr_06.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+14%",
+        "text": "This is a seven-page study from Kanazawa University."
+      },
+      {
+        "start": 28.55,
+        "file": "audio/narr_07.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+10%",
+        "text": "The thick pouch expands to 8.5 millimetres; the flat design, 5.8."
+      },
+      {
+        "start": 33.25,
+        "file": "audio/narr_08.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+8%",
+        "text": "Both bend the limb to 90 degrees in air."
+      },
+      {
+        "start": 36.35,
+        "file": "audio/narr_09.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "Heat the fluid to about 45 degrees, and vapour pressure builds inside the sealed pouch."
+      },
+      {
+        "start": 41.1,
+        "file": "audio/narr_10.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "Net torque is pressure torque, plus buoyancy torque, minus gravity torque."
+      },
+      {
+        "start": 46.35,
+        "file": "audio/narr_11.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "So a thicker pouch should always win?"
+      },
+      {
+        "start": 49.4,
+        "file": "audio/narr_12.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+18%",
+        "text": "Not quite. Thick expands more; flat is slightly more efficient, with less thermal mass and less fluid."
+      },
+      {
+        "start": 56.35,
+        "file": "audio/narr_13.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+12%",
+        "text": "Same lamp: thick expands 8.5 millimetres, at 1.88 degrees per kilojoule."
+      },
+      {
+        "start": 61.4,
+        "file": "audio/narr_14.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+8%",
+        "text": "Flat expands 5.8 millimetres, at 1.91 degrees per kilojoule."
+      },
+      {
+        "start": 65.72,
+        "file": "audio/narr_15.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+10%",
+        "text": "Two point seven millimetres more expansion; a touch less efficiency."
+      },
+      {
+        "start": 70.35,
+        "file": "audio/narr_16.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+6%",
+        "text": "At 25 degrees, buoyancy helps, but water drains the heat."
+      },
+      {
+        "start": 73.95,
+        "file": "audio/narr_17.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+8%",
+        "text": "Only 33 degrees after 600 seconds and 60 kilojoules."
+      },
+      {
+        "start": 78.05,
+        "file": "audio/narr_18.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+8%",
+        "text": "Warm water at 55 degrees reaches 90 degrees in 345 seconds."
+      },
+      {
+        "start": 84.35,
+        "file": "audio/narr_19.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+6%",
+        "text": "That is 1.84 degrees per kilojoule, against 0.55 in normal water."
+      },
+      {
+        "start": 89.35,
+        "file": "audio/narr_20.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "Convective heat and buoyancy together make the difference."
+      },
+      {
+        "start": 94.35,
+        "file": "audio/narr_21.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+6%",
+        "text": "In cold water, the water stayed near 39.6, while the exposed pouch reached 47.8."
+      },
+      {
+        "start": 102.3,
+        "file": "audio/narr_22.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+16%",
+        "text": "A 100 watt lamp at ten centimetres: 35 seconds, 3.5 kilojoules."
+      },
+      {
+        "start": 107.28,
+        "file": "audio/narr_23.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+24%",
+        "text": "At 15 centimetres: 81 seconds, 8.1 kilojoules, only partial actuation."
+      },
+      {
+        "start": 112.32,
+        "file": "audio/narr_24.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+24%",
+        "text": "Kettle: 48 seconds, 14.4 kilojoules."
+      },
+      {
+        "start": 116.35,
+        "file": "audio/narr_25.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+8%",
+        "text": "Three loose ends remain: heat leakage, only the thick pouch in water, and spacer and fluid volume changing together."
+      },
+      {
+        "start": 122.9,
+        "file": "audio/narr_26.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "Future work: embedded heating, faster actuation, better efficiency."
+      },
+      {
+        "start": 128.35,
+        "file": "audio/narr_27.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "So the answer is not a bigger pump, or a heavier battery."
+      },
+      {
+        "start": 132.4,
+        "file": "audio/narr_28.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "Warm water, convective heat, and a hinge: ambient heat becomes motion."
+      },
+      {
+        "start": 138.45,
+        "file": "audio/narr_29.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "Phase-change pouch actuation: a small step toward amphibious soft robots."
+      },
+      {
+        "start": 142.9,
+        "file": "audio/narr_30.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "One pouch, one hinge, and the environment does the rest."
+      }
+    ],
+    "sfx": [
+      {
+        "t": 24.72,
+        "type": "tunnel"
+      },
+      {
+        "t": 35.85,
+        "type": "curtain"
+      },
+      {
+        "t": 46.0,
+        "type": "flash"
+      },
+      {
+        "t": 55.85,
+        "type": "curtain"
+      },
+      {
+        "t": 70.0,
+        "type": "flash"
+      },
+      {
+        "t": 83.85,
+        "type": "curtain"
+      },
+      {
+        "t": 94.0,
+        "type": "flash"
+      },
+      {
+        "t": 101.85,
+        "type": "curtain"
+      },
+      {
+        "t": 115.85,
+        "type": "curtain"
+      },
+      {
+        "t": 128.0,
+        "type": "flash"
+      },
+      {
+        "t": 137.85,
+        "type": "curtain"
+      },
+      {
+        "t": 26.9,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 27.32,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 27.74,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 57.8,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 62.2,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 65.2,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 73.6,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 76.4,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 81.2,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 103.8,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 107.4,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 109.8,
+        "type": "tick",
+        "gain": 0.13
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hero",
+      "start": 0.0,
+      "end": 10.0,
+      "mode": "dark",
+      "trans": "cut",
+      "chrome": false,
+      "art": "assets/hero_softlimb.png",
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "AN EXPERIMENTAL STUDY",
+          "title": [
+            {
+              "t": "No pump.\nNo motor.\n"
+            },
+            {
+              "t": "Just heat?",
+              "s": "serif-i c-mint"
+            }
+          ],
+          "keywords": [
+            {
+              "l": "Phase change",
+              "c": "amber"
+            },
+            {
+              "l": "Buoyancy",
+              "c": "mint"
+            },
+            {
+              "l": "Exoskeleton",
+              "c": "coral"
+            }
+          ],
+          "footnote": "Buoyancy-Assisted Phase-Change Actuation of a Soft Robotic Limb"
+        },
+        {
+          "at": 6.0,
+          "eyebrow": "AN EXPERIMENTAL STUDY",
+          "title": [
+            {
+              "t": "One pouch.\nOne hinge.\n"
+            },
+            {
+              "t": "Heat and water.",
+              "s": "serif-i c-mint"
+            }
+          ],
+          "footnote": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "chapter",
+      "start": 10.0,
+      "end": 15.0,
+      "mode": "dark",
+      "trans": "cut",
+      "chapter": "01 / MECHANISM",
+      "accent": "amber",
+      "art": "builtin:motif:stack",
+      "series": {
+        "index": 1,
+        "labels": [
+          "01",
+          "02",
+          "03"
+        ]
+      },
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "01 / PHASE-CHANGE POUCH",
+          "accent": "amber",
+          "title": [
+            {
+              "t": "Phase-change pouch",
+              "s": "c-amber"
+            }
+          ],
+          "subtitle": "A sealed pouch of HFE-71DE boils near 41 °C.",
+          "subColor": "amber"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "chapter",
+      "start": 15.0,
+      "end": 20.0,
+      "mode": "dark",
+      "trans": "cut",
+      "chapter": "01 / MECHANISM",
+      "accent": "mint",
+      "art": "builtin:motif:flow",
+      "series": {
+        "index": 2,
+        "labels": [
+          "01",
+          "02",
+          "03"
+        ]
+      },
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "02 / BUOYANCY-ASSISTED",
+          "accent": "mint",
+          "title": [
+            {
+              "t": "Buoyancy-assisted",
+              "s": "c-mint"
+            }
+          ],
+          "subtitle": "In water, buoyant lift takes weight off the joint.",
+          "subColor": "mint"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "chapter",
+      "start": 20.0,
+      "end": 25.0,
+      "mode": "dark",
+      "trans": "cut",
+      "chapter": "01 / MECHANISM",
+      "accent": "coral",
+      "art": "assets/hero_softlimb.png",
+      "camPan": [
+        46,
+        -12
+      ],
+      "series": {
+        "index": 3,
+        "labels": [
+          "01",
+          "02",
+          "03"
+        ]
+      },
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "03 / EXOSKELETAL LIMB",
+          "accent": "coral",
+          "title": [
+            {
+              "t": "Exoskeletal limb",
+              "s": "c-coral"
+            }
+          ],
+          "subtitle": "A pouch at the hinge turns pressure into a bend.",
+          "subColor": "coral"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "type": "paper",
+      "start": 25.0,
+      "end": 36.0,
+      "mode": "light",
+      "trans": "tunnel",
+      "chapter": "02 / THE PAPER",
+      "eyebrow": "ARXIV:2612.25893 · © 2026 IEEE",
+      "title": [
+        {
+          "t": "Buoyancy-Assisted\nPhase-Change Actuation\n"
+        },
+        {
+          "t": "of a Soft Robotic Limb",
+          "s": "serif c-green"
+        }
+      ],
+      "authors": [
+        "Kawinna Nipatphonsakun",
+        "Tetsuyou Watanabe"
+      ],
+      "stats": [
+        {
+          "v": 8.5,
+          "l": "Thick pouch expansion (mm)",
+          "c": "gold",
+          "d": 1
+        },
+        {
+          "v": 5.8,
+          "l": "Flat pouch expansion (mm)",
+          "c": "green",
+          "d": 1
+        },
+        {
+          "v": 90,
+          "l": "Joint angle in air (°)",
+          "c": "red"
+        }
+      ],
+      "statsAt": 1.9,
+      "pages": [
+        "assets/paper_page1.png",
+        "assets/paper_page4.png"
+      ],
+      "pageLayout": [
+        {
+          "x": 196,
+          "y": 34,
+          "r": 3.6,
+          "z": 1
+        },
+        {
+          "x": 52,
+          "y": 74,
+          "r": -2.4,
+          "z": 2
+        }
+      ],
+      "titlePx": 76
+    },
+    {
+      "id": "s06",
+      "type": "chapter",
+      "start": 36.0,
+      "end": 46.0,
+      "mode": "dark",
+      "trans": "curtain",
+      "chapter": "03 / HOW IT WORKS",
+      "accent": "amber",
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "HOW IT WORKS",
+          "accent": "amber",
+          "title": [
+            {
+              "t": "Heat arrives.\n"
+            },
+            {
+              "t": "What actually moves?",
+              "s": "serif-i c-amber"
+            }
+          ]
+        },
+        {
+          "at": 4.2,
+          "eyebrow": "FROM WARMTH TO TORQUE",
+          "accent": "amber",
+          "title": [
+            {
+              "t": "Vapour pushes the hinge."
+            }
+          ],
+          "subtitle": "Net torque = pressure torque + buoyancy torque − gravity torque.",
+          "subColor": "amber",
+          "items": [
+            {
+              "eyebrow": "PHASE CHANGE",
+              "text": "Liquid turns to vapour near 45 °C.",
+              "c": "amber"
+            },
+            {
+              "eyebrow": "TORQUE BALANCE",
+              "text": "τ = τp + τb − τg.",
+              "c": "mint"
+            }
+          ],
+          "itemsAt": [
+            0.9,
+            2.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "fork",
+      "start": 46.0,
+      "end": 56.0,
+      "mode": "dark",
+      "trans": "flash",
+      "chapter": "04 / DESIGN QUESTION",
+      "eyebrow": "04 / DESIGN QUESTION",
+      "title": [
+        {
+          "t": "Thicker pouch."
+        }
+      ],
+      "subtitle": [
+        {
+          "t": "Does the thicker pouch bend better?",
+          "s": "serif-i c-mint"
+        }
+      ],
+      "startLabel": "Same lamp · same limb",
+      "branches": [
+        {
+          "label": "Thick pouch",
+          "sub": "8.5 mm expansion",
+          "color": "amber"
+        },
+        {
+          "label": "Flat pouch",
+          "sub": "1.91 °/kJ efficiency",
+          "color": "mint"
+        }
+      ],
+      "drawAt": 1.3,
+      "caption": "Thick: 0.4 mL vs 0.2 mL — spacer and fill both change.",
+      "captionAt": 5.0
+    },
+    {
+      "id": "s08",
+      "type": "chart",
+      "start": 56.0,
+      "end": 70.0,
+      "mode": "light",
+      "trans": "curtain",
+      "chapter": "05 / GEOMETRY",
+      "eyebrow": "FIG. 4 & TABLE II",
+      "claimId": "C3",
+      "title": [
+        {
+          "t": "Does a thicker pouch\nexpand more?"
+        }
+      ],
+      "meta": [
+        "Reported values · same 100 W lamp at 10 cm",
+        "Fig. 4 curves N = 2 · 0.4 mL vs 0.2 mL",
+        "Efficiency: Table II (thick 1.875 → 1.88); flat slightly higher at 1.91"
+      ],
+      "headers": [
+        "Geometry",
+        "Peak expansion (mm)",
+        "Efficiency (°/kJ)"
+      ],
+      "rows": [
+        {
+          "key": "T",
+          "label": "Thick pouch (2 mm spacer)",
+          "sub": "0.4 mL HFE-71DE",
+          "steps": 8.5,
+          "passes": 1.88,
+          "decimals": 1,
+          "passDecimals": 2,
+          "color": "gold",
+          "at": 1.8
+        },
+        {
+          "key": "F",
+          "label": "Flat pouch (no spacer)",
+          "sub": "0.2 mL HFE-71DE",
+          "steps": 5.8,
+          "passes": 1.91,
+          "decimals": 1,
+          "passDecimals": 2,
+          "color": "green",
+          "at": 6.2
+        }
+      ],
+      "scaleMax": 10,
+      "delta": {
+        "at": 9.2,
+        "label": "Reported thick − flat",
+        "values": [
+          "+2.7 mm",
+          "−0.035 °/kJ"
+        ]
+      }
+    },
+    {
+      "id": "s09",
+      "type": "chart",
+      "start": 70.0,
+      "end": 84.0,
+      "mode": "light",
+      "trans": "flash",
+      "chapter": "06 / WATER TEST",
+      "eyebrow": "FIG. 6 & TABLE III",
+      "claimId": "C5",
+      "title": [
+        {
+          "t": "Which water\nbends the limb?"
+        }
+      ],
+      "meta": [
+        "Partially submerged · thick pouch",
+        "Normal 25 °C vs warm 55 °C (kettle-preheated)"
+      ],
+      "headers": [
+        "Water condition",
+        "Peak joint angle (°)",
+        "Input energy (kJ)"
+      ],
+      "rows": [
+        {
+          "key": "N",
+          "label": "Normal water (25 °C)",
+          "sub": "600 s of lamp heating",
+          "steps": 33,
+          "passes": 60,
+          "color": "gold",
+          "at": 3.6
+        },
+        {
+          "key": "W",
+          "label": "Warm water (55 °C)",
+          "sub": "345 s · kettle 48 s / 14.4 kJ",
+          "steps": 90,
+          "passes": 48.9,
+          "passDecimals": 1,
+          "color": "green",
+          "at": 6.4
+        }
+      ],
+      "scaleMax": 100,
+      "delta": {
+        "at": 11.2,
+        "label": "Warm minus normal",
+        "values": [
+          "+57°",
+          "−11.1 kJ"
+        ]
+      }
+    },
+    {
+      "id": "s10",
+      "type": "lanes",
+      "start": 84.0,
+      "end": 94.0,
+      "mode": "dark",
+      "trans": "curtain",
+      "chapter": "07 / ENERGY",
+      "eyebrow": "TABLE III / ENERGY PER DEGREE",
+      "title": [
+        {
+          "t": "Same limb,\ntwo energy budgets."
+        }
+      ],
+      "subtitle": "WARM WATER 55 °C / NORMAL WATER 25 °C",
+      "lanes": [
+        {
+          "label": "Warm water, 55 °C",
+          "color": "mint",
+          "at": 1.0,
+          "steps": [
+            {
+              "l": "345 s",
+              "sub": "HEATING TIME",
+              "at": 1.0
+            },
+            {
+              "l": "48.9 kJ",
+              "sub": "INPUT ENERGY",
+              "at": 1.6
+            },
+            {
+              "l": "1.84 °/kJ",
+              "sub": "EFFICIENCY",
+              "at": 2.2
+            }
+          ]
+        },
+        {
+          "label": "Normal water, 25 °C",
+          "color": "amber",
+          "at": 1.6,
+          "steps": [
+            {
+              "l": "600 s",
+              "sub": "HEATING TIME",
+              "at": 1.6
+            },
+            {
+              "l": "60 kJ",
+              "sub": "INPUT ENERGY",
+              "at": 2.2
+            },
+            {
+              "l": "0.55 °/kJ",
+              "sub": "EFFICIENCY",
+              "at": 2.8
+            }
+          ]
+        }
+      ],
+      "caption": "Kettle pre-heating: 48 s, 14.4 kJ; warm water reaches about 90°.",
+      "captionAt": 4.0
+    },
+    {
+      "id": "s11",
+      "type": "chapter",
+      "start": 94.0,
+      "end": 102.0,
+      "mode": "dark",
+      "trans": "flash",
+      "chapter": "08 / WHY IT FAILS",
+      "accent": "mint",
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "COLD WATER",
+          "accent": "mint",
+          "title": [
+            {
+              "t": "Water steals\n"
+            },
+            {
+              "t": "the heat.",
+              "s": "serif-i c-mint"
+            }
+          ],
+          "subtitle": "What stops phase change in cold water?",
+          "subColor": "mint"
+        },
+        {
+          "at": 3.8,
+          "eyebrow": "THERMAL SINK",
+          "accent": "amber",
+          "title": [
+            {
+              "t": "No phase change, no actuation."
+            }
+          ],
+          "items": [
+            {
+              "eyebrow": "EXPOSED POUCH",
+              "text": "Reached 47.8 °C.",
+              "c": "amber"
+            },
+            {
+              "eyebrow": "SURROUNDING WATER",
+              "text": "Stayed near 39.6 °C.",
+              "c": "mint"
+            }
+          ],
+          "itemsAt": [
+            0.5,
+            1.6
+          ]
+        }
+      ],
+      "caption": "Single-pouch lamp test in 100 mL water.",
+      "captionAt": 4.1
+    },
+    {
+      "id": "s12",
+      "type": "chart",
+      "start": 102.0,
+      "end": 116.0,
+      "mode": "light",
+      "trans": "curtain",
+      "chapter": "09 / HEATING METHODS",
+      "eyebrow": "TABLE I / TIME TO REACH 40 °C",
+      "claimId": "C8",
+      "title": [
+        {
+          "t": "How should the\npouch be heated?"
+        }
+      ],
+      "meta": [
+        "100 W lamp (air) vs 300 W kettle (water)",
+        "Time to raise actuator from 25 °C to 40 °C",
+        "In water: lamp never reached 40 °C"
+      ],
+      "headers": [
+        "Heating method",
+        "Time to 40 °C (s)",
+        "Peak temperature (°C)"
+      ],
+      "rows": [
+        {
+          "key": "A",
+          "label": "Lamp, 10 cm (air)",
+          "sub": "100 W · full actuation",
+          "steps": 35,
+          "passes": 63.9,
+          "passDecimals": 1,
+          "color": "green",
+          "at": 1.8
+        },
+        {
+          "key": "B",
+          "label": "Lamp, 15 cm (air)",
+          "sub": "partial actuation",
+          "steps": 81,
+          "passes": 61.2,
+          "passDecimals": 1,
+          "color": "gold",
+          "at": 5.4
+        }
+      ],
+      "scaleMax": 100,
+      "delta": {
+        "at": 7.8,
+        "label": "10 cm minus 15 cm",
+        "values": [
+          "−46 s",
+          "+2.7 °C"
+        ]
+      }
+    },
+    {
+      "id": "s13",
+      "type": "chapter",
+      "start": 116.0,
+      "end": 128.0,
+      "mode": "dark",
+      "trans": "curtain",
+      "chapter": "10 / SCOPE",
+      "accent": "mint",
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "SCOPE",
+          "accent": "mint",
+          "title": [
+            {
+              "t": "What stays\n"
+            },
+            {
+              "t": "open?",
+              "s": "serif-i c-mint"
+            }
+          ],
+          "subtitle": "Two limits of this first prototype.",
+          "subColor": "mint"
+        },
+        {
+          "at": 4.4,
+          "eyebrow": "LIMITATIONS",
+          "accent": "amber",
+          "title": [
+            {
+              "t": "What the prototype leaves open."
+            }
+          ],
+          "items": [
+            {
+              "eyebrow": "HEAT LEAKAGE",
+              "text": "Not quantified in this study.",
+              "c": "amber"
+            },
+            {
+              "eyebrow": "SCOPE & CONFOUND",
+              "text": "Thick-only water tests; spacer and fill changed together.",
+              "c": "mint"
+            }
+          ],
+          "itemsAt": [
+            0.7,
+            2.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "type": "chapter",
+      "start": 128.0,
+      "end": 138.0,
+      "mode": "dark",
+      "trans": "flash",
+      "chapter": "11 / TAKEAWAY",
+      "accent": "amber",
+      "art": "assets/hero_softlimb.png",
+      "camPan": [
+        -40,
+        -14
+      ],
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "TAKEAWAY",
+          "accent": "amber",
+          "title": [
+            {
+              "t": "Warm water.\nOne hinge.\n"
+            },
+            {
+              "t": "No pump.",
+              "s": "serif-i c-amber"
+            }
+          ],
+          "subtitle": "Ambient heat and buoyancy can share the work.",
+          "subColor": "amber"
+        },
+        {
+          "at": 4.9,
+          "eyebrow": "TAKEAWAY",
+          "accent": "amber",
+          "title": [
+            {
+              "t": "Ambient heat\n"
+            },
+            {
+              "t": "becomes motion.",
+              "s": "serif-i c-amber"
+            }
+          ],
+          "subtitle": "Environmentally assisted actuation for amphibious soft robots.",
+          "subColor": "amber"
+        }
+      ],
+      "caption": "Warm water was preheated to 55 °C by a 300 W kettle.",
+      "captionAt": 6.6
+    },
+    {
+      "id": "s15",
+      "type": "outro",
+      "start": 138.0,
+      "end": 150.0,
+      "mode": "light",
+      "trans": "curtain",
+      "chapter": "ARXIV:2612.25893",
+      "title": [
+        {
+          "t": "Buoyancy-Assisted\nPhase-Change Actuation\n"
+        },
+        {
+          "t": "of a Soft Robotic Limb",
+          "s": "serif c-green"
+        }
+      ],
+      "subtitle": "Using Ambient Thermal Stimuli\n© 2026 IEEE · arXiv:2612.25893",
+      "authors": [
+        "Kawinna Nipatphonsakun",
+        "Tetsuyou Watanabe"
+      ],
+      "qr": [
+        {
+          "img": "assets/qr_arxiv.png",
+          "label": "Read the paper",
+          "sub": "ARXIV:2612.25893"
+        }
+      ],
+      "footer": [
+        {
+          "mark": "KU",
+          "name": "KANAZAWA UNIVERSITY",
+          "sub": "Institute of Science and Engineering"
+        }
+      ],
+      "titlePx": 70
+    }
+  ]
+}

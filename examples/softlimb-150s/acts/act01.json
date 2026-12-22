@@ -1,0 +1,283 @@
+{
+  "act": 1,
+  "title": "0–46s · s01",
+  "style_lock": "v1:3a26ef81410a5ce0",
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hero",
+      "start": 0.0,
+      "end": 10.0,
+      "mode": "dark",
+      "trans": "cut",
+      "chrome": false,
+      "art": "assets/hero_softlimb.png",
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "AN EXPERIMENTAL STUDY",
+          "title": [
+            {
+              "t": "No pump.\nNo motor.\n"
+            },
+            {
+              "t": "Just heat?",
+              "s": "serif-i c-mint"
+            }
+          ],
+          "keywords": [
+            {
+              "l": "Phase change",
+              "c": "amber"
+            },
+            {
+              "l": "Buoyancy",
+              "c": "mint"
+            },
+            {
+              "l": "Exoskeleton",
+              "c": "coral"
+            }
+          ],
+          "footnote": "Buoyancy-Assisted Phase-Change Actuation of a Soft Robotic Limb"
+        },
+        {
+          "at": 6.0,
+          "eyebrow": "AN EXPERIMENTAL STUDY",
+          "title": [
+            {
+              "t": "One pouch.\nOne hinge.\n"
+            },
+            {
+              "t": "Heat and water.",
+              "s": "serif-i c-mint"
+            }
+          ],
+          "footnote": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "chapter",
+      "start": 10.0,
+      "end": 15.0,
+      "mode": "dark",
+      "trans": "cut",
+      "chapter": "01 / MECHANISM",
+      "accent": "amber",
+      "art": "builtin:motif:stack",
+      "series": {
+        "index": 1,
+        "labels": [
+          "01",
+          "02",
+          "03"
+        ]
+      },
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "01 / PHASE-CHANGE POUCH",
+          "accent": "amber",
+          "title": [
+            {
+              "t": "Phase-change pouch",
+              "s": "c-amber"
+            }
+          ],
+          "subtitle": "A sealed pouch of HFE-71DE boils near 41 °C.",
+          "subColor": "amber"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "chapter",
+      "start": 15.0,
+      "end": 20.0,
+      "mode": "dark",
+      "trans": "cut",
+      "chapter": "01 / MECHANISM",
+      "accent": "mint",
+      "art": "builtin:motif:flow",
+      "series": {
+        "index": 2,
+        "labels": [
+          "01",
+          "02",
+          "03"
+        ]
+      },
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "02 / BUOYANCY-ASSISTED",
+          "accent": "mint",
+          "title": [
+            {
+              "t": "Buoyancy-assisted",
+              "s": "c-mint"
+            }
+          ],
+          "subtitle": "In water, buoyant lift takes weight off the joint.",
+          "subColor": "mint"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "chapter",
+      "start": 20.0,
+      "end": 25.0,
+      "mode": "dark",
+      "trans": "cut",
+      "chapter": "01 / MECHANISM",
+      "accent": "coral",
+      "art": "assets/hero_softlimb.png",
+      "camPan": [
+        46,
+        -12
+      ],
+      "series": {
+        "index": 3,
+        "labels": [
+          "01",
+          "02",
+          "03"
+        ]
+      },
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "03 / EXOSKELETAL LIMB",
+          "accent": "coral",
+          "title": [
+            {
+              "t": "Exoskeletal limb",
+              "s": "c-coral"
+            }
+          ],
+          "subtitle": "A pouch at the hinge turns pressure into a bend.",
+          "subColor": "coral"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "type": "paper",
+      "start": 25.0,
+      "end": 36.0,
+      "mode": "light",
+      "trans": "tunnel",
+      "chapter": "02 / THE PAPER",
+      "eyebrow": "ARXIV:2612.25893 · © 2026 IEEE",
+      "title": [
+        {
+          "t": "Buoyancy-Assisted\nPhase-Change Actuation\n"
+        },
+        {
+          "t": "of a Soft Robotic Limb",
+          "s": "serif c-green"
+        }
+      ],
+      "authors": [
+        "Kawinna Nipatphonsakun",
+        "Tetsuyou Watanabe"
+      ],
+      "stats": [
+        {
+          "v": 8.5,
+          "l": "Thick pouch expansion (mm)",
+          "c": "gold",
+          "d": 1
+        },
+        {
+          "v": 5.8,
+          "l": "Flat pouch expansion (mm)",
+          "c": "green",
+          "d": 1
+        },
+        {
+          "v": 90,
+          "l": "Joint angle in air (°)",
+          "c": "red"
+        }
+      ],
+      "statsAt": 1.9,
+      "pages": [
+        "assets/paper_page1.png",
+        "assets/paper_page4.png"
+      ],
+      "pageLayout": [
+        {
+          "x": 196,
+          "y": 34,
+          "r": 3.6,
+          "z": 1
+        },
+        {
+          "x": 52,
+          "y": 74,
+          "r": -2.4,
+          "z": 2
+        }
+      ],
+      "titlePx": 76
+    },
+    {
+      "id": "s06",
+      "type": "chapter",
+      "start": 36.0,
+      "end": 46.0,
+      "mode": "dark",
+      "trans": "curtain",
+      "chapter": "03 / HOW IT WORKS",
+      "accent": "amber",
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "HOW IT WORKS",
+          "accent": "amber",
+          "title": [
+            {
+              "t": "Heat arrives.\n"
+            },
+            {
+              "t": "What actually moves?",
+              "s": "serif-i c-amber"
+            }
+          ]
+        },
+        {
+          "at": 4.2,
+          "eyebrow": "FROM WARMTH TO TORQUE",
+          "accent": "amber",
+          "title": [
+            {
+              "t": "Vapour pushes the hinge."
+            }
+          ],
+          "subtitle": "Net torque = pressure torque + buoyancy torque − gravity torque.",
+          "subColor": "amber",
+          "items": [
+            {
+              "eyebrow": "PHASE CHANGE",
+              "text": "Liquid turns to vapour near 45 °C.",
+              "c": "amber"
+            },
+            {
+              "eyebrow": "TORQUE BALANCE",
+              "text": "τ = τp + τb − τg.",
+              "c": "mint"
+            }
+          ],
+          "itemsAt": [
+            0.9,
+            2.2
+          ]
+        }
+      ]
+    }
+  ]
+}

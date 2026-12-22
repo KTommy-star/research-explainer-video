@@ -1,0 +1,184 @@
+{
+  "act": 3,
+  "title": "84–116s · 07 / ENERGY",
+  "style_lock": "v1:3a26ef81410a5ce0",
+  "scenes": [
+    {
+      "id": "s10",
+      "type": "lanes",
+      "start": 84.0,
+      "end": 94.0,
+      "mode": "dark",
+      "trans": "curtain",
+      "chapter": "07 / ENERGY",
+      "eyebrow": "TABLE III / ENERGY PER DEGREE",
+      "title": [
+        {
+          "t": "Same limb,\ntwo energy budgets."
+        }
+      ],
+      "subtitle": "WARM WATER 55 °C / NORMAL WATER 25 °C",
+      "lanes": [
+        {
+          "label": "Warm water, 55 °C",
+          "color": "mint",
+          "at": 1.0,
+          "steps": [
+            {
+              "l": "345 s",
+              "sub": "HEATING TIME",
+              "at": 1.0
+            },
+            {
+              "l": "48.9 kJ",
+              "sub": "INPUT ENERGY",
+              "at": 1.6
+            },
+            {
+              "l": "1.84 °/kJ",
+              "sub": "EFFICIENCY",
+              "at": 2.2
+            }
+          ]
+        },
+        {
+          "label": "Normal water, 25 °C",
+          "color": "amber",
+          "at": 1.6,
+          "steps": [
+            {
+              "l": "600 s",
+              "sub": "HEATING TIME",
+              "at": 1.6
+            },
+            {
+              "l": "60 kJ",
+              "sub": "INPUT ENERGY",
+              "at": 2.2
+            },
+            {
+              "l": "0.55 °/kJ",
+              "sub": "EFFICIENCY",
+              "at": 2.8
+            }
+          ]
+        }
+      ],
+      "caption": "Kettle pre-heating: 48 s, 14.4 kJ; warm water reaches about 90°.",
+      "captionAt": 4.0
+    },
+    {
+      "id": "s11",
+      "type": "chapter",
+      "start": 94.0,
+      "end": 102.0,
+      "mode": "dark",
+      "trans": "flash",
+      "chapter": "08 / WHY IT FAILS",
+      "accent": "mint",
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "COLD WATER",
+          "accent": "mint",
+          "title": [
+            {
+              "t": "Water steals\n"
+            },
+            {
+              "t": "the heat.",
+              "s": "serif-i c-mint"
+            }
+          ],
+          "subtitle": "What stops phase change in cold water?",
+          "subColor": "mint"
+        },
+        {
+          "at": 3.8,
+          "eyebrow": "THERMAL SINK",
+          "accent": "amber",
+          "title": [
+            {
+              "t": "No phase change, no actuation."
+            }
+          ],
+          "items": [
+            {
+              "eyebrow": "EXPOSED POUCH",
+              "text": "Reached 47.8 °C.",
+              "c": "amber"
+            },
+            {
+              "eyebrow": "SURROUNDING WATER",
+              "text": "Stayed near 39.6 °C.",
+              "c": "mint"
+            }
+          ],
+          "itemsAt": [
+            0.5,
+            1.6
+          ]
+        }
+      ],
+      "caption": "Single-pouch lamp test in 100 mL water.",
+      "captionAt": 4.1
+    },
+    {
+      "id": "s12",
+      "type": "chart",
+      "start": 102.0,
+      "end": 116.0,
+      "mode": "light",
+      "trans": "curtain",
+      "chapter": "09 / HEATING METHODS",
+      "eyebrow": "TABLE I / TIME TO REACH 40 °C",
+      "claimId": "C8",
+      "title": [
+        {
+          "t": "How should the\npouch be heated?"
+        }
+      ],
+      "meta": [
+        "100 W lamp (air) vs 300 W kettle (water)",
+        "Time to raise actuator from 25 °C to 40 °C",
+        "In water: lamp never reached 40 °C"
+      ],
+      "headers": [
+        "Heating method",
+        "Time to 40 °C (s)",
+        "Peak temperature (°C)"
+      ],
+      "rows": [
+        {
+          "key": "A",
+          "label": "Lamp, 10 cm (air)",
+          "sub": "100 W · full actuation",
+          "steps": 35,
+          "passes": 63.9,
+          "passDecimals": 1,
+          "color": "green",
+          "at": 1.8
+        },
+        {
+          "key": "B",
+          "label": "Lamp, 15 cm (air)",
+          "sub": "partial actuation",
+          "steps": 81,
+          "passes": 61.2,
+          "passDecimals": 1,
+          "color": "gold",
+          "at": 5.4
+        }
+      ],
+      "scaleMax": 100,
+      "delta": {
+        "at": 7.8,
+        "label": "10 cm minus 15 cm",
+        "values": [
+          "−46 s",
+          "+2.7 °C"
+        ]
+      }
+    }
+  ]
+}

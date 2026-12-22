@@ -1,0 +1,5 @@
+  7.50s  title-lines    hero-title runs lines=4
+ 25.50s  title-lines    lt-title runs lines=4
+138.00s  title-lines    t1 runs lines=4
+
+==== QA-LAYOUT: 3 issue(s) over 130 samples ====

@@ -1,0 +1,26 @@
+PASS  spoken vs screen: longest verbatim overlap = 0 word(s) (n/a) <= 4
+==== QA-SEMANTICS: 0 FAIL · 0 WARN · 5 PASS ====
+PASS  schema valid (storyboard.schema.json)
+PASS  storyboard duration consistent: 21.00s, 4 scenes
+PASS  scenes contiguous, no gaps/overlaps
+PASS  chapter numbers monotonic: [1, 2, 3]
+PASS  modes dark=3 light=1; transitions: cutx1, curtainx1, flashx2
+PASS  audio lint: 4 narration cues sit inside their scenes with pre-roll margins
+PASS  assets on disk: 5 referenced files found
+PASS  QR decodes: assets/qr_repo.png -> https://github.com/KTommy-star/research-explainer-video
+PASS  video duration 21.000s matches storyboard
+PASS  video codec h264 (High)
+PASS  H.264 profile High
+PASS  resolution 1920x1080
+PASS  fps 60.000
+PASS  pixel format yuv420p(tv, bt709, progressive)
+PASS  colour tags bt709 (yuv420p(tv, bt709, progressive))
+PASS  audio aac 48000 Hz stereo
+PASS  integrated loudness -14.0 LUFS (target −14)
+PASS  true peak -3.3 dBTP (≤ −1.0)
+PASS  LRA 5.1 LU
+PASS  frame scan: 126 samples, 0 near-black
+PASS  motion gate: every scene has visible motion
+PASS  layout gate: 0 issues over 18 samples (no overflow/overlap/>3-line titles/broken assets)
+PASS  semantics gate: QA-SEMANTICS: 0 FAIL · 0 WARN · 5 PASS
+==== QA SUMMARY: 0 FAIL · 0 WARN · 23 PASS ====

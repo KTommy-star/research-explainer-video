@@ -1,0 +1,201 @@
+{
+  "readme": "README.md",
+  "type": "skill",
+  "score": 100.0,
+  "grade": "A+",
+  "max": 100,
+  "counts": {
+    "pass": 29,
+    "warn": 0,
+    "fail": 0
+  },
+  "breakdown": {
+    "First screen & clarity (20)": {
+      "got": 20.0,
+      "max": 20,
+      "raw": "20/20"
+    },
+    "Quickstart & examples (20)": {
+      "got": 20.0,
+      "max": 20,
+      "raw": "20/20"
+    },
+    "Structure & navigation (15)": {
+      "got": 15.0,
+      "max": 15,
+      "raw": "15/15"
+    },
+    "Visual craft & media (15)": {
+      "got": 15.0,
+      "max": 15,
+      "raw": "15/15"
+    },
+    "Accessibility & hygiene (15)": {
+      "got": 15.0,
+      "max": 15,
+      "raw": "15/15"
+    },
+    "Trust & maintenance (15)": {
+      "got": 15.0,
+      "max": 15,
+      "raw": "15/15"
+    }
+  },
+  "stats": {
+    "lines": 246,
+    "blocks": 61,
+    "headings": 14,
+    "code_blocks": 5,
+    "links": 17,
+    "images": 12,
+    "inline_code": 115,
+    "numbers": 130
+  },
+  "findings": [
+    {
+      "level": "PASS",
+      "code": "H1",
+      "msg": "one H1 title"
+    },
+    {
+      "level": "PASS",
+      "code": "TAGLINE",
+      "msg": "a readable description appears near the top"
+    },
+    {
+      "level": "PASS",
+      "code": "QUICKSTART_POS",
+      "msg": "install / quickstart section appears in the first half"
+    },
+    {
+      "level": "PASS",
+      "code": "FIRST_VISUAL",
+      "msg": "a visual or badge/hero appears in the first screen"
+    },
+    {
+      "level": "PASS",
+      "code": "H1_LEN",
+      "msg": "H1 length is scannable"
+    },
+    {
+      "level": "PASS",
+      "code": "SECTIONS",
+      "msg": "13 H2 sections found"
+    },
+    {
+      "level": "PASS",
+      "code": "NAV",
+      "msg": "navigation / table of contents or jump links present"
+    },
+    {
+      "level": "PASS",
+      "code": "HEADING_SKIP",
+      "msg": "heading levels do not skip"
+    },
+    {
+      "level": "PASS",
+      "code": "DUP_HEADINGS",
+      "msg": "heading titles are unique"
+    },
+    {
+      "level": "PASS",
+      "code": "LOCAL_LINKS",
+      "msg": "all local links and anchors resolve"
+    },
+    {
+      "level": "PASS",
+      "code": "LOCAL_ASSETS",
+      "msg": "all relative image assets exist"
+    },
+    {
+      "level": "PASS",
+      "code": "INSTALL",
+      "msg": "install / quickstart section present"
+    },
+    {
+      "level": "PASS",
+      "code": "CODE_BLOCKS",
+      "msg": "5 code blocks give copy-paste paths"
+    },
+    {
+      "level": "PASS",
+      "code": "CODE_LANG",
+      "msg": "most code fences declare a language"
+    },
+    {
+      "level": "PASS",
+      "code": "USAGE",
+      "msg": "usage / examples section present"
+    },
+    {
+      "level": "PASS",
+      "code": "DETAIL",
+      "msg": "configuration / API / more examples covered"
+    },
+    {
+      "level": "PASS",
+      "code": "MEDIA",
+      "msg": "4 content image(s) / media present"
+    },
+    {
+      "level": "PASS",
+      "code": "ALT",
+      "msg": "all content images have alt text"
+    },
+    {
+      "level": "PASS",
+      "code": "PICTURE_FALLBACK",
+      "msg": "every <picture> has an <img> fallback"
+    },
+    {
+      "level": "PASS",
+      "code": "IMAGE_BUDGET",
+      "msg": "no referenced image exceeds 1.2 MB"
+    },
+    {
+      "level": "PASS",
+      "code": "BADGES",
+      "msg": "5 badge(s) — healthy range"
+    },
+    {
+      "level": "PASS",
+      "code": "BADGE_ALT",
+      "msg": "all badges have alt text"
+    },
+    {
+      "level": "PASS",
+      "code": "LICENSE",
+      "msg": "license is stated or linked"
+    },
+    {
+      "level": "PASS",
+      "code": "CONTRIB",
+      "msg": "contributing / citation guidance present"
+    },
+    {
+      "level": "PASS",
+      "code": "PROOF",
+      "msg": "tests / CI / benchmark / evaluation mentioned"
+    },
+    {
+      "level": "PASS",
+      "code": "PLACEHOLDERS",
+      "msg": "no TODO/TBD/FIXME/lorem ipsum placeholders"
+    },
+    {
+      "level": "PASS",
+      "code": "TYPE_HINT",
+      "msg": "repo type 'skill' essentials present"
+    },
+    {
+      "level": "PASS",
+      "code": "LENGTH",
+      "msg": "246 lines — readable length"
+    },
+    {
+      "level": "PASS",
+      "code": "FENCES",
+      "msg": "code fences are balanced"
+    }
+  ]
+}

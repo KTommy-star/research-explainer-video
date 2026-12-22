@@ -1,0 +1,448 @@
+{
+  "meta": {
+    "title": "Warm water, one hinge — a 150 s promo for a third-party soft-robotics paper",
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "duration": 150.0,
+    "brand": "S-LIMB",
+    "brandSub": "AMBIENT THERMAL ACTUATION",
+    "project": {
+      "title": "Buoyancy-Assisted Phase-Change Actuation of a Soft Robotic Limb Using Ambient Thermal Stimuli",
+      "venue": "IEEE AIM 2026 · arXiv:2612.25893",
+      "anonymized": false
+    },
+    "referenceDemo": false,
+    "theme": {
+      "dark": {
+        "bg0": "#0e0a16",
+        "bg1": "#06040c",
+        "deep": "#150e24",
+        "mid": "#1f1636",
+        "glow": "#2c1d45",
+        "ink": "#fdf6ec",
+        "accent1": "#9b7bf0",
+        "accent2": "#ffb054",
+        "accent3": "#e06c70",
+        "muted": "#a79bc2"
+      },
+      "light": {
+        "bg": "#f7f4ef",
+        "wash1": "#ece7f8",
+        "wash2": "#fff0dd",
+        "wash3": "#f3e8ef",
+        "ink": "#171326",
+        "inkSoft": "#4a4560",
+        "accent1": "#4f38a0",
+        "accent2": "#a85a0e",
+        "accent3": "#b03a3a",
+        "navy": "#180f2b",
+        "track": "#e3ddec"
+      },
+      "fx": {
+        "curtainDark": "#1b1330",
+        "curtainDark2": "#120c22",
+        "curtainLight": "#f5f1ea",
+        "curtainLight2": "#ece7dd",
+        "stripe": [
+          "#d6c9ff",
+          "#a98bf5",
+          "#8a69e8"
+        ],
+        "tunnelBg": "14,10,22",
+        "tunnelGold": "255,176,84",
+        "tunnelCyan": "155,123,240",
+        "flashDark": "#a79bc2",
+        "flashLight": "#FFFFFF",
+        "star": "215,205,240",
+        "starGlow": "155,123,240"
+      }
+    },
+    "themeNote": "Palette from the paper's own figures via tools/style_extract.py (FLIR thermal plots img-012/020 + prototype photo img-000): extracted #0E0A16 / #2C1D45 / #966CE0 / #E0BB6C / #E06C70; contrast-reviewed tokens (ink/bg 18.4:1, accents 5.1–10.7:1). No reference tokens; the paper has no website, so no site colours were used.",
+    "cast": [
+      {
+        "id": "g1",
+        "role": "hero — 3D re-creation of the paper's single-limb robot: two 3D-printed limb segments joined by a hinge with a sealed transparent pouch actuator, under a warm basking lamp",
+        "source": "generated",
+        "grounding": "Prototype of the single-limb robot with a phase-change soft actuator embedded in a 3D-printed exoskeletal limb",
+        "asset": "assets/hero_softlimb.png"
+      },
+      {
+        "id": "m1",
+        "role": "layered pouch motif (thick pouch with 2 mm spacer vs flat pouch)",
+        "source": "builtin",
+        "grounding": "The thick actuator includes an internal spacer with a thickness of 2 mm to maintain the internal cavity during fabrication and provide additional expansion space for the working fluid.",
+        "asset": "builtin:motif:stack"
+      },
+      {
+        "id": "m2",
+        "role": "thermal-to-torque chain motif (pressure, buoyancy, gravity torques)",
+        "source": "builtin",
+        "grounding": "The net torque acting on the limb can therefore be expressed as",
+        "asset": "builtin:motif:flow"
+      },
+      {
+        "id": "p1",
+        "role": "real title page",
+        "source": "paper_page",
+        "grounding": "paper.pdf p.1",
+        "asset": "assets/paper_page1.png"
+      },
+      {
+        "id": "p2",
+        "role": "real page 4 with Fig. 4 and Table I",
+        "source": "paper_page",
+        "grounding": "paper.pdf p.4 Fig. 4 / Table I",
+        "asset": "assets/paper_page4.png"
+      },
+      {
+        "id": "p3",
+        "role": "real Fig. 1 prototype photo",
+        "source": "paper_figure",
+        "grounding": "Fig. 1 prototype of the single-limb robot",
+        "asset": "assets/figs/fig1_prototype.png"
+      },
+      {
+        "id": "p4",
+        "role": "real Fig. 3b pouch designs (thick vs flat)",
+        "source": "paper_figure",
+        "grounding": "Fig. 3b dimensions of the pouch actuators with the thick and the flat design",
+        "asset": "assets/figs/fig3b_pouch_designs.png"
+      },
+      {
+        "id": "p5",
+        "role": "real Fig. 6a submerged normal-water data",
+        "source": "paper_figure",
+        "grounding": "Fig. 6 joint angle in different conditions submerged normal water",
+        "asset": "assets/figs/fig6a_normal_water.png"
+      }
+    ]
+  },
+  "audio": {
+    "bed": "synth",
+    "bedGainDb": -27.0,
+    "sfxGain": 0.32,
+    "targetLufs": -14.0,
+    "truePeakDb": -2.2,
+    "edgeVoice": "en-US-EmmaNeural",
+    "edgeRate": "+4%",
+    "narration": [
+      {
+        "start": 0.25,
+        "file": "audio/narr_01.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "No pump. No motor. Can warm water and ambient heat bend a soft robotic limb?"
+      },
+      {
+        "start": 6.15,
+        "file": "audio/narr_02.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "A single pouch, a hinge, and a little fluid."
+      },
+      {
+        "start": 10.3,
+        "file": "audio/narr_03.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+8%",
+        "text": "A sealed polyethylene pouch holds a few drops of HFE-71DE fluid."
+      },
+      {
+        "start": 15.3,
+        "file": "audio/narr_04.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "Partially submerged, buoyancy lifts the limb and eases the load on the hinge."
+      },
+      {
+        "start": 20.2,
+        "file": "audio/narr_05.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+12%",
+        "text": "When it warms, the expanding pouch pushes the hinge, rotating the lower limb."
+      },
+      {
+        "start": 25.55,
+        "file": "audio/narr_06.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+14%",
+        "text": "This is a seven-page study from Kanazawa University."
+      },
+      {
+        "start": 28.55,
+        "file": "audio/narr_07.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+10%",
+        "text": "The thick pouch expands to 8.5 millimetres; the flat design, 5.8."
+      },
+      {
+        "start": 33.25,
+        "file": "audio/narr_08.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+8%",
+        "text": "Both bend the limb to 90 degrees in air."
+      },
+      {
+        "start": 36.35,
+        "file": "audio/narr_09.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "Heat the fluid to about 45 degrees, and vapour pressure builds inside the sealed pouch."
+      },
+      {
+        "start": 41.1,
+        "file": "audio/narr_10.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "Net torque is pressure torque, plus buoyancy torque, minus gravity torque."
+      },
+      {
+        "start": 46.35,
+        "file": "audio/narr_11.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "So a thicker pouch should always win?"
+      },
+      {
+        "start": 49.4,
+        "file": "audio/narr_12.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+18%",
+        "text": "Not quite. Thick expands more; flat is slightly more efficient, with less thermal mass and less fluid."
+      },
+      {
+        "start": 56.35,
+        "file": "audio/narr_13.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+12%",
+        "text": "Same lamp: thick expands 8.5 millimetres, at 1.88 degrees per kilojoule."
+      },
+      {
+        "start": 61.4,
+        "file": "audio/narr_14.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+8%",
+        "text": "Flat expands 5.8 millimetres, at 1.91 degrees per kilojoule."
+      },
+      {
+        "start": 65.72,
+        "file": "audio/narr_15.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+10%",
+        "text": "Two point seven millimetres more expansion; a touch less efficiency."
+      },
+      {
+        "start": 70.35,
+        "file": "audio/narr_16.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+6%",
+        "text": "At 25 degrees, buoyancy helps, but water drains the heat."
+      },
+      {
+        "start": 73.95,
+        "file": "audio/narr_17.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+8%",
+        "text": "Only 33 degrees after 600 seconds and 60 kilojoules."
+      },
+      {
+        "start": 78.05,
+        "file": "audio/narr_18.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+8%",
+        "text": "Warm water at 55 degrees reaches 90 degrees in 345 seconds."
+      },
+      {
+        "start": 84.35,
+        "file": "audio/narr_19.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+6%",
+        "text": "That is 1.84 degrees per kilojoule, against 0.55 in normal water."
+      },
+      {
+        "start": 89.35,
+        "file": "audio/narr_20.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "Convective heat and buoyancy together make the difference."
+      },
+      {
+        "start": 94.35,
+        "file": "audio/narr_21.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+6%",
+        "text": "In cold water, the water stayed near 39.6, while the exposed pouch reached 47.8."
+      },
+      {
+        "start": 102.3,
+        "file": "audio/narr_22.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+16%",
+        "text": "A 100 watt lamp at ten centimetres: 35 seconds, 3.5 kilojoules."
+      },
+      {
+        "start": 107.28,
+        "file": "audio/narr_23.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+24%",
+        "text": "At 15 centimetres: 81 seconds, 8.1 kilojoules, only partial actuation."
+      },
+      {
+        "start": 112.32,
+        "file": "audio/narr_24.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+24%",
+        "text": "Kettle: 48 seconds, 14.4 kilojoules."
+      },
+      {
+        "start": 116.35,
+        "file": "audio/narr_25.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+8%",
+        "text": "Three loose ends remain: heat leakage, only the thick pouch in water, and spacer and fluid volume changing together."
+      },
+      {
+        "start": 122.9,
+        "file": "audio/narr_26.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "Future work: embedded heating, faster actuation, better efficiency."
+      },
+      {
+        "start": 128.35,
+        "file": "audio/narr_27.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "So the answer is not a bigger pump, or a heavier battery."
+      },
+      {
+        "start": 132.4,
+        "file": "audio/narr_28.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "Warm water, convective heat, and a hinge: ambient heat becomes motion."
+      },
+      {
+        "start": 138.45,
+        "file": "audio/narr_29.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "Phase-change pouch actuation: a small step toward amphibious soft robots."
+      },
+      {
+        "start": 142.9,
+        "file": "audio/narr_30.wav",
+        "voice": "en-US-EmmaNeural",
+        "rate": "+4%",
+        "text": "One pouch, one hinge, and the environment does the rest."
+      }
+    ],
+    "sfx": [
+      {
+        "t": 24.72,
+        "type": "tunnel"
+      },
+      {
+        "t": 35.85,
+        "type": "curtain"
+      },
+      {
+        "t": 46.0,
+        "type": "flash"
+      },
+      {
+        "t": 55.85,
+        "type": "curtain"
+      },
+      {
+        "t": 70.0,
+        "type": "flash"
+      },
+      {
+        "t": 83.85,
+        "type": "curtain"
+      },
+      {
+        "t": 94.0,
+        "type": "flash"
+      },
+      {
+        "t": 101.85,
+        "type": "curtain"
+      },
+      {
+        "t": 115.85,
+        "type": "curtain"
+      },
+      {
+        "t": 128.0,
+        "type": "flash"
+      },
+      {
+        "t": 137.85,
+        "type": "curtain"
+      },
+      {
+        "t": 26.9,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 27.32,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 27.74,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 57.8,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 62.2,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 65.2,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 73.6,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 76.4,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 81.2,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 103.8,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 107.4,
+        "type": "tick",
+        "gain": 0.13
+      },
+      {
+        "t": 109.8,
+        "type": "tick",
+        "gain": 0.13
+      }
+    ]
+  }
+}

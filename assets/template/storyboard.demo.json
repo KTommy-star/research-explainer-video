@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "title": "Neutral starter demo — zero-asset builtin motifs, default theme, three narration cues",
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "duration": 21.0,
+    "brand": "DEMO",
+    "brandSub": "STARTER SKELETON",
+    "theme": {
+      "dark": {
+        "bg0": "#0f141b",
+        "bg1": "#080c11",
+        "deep": "#141b25",
+        "mid": "#1b2532",
+        "glow": "#26384a",
+        "ink": "#f3f1ea",
+        "accent1": "#7cc4ff",
+        "accent2": "#ffb27c",
+        "accent3": "#ff8a8a",
+        "muted": "#9aa7b8"
+      },
+      "light": {
+        "bg": "#f4f2ec",
+        "wash1": "#e9eef5",
+        "wash2": "#f7ecdf",
+        "wash3": "#e8eef0",
+        "ink": "#141a24",
+        "inkSoft": "#46546a",
+        "accent1": "#1f5f8b",
+        "accent2": "#b0622a",
+        "accent3": "#b0413e",
+        "navy": "#141d2c",
+        "track": "#dde1e8"
+      }
+    },
+    "themeNote": "Neutral engine default tokens (identical to the fallback in engine.js). For a real project replace them with tools/style_extract.py output from the paper's own figures / site CSS.",
+    "referenceDemo": false,
+    "project": {
+      "title": "Neutral starter demo (fictional sample content, not a paper claim)",
+      "venue": "",
+      "anonymized": false
+    },
+    "cast": []
+  },
+  "audio": {
+    "bed": "synth",
+    "bedGainDb": -27.0,
+    "sfxGain": 0.3,
+    "targetLufs": -14.0,
+    "truePeakDb": -2.2,
+    "edgeVoice": "en-US-AvaNeural",
+    "edgeRate": "+4%",
+    "narration": [
+      {
+        "start": 0.24,
+        "file": "audio/narr_01.wav",
+        "voice": "en-US-AvaNeural",
+        "rate": "+4%",
+        "text": "A neutral starter demo: no paper assets and no custom theme, only the engine."
+      },
+      {
+        "start": 6.24,
+        "file": "audio/narr_02.wav",
+        "voice": "en-US-AvaNeural",
+        "rate": "+4%",
+        "text": "Read the paper, ground every number, then render the frames."
+      },
+      {
+        "start": 12.74,
+        "file": "audio/narr_03.wav",
+        "voice": "en-US-AvaNeural",
+        "rate": "+13%",
+        "text": "Nine shot templates and five transitions carry a complete research film."
+      },
+      {
+        "start": 17.24,
+        "file": "audio/narr_04.wav",
+        "voice": "en-US-AvaNeural",
+        "rate": "+4%",
+        "text": "Now start from your own paper."
+      }
+    ],
+    "sfx": [
+      {
+        "t": 6.0,
+        "type": "whoosh"
+      },
+      {
+        "t": 12.5,
+        "type": "flash"
+      },
+      {
+        "t": 17.0,
+        "type": "curtain"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s01-hero",
+      "type": "hero",
+      "start": 0.0,
+      "end": 6.0,
+      "mode": "dark",
+      "trans": "cut",
+      "chrome": false,
+      "art": "builtin:motif:flow",
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "NEUTRAL STARTER DEMO",
+          "title": [
+            {
+              "t": "Any paper.\n"
+            },
+            {
+              "t": "One film.",
+              "s": "serif-i c-mint"
+            }
+          ],
+          "keywords": [
+            {
+              "l": "Digest",
+              "c": "mint"
+            },
+            {
+              "l": "Ground",
+              "c": "amber"
+            },
+            {
+              "l": "Render",
+              "c": "coral"
+            }
+          ],
+          "footnote": "Replace this skeleton with your own paper"
+        }
+      ]
+    },
+    {
+      "id": "s02-chapter",
+      "type": "chapter",
+      "start": 6.0,
+      "end": 12.5,
+      "mode": "dark",
+      "trans": "flash",
+      "chapter": "01 / PIPELINE",
+      "accent": "mint",
+      "art": "builtin:motif:stack",
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "FROM PAPER TO FILM",
+          "accent": "mint",
+          "title": [
+            {
+              "t": "Paper, repo, site.",
+              "s": "c-mint"
+            }
+          ],
+          "subtitle": "Three inputs become a digest, a ledger and a storyboard.",
+          "items": [
+            {
+              "eyebrow": "01 / READ",
+              "text": "Digest the paper, the README and the website.",
+              "c": "mint"
+            },
+            {
+              "eyebrow": "02 / GROUND",
+              "text": "Ledger every number with its condition.",
+              "c": "amber"
+            },
+            {
+              "eyebrow": "03 / RENDER",
+              "text": "Render the timeline frame by frame.",
+              "c": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03-branch",
+      "type": "chapter",
+      "start": 12.5,
+      "end": 17.0,
+      "mode": "dark",
+      "trans": "flash",
+      "chapter": "02 / TEMPLATES",
+      "accent": "amber",
+      "art": "builtin:motif:branch",
+      "series": {
+        "index": 2,
+        "labels": [
+          "01",
+          "02"
+        ]
+      },
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "ONE TIMELINE",
+          "accent": "amber",
+          "title": [
+            {
+              "t": "Branch the story.",
+              "s": "c-amber"
+            }
+          ],
+          "subtitle": "Nine shot templates, five transitions, one deterministic timeline."
+        }
+      ]
+    },
+    {
+      "id": "s04-outro",
+      "type": "outro",
+      "start": 17.0,
+      "end": 21.0,
+      "mode": "light",
+      "trans": "curtain",
+      "chapter": "03 / START HERE",
+      "title": [
+        {
+          "t": "Your paper. "
+        },
+        {
+          "t": "Your film.",
+          "s": "serif c-green"
+        }
+      ],
+      "subtitle": "SKILL.md → references → storyboard.json",
+      "footer": [
+        {
+          "mark": "DEMO",
+          "name": "research-explainer-video",
+          "sub": "neutral starter demo"
+        }
+      ],
+      "qr": [
+        {
+          "img": "assets/qr_repo.png",
+          "label": "Source code",
+          "sub": "GITHUB"
+        }
+      ],
+      "authors": [
+        "Research Explainer Video"
+      ]
+    }
+  ]
+}

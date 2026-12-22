@@ -1,0 +1,27 @@
+PASS  schema valid (storyboard.schema.json)
+PASS  storyboard duration consistent: 150.00s, 15 scenes
+PASS  scenes contiguous, no gaps/overlaps
+PASS  chapter numbers monotonic: [1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+PASS  modes dark=10 light=5; transitions: cutx4, curtainx6, flashx4, tunnelx1
+PASS  audio lint: 30 narration cues sit inside their scenes with pre-roll margins
+PASS  assets on disk: 34 referenced files found
+PASS  QR decodes: assets/qr_arxiv.png -> https://arxiv.org/abs/2612.25893
+PASS  video duration 150.000s matches storyboard
+PASS  video codec h264 (High)
+PASS  H.264 profile High
+PASS  resolution 1920x1080
+PASS  fps 60.000
+PASS  pixel format yuv420p(tv, bt709, progressive)
+PASS  colour tags bt709 (yuv420p(tv, bt709, progressive))
+PASS  audio aac 48000 Hz stereo
+PASS  integrated loudness -14.0 LUFS (target −14)
+PASS  true peak -3.2 dBTP (≤ −1.0)
+PASS  LRA 2.8 LU
+PASS  frame scan: 900 samples, 0 near-black
+PASS  motion gate: every scene has visible motion
+PASS  layout gate: 0 issues over 105 samples (no overflow/overlap/>3-line titles/broken assets)
+PASS  semantics gate: QA-SEMANTICS: 0 FAIL · 1 WARN · 11 PASS
+WARN  semantics WARN  second source: all claims rely on typeset (main.tex) sources — no independent site/repo data yet; add site/data when available
+
+==== QA SUMMARY: 0 FAIL · 1 WARN · 23 PASS ====
+  WARN: semantics WARN  second source: all claims rely on typeset (main.tex) sources — no independent site/repo data yet; add site/data when available

@@ -1,0 +1,1451 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "research-explainer-video/storyboard.schema.json",
+  "title": "Research Explainer Video Storyboard",
+  "type": "object",
+  "required": [
+    "meta",
+    "scenes"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "duration"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "width": {
+          "const": 1920
+        },
+        "height": {
+          "const": 1080
+        },
+        "fps": {
+          "type": "integer",
+          "default": 60
+        },
+        "duration": {
+          "type": "number",
+          "description": "Total seconds; must equal the last scene end."
+        },
+        "brand": {
+          "type": "string",
+          "default": "",
+          "description": "Project / lab monogram or short brand (2-6 chars) derived from the actual paper or site, e.g. the project acronym. Leave empty to hide the brand block."
+        },
+        "brandSub": {
+          "type": "string",
+          "default": "",
+          "description": "Tracked mono subtitle after the brand mark (project name / tagline). Leave empty to hide."
+        },
+        "theme": {
+          "$ref": "#/$defs/theme"
+        },
+        "themeNote": {
+          "type": "string",
+          "description": "Optional note recording where the palette came from (paper figure, site CSS, brand guide)."
+        },
+        "cutsNote": {
+          "type": "string",
+          "description": "Optional record of planned 90/60/30 s cuts (see references/02 §8)."
+        },
+        "project": {
+          "type": "object",
+          "description": "Provenance of the paper this film is about.",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "venue": {
+              "type": "string"
+            },
+            "anonymized": {
+              "type": "boolean"
+            }
+          }
+        },
+        "referenceDemo": {
+          "type": "boolean",
+          "default": false,
+          "description": "True ONLY for the reference project the optional private identity guards (seed_manifest.local.json / identity_blocklist.local.json) belong to. Storyboard flags are ignored by qa_semantics.py — only the CLI flag --allow-reference-demo unlocks those guards."
+        },
+        "cast": {
+          "type": "array",
+          "description": "Grounded visual cast (qa_semantics.py checks source + grounding + asset existence).",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "role",
+              "source",
+              "grounding"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "source": {
+                "enum": [
+                  "builtin",
+                  "generated",
+                  "paper_figure",
+                  "paper_page",
+                  "site_screenshot"
+                ]
+              },
+              "grounding": {
+                "type": "string",
+                "description": "Verbatim quote / section / figure reference from THIS paper."
+              },
+              "asset": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "description": "Consumed by tools/make_audio.py (the renderer ignores it).",
+      "properties": {
+        "sayVoice": {
+          "type": "string",
+          "default": "Samantha"
+        },
+        "sayRate": {
+          "type": "integer",
+          "default": 165
+        },
+        "bed": {
+          "type": "string",
+          "default": "synth",
+          "description": "'synth' for the built-in 3-chord pad, 'none', or a wav path."
+        },
+        "bedGainDb": {
+          "type": "number",
+          "default": -27
+        },
+        "sfxGain": {
+          "type": "number",
+          "default": 0.5
+        },
+        "targetPeak": {
+          "type": "number",
+          "default": 0.86
+        },
+        "narration": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "start"
+            ],
+            "properties": {
+              "start": {
+                "type": "number"
+              },
+              "file": {
+                "type": "string",
+                "description": "48 kHz wav; auto-generated with macOS say when missing (draft)."
+              },
+              "text": {
+                "type": "string"
+              },
+              "voice": {
+                "type": "string",
+                "description": "Per-cue TTS voice override (e.g. en-US-AvaNeural)."
+              },
+              "rate": {
+                "description": "say rate (integer wpm) or edge-tts rate string like '+6%'.",
+                "oneOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "pitch": {
+                "type": "string",
+                "description": "edge-tts pitch offset like '-2Hz'."
+              }
+            }
+          }
+        },
+        "sfx": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "t"
+            ],
+            "properties": {
+              "t": {
+                "type": "number",
+                "description": "Peak/impact time in seconds."
+              },
+              "type": {
+                "enum": [
+                  "tunnel",
+                  "curtain",
+                  "flash",
+                  "whoosh",
+                  "riser",
+                  "impact",
+                  "pop",
+                  "tick",
+                  "subdrop"
+                ]
+              },
+              "dur": {
+                "type": "number"
+              },
+              "gain": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "targetLufs": {
+          "type": "number",
+          "default": -14.0
+        },
+        "truePeakDb": {
+          "type": "number",
+          "default": -1.5
+        },
+        "edgeVoice": {
+          "type": "string",
+          "default": "en-US-AvaNeural"
+        },
+        "edgeRate": {
+          "type": "string",
+          "default": "+6%"
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "start",
+          "end"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "hero",
+              "paper",
+              "chapter",
+              "matrix",
+              "chart",
+              "gauge",
+              "fork",
+              "lanes",
+              "outro"
+            ]
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "mode": {
+            "enum": [
+              "dark",
+              "light"
+            ],
+            "default": "dark"
+          },
+          "trans": {
+            "enum": [
+              "cut",
+              "curtain",
+              "flash",
+              "tunnel",
+              "whip"
+            ],
+            "default": "cut",
+            "description": "How this scene enters."
+          },
+          "chapter": {
+            "type": "string",
+            "description": "Top-right mono label, e.g. '03 / EVIDENCE BASE'."
+          },
+          "chrome": {
+            "type": "boolean",
+            "default": true,
+            "description": "Set false on hero to hide header + ruler."
+          },
+          "whipDir": {
+            "enum": [
+              "left",
+              "right"
+            ],
+            "default": "left",
+            "description": "For trans='whip' (same-mode camera whip): direction the camera pans."
+          },
+          "camPan": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            },
+            "description": "Optional slow art pan [dx,dy] in px across the scene (chapter with art image)."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "hero"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/$defs/hero"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "paper"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/$defs/paper"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "chapter"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/$defs/chapter"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "matrix"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/$defs/matrix"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "chart"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/$defs/chart"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "gauge"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/$defs/gauge"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "fork"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/$defs/fork"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "lanes"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/$defs/lanes"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "outro"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/$defs/outro"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "run": {
+      "type": "object",
+      "required": [
+        "t"
+      ],
+      "properties": {
+        "t": {
+          "type": "string",
+          "description": "Text; use \\n for hard line breaks."
+        },
+        "s": {
+          "type": "string",
+          "description": "Space-separated classes: serif, serif-i, c-mint, c-amber, c-coral, c-green, c-gold, c-red, c-soft."
+        }
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/run"
+      }
+    },
+    "hero": {
+      "type": "object",
+      "required": [
+        "art"
+      ],
+      "properties": {
+        "eyebrow": {
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/runs"
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "l": {
+                "type": "string"
+              },
+              "c": {
+                "enum": [
+                  "mint",
+                  "amber",
+                  "coral"
+                ]
+              }
+            }
+          }
+        },
+        "footnote": {
+          "type": "string"
+        },
+        "art": {
+          "type": "string",
+          "description": "Image path (1920×1080-ish, left 45% dark/empty) or builtin:motif:flow|branch|stack|grid|lens (theme-aware zero-asset motif)."
+        },
+        "topLogos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "mark": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "sub": {
+                "type": "string"
+              },
+              "img": {
+                "type": "string",
+                "description": "Optional single-colour/alpha logo image (replaces the text mark circle)."
+              }
+            }
+          }
+        },
+        "phases": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "description": "Optional 1–2 copy phases for a one-shot morph (title swap while art pulls back).",
+          "items": {
+            "type": "object",
+            "required": [
+              "at",
+              "title"
+            ],
+            "properties": {
+              "at": {
+                "type": "number"
+              },
+              "eyebrow": {
+                "type": "string"
+              },
+              "eyebrowColor": {
+                "enum": [
+                  "mint",
+                  "amber",
+                  "coral"
+                ]
+              },
+              "title": {
+                "$ref": "#/$defs/runs"
+              },
+              "keywords": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "l": {
+                      "type": "string"
+                    },
+                    "c": {
+                      "enum": [
+                        "mint",
+                        "amber",
+                        "coral"
+                      ]
+                    }
+                  }
+                }
+              },
+              "footnote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "title"
+          ]
+        },
+        {
+          "required": [
+            "phases"
+          ]
+        }
+      ]
+    },
+    "paper": {
+      "type": "object",
+      "required": [
+        "title",
+        "authors",
+        "stats",
+        "pages"
+      ],
+      "properties": {
+        "eyebrow": {
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/runs"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "v",
+              "l"
+            ],
+            "properties": {
+              "v": {
+                "type": "number"
+              },
+              "l": {
+                "type": "string"
+              },
+              "c": {
+                "enum": [
+                  "green",
+                  "gold",
+                  "red"
+                ]
+              },
+              "d": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3,
+                "description": "Decimal places for the stat counter (e.g. 1 for 8.5)."
+              }
+            }
+          }
+        },
+        "statsAt": {
+          "type": "number",
+          "default": 2.0
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pageLayout": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "r": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "titlePx": {
+          "type": "number",
+          "description": "Optional title font-size override (px) for unusually long official titles."
+        }
+      }
+    },
+    "chapter": {
+      "type": "object",
+      "required": [
+        "phases"
+      ],
+      "properties": {
+        "accent": {
+          "enum": [
+            "mint",
+            "amber",
+            "coral"
+          ],
+          "default": "mint"
+        },
+        "art": {
+          "type": "string",
+          "description": "Image path, or 'builtin:cards' (procedural accent-coloured card stack)."
+        },
+        "caption": {
+          "type": "string"
+        },
+        "captionAt": {
+          "type": "number"
+        },
+        "phases": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "at",
+              "title"
+            ],
+            "properties": {
+              "at": {
+                "type": "number"
+              },
+              "eyebrow": {
+                "type": "string"
+              },
+              "accent": {
+                "enum": [
+                  "mint",
+                  "amber",
+                  "coral"
+                ]
+              },
+              "title": {
+                "$ref": "#/$defs/runs"
+              },
+              "subtitle": {
+                "description": "String or runs."
+              },
+              "subColor": {
+                "enum": [
+                  "mint",
+                  "amber",
+                  "coral",
+                  "ink"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "eyebrow": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "c": {
+                      "enum": [
+                        "mint",
+                        "amber",
+                        "coral"
+                      ]
+                    }
+                  }
+                }
+              },
+              "itemsAt": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "series": {
+          "type": "object",
+          "description": "Bottom-left mini tabs (e.g. 01 02 03) for a 3-part series; use instead of a caption pill.",
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "labels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "camPan": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          },
+          "description": "Slow art pan [dx,dy] px across the scene (art image only)."
+        }
+      }
+    },
+    "matrix": {
+      "type": "object",
+      "required": [
+        "title",
+        "columns",
+        "rows"
+      ],
+      "properties": {
+        "eyebrow": {
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/runs"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 8,
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "maxItems": 19,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "cells"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "cells": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Space-separated 1-2 letter codes (any codes; define them in legend[]) or '-' for absent."
+                }
+              }
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "rowStagger": {
+          "type": "number",
+          "default": 0.085
+        },
+        "focus": {
+          "type": "object",
+          "properties": {
+            "at": {
+              "type": "number"
+            },
+            "row": {
+              "type": "integer"
+            },
+            "q": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "sub": {
+              "type": "string"
+            }
+          }
+        },
+        "legend": {
+          "type": "array",
+          "description": "Optional legend for cell codes (required whenever codes are not self-explanatory; any 1-2 letter codes allowed — chip colours fall back to a neutral style for unknown codes).",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "label"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "maxLength": 2
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "chart": {
+      "type": "object",
+      "required": [
+        "title",
+        "rows"
+      ],
+      "properties": {
+        "eyebrow": {
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/runs"
+        },
+        "meta": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "headers": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "steps",
+              "passes"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "sub": {
+                "type": "string"
+              },
+              "steps": {
+                "type": "number"
+              },
+              "passes": {
+                "type": "number"
+              },
+              "color": {
+                "enum": [
+                  "green",
+                  "gold",
+                  "red"
+                ]
+              },
+              "barColor": {
+                "type": "string"
+              },
+              "at": {
+                "type": "number"
+              },
+              "decimals": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3,
+                "description": "Decimal places for the steps count-up (e.g. 2 for 12.34)."
+              },
+              "passDecimals": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3,
+                "description": "Decimal places for the secondary (passes) count-up."
+              }
+            }
+          }
+        },
+        "scaleMax": {
+          "type": "number"
+        },
+        "delta": {
+          "type": "object",
+          "properties": {
+            "at": {
+              "type": "number"
+            },
+            "label": {
+              "type": "string"
+            },
+            "values": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "claimId": {
+          "type": "string",
+          "description": "Optional evidence-ledger claim id used by qa_semantics for direction/sign/row-order binding."
+        }
+      }
+    },
+    "gauge": {
+      "type": "object",
+      "required": [
+        "title",
+        "gauge",
+        "stat",
+        "ci"
+      ],
+      "properties": {
+        "eyebrow": {
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/runs"
+        },
+        "gauge": {
+          "type": "object",
+          "required": [
+            "from",
+            "to",
+            "max"
+          ],
+          "properties": {
+            "from": {
+              "type": "number"
+            },
+            "to": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "at": {
+              "type": "number"
+            },
+            "dur": {
+              "type": "number"
+            }
+          }
+        },
+        "stat": {
+          "type": "object",
+          "required": [
+            "label",
+            "from",
+            "to",
+            "unit"
+          ],
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "from": {
+              "type": "number"
+            },
+            "to": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string"
+            },
+            "at": {
+              "type": "number"
+            },
+            "dur": {
+              "type": "number"
+            }
+          }
+        },
+        "ci": {
+          "type": "object",
+          "required": [
+            "text",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "at": {
+              "type": "number"
+            },
+            "text": {
+              "type": "string"
+            },
+            "from": {
+              "type": "string"
+            },
+            "to": {
+              "type": "string"
+            }
+          }
+        },
+        "caption": {
+          "type": "string"
+        },
+        "captionAt": {
+          "type": "number"
+        },
+        "footnote": {
+          "type": "string"
+        }
+      }
+    },
+    "fork": {
+      "type": "object",
+      "required": [
+        "title",
+        "startLabel",
+        "branches"
+      ],
+      "properties": {
+        "eyebrow": {
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/runs"
+        },
+        "subtitle": {
+          "$ref": "#/$defs/runs"
+        },
+        "startSub": {
+          "type": "string"
+        },
+        "branches": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "sub": {
+                "type": "string"
+              },
+              "color": {
+                "enum": [
+                  "mint",
+                  "amber",
+                  "coral"
+                ]
+              }
+            }
+          }
+        },
+        "drawAt": {
+          "type": "number",
+          "default": 1.2
+        },
+        "caption": {
+          "type": "string"
+        },
+        "captionAt": {
+          "type": "number"
+        },
+        "startLabel": {
+          "type": "string",
+          "description": "Label of the common starting state (renamed from 'start' to avoid clashing with the scene timing field)."
+        }
+      }
+    },
+    "lanes": {
+      "type": "object",
+      "required": [
+        "title",
+        "lanes"
+      ],
+      "properties": {
+        "eyebrow": {
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/runs"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "lanes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "steps"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "color": {
+                "enum": [
+                  "mint",
+                  "amber",
+                  "coral"
+                ]
+              },
+              "at": {
+                "type": "number"
+              },
+              "steps": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "l"
+                  ],
+                  "properties": {
+                    "l": {
+                      "type": "string"
+                    },
+                    "sub": {
+                      "type": "string"
+                    },
+                    "at": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "caption": {
+          "type": "string"
+        },
+        "captionAt": {
+          "type": "number"
+        }
+      }
+    },
+    "outro": {
+      "type": "object",
+      "required": [
+        "title",
+        "subtitle",
+        "authors",
+        "qr"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/runs"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "qr": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "img",
+              "label"
+            ],
+            "properties": {
+              "img": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "sub": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "footer": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "mark": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "sub": {
+                "type": "string"
+              },
+              "logo": {
+                "type": "string",
+                "description": "Optional single-colour logo image (CSS inverts to white)."
+              }
+            }
+          }
+        },
+        "titlePx": {
+          "type": "number",
+          "description": "Optional title font-size override (px) for unusually long official titles."
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "description": "Design tokens derived from the ACTUAL paper/site (see references/06-style-direction.md and tools/style_extract.py). Omitted keys fall back to the reference-film defaults.",
+      "properties": {
+        "dark": {
+          "type": "object",
+          "properties": {
+            "bg0": {
+              "type": "string"
+            },
+            "bg1": {
+              "type": "string"
+            },
+            "deep": {
+              "type": "string"
+            },
+            "mid": {
+              "type": "string"
+            },
+            "glow": {
+              "type": "string"
+            },
+            "ink": {
+              "type": "string"
+            },
+            "accent1": {
+              "type": "string"
+            },
+            "accent2": {
+              "type": "string"
+            },
+            "accent3": {
+              "type": "string"
+            },
+            "muted": {
+              "type": "string"
+            }
+          }
+        },
+        "light": {
+          "type": "object",
+          "properties": {
+            "bg": {
+              "type": "string"
+            },
+            "wash1": {
+              "type": "string"
+            },
+            "wash2": {
+              "type": "string"
+            },
+            "wash3": {
+              "type": "string"
+            },
+            "ink": {
+              "type": "string"
+            },
+            "inkSoft": {
+              "type": "string"
+            },
+            "accent1": {
+              "type": "string"
+            },
+            "accent2": {
+              "type": "string"
+            },
+            "accent3": {
+              "type": "string"
+            },
+            "navy": {
+              "type": "string"
+            },
+            "track": {
+              "type": "string"
+            },
+            "dot": {
+              "type": "string"
+            }
+          }
+        },
+        "chips": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": "T/C/S/A/E/H/V/X -> [background, foreground]."
+        },
+        "fx": {
+          "type": "object",
+          "properties": {
+            "curtainDark": {
+              "type": "string"
+            },
+            "curtainDark2": {
+              "type": "string"
+            },
+            "curtainLight": {
+              "type": "string"
+            },
+            "curtainLight2": {
+              "type": "string"
+            },
+            "stripe": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "string"
+              }
+            },
+            "tunnelBg": {
+              "type": "string"
+            },
+            "tunnelGold": {
+              "type": "string"
+            },
+            "tunnelCyan": {
+              "type": "string"
+            },
+            "flashDark": {
+              "type": "string"
+            },
+            "flashLight": {
+              "type": "string"
+            },
+            "star": {
+              "type": "string"
+            },
+            "starGlow": {
+              "type": "string"
+            }
+          }
+        },
+        "fonts": {
+          "type": "object",
+          "properties": {
+            "sans": {
+              "type": "string"
+            },
+            "serif": {
+              "type": "string"
+            },
+            "mono": {
+              "type": "string"
+            },
+            "hud2": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

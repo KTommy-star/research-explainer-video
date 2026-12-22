@@ -1,0 +1,25 @@
+# OS / Python
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.venv/
+
+# Audio is reproducible: python tools/tts_edge.py + tools/make_audio.py (wav files are not committed)
+*.wav
+
+# Private / local overlays (never committed): optional identity_blocklist.local.json, seed_manifest.local.json, scratch
+*.local.json
+private/
+_local/
+
+# Render scratch / demo outputs inside the template
+out/_chunks_*/
+assets/template/out/
+assets/template/qa/
+*.tmp
+
+# Third-party paper inputs and extracted figures/pages stay local (not redistributed)
+examples/*/inputs/
+examples/*/assets/
+examples/*/audio/

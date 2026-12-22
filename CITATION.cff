@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this skill, its engine or its examples, please cite it as below."
+type: software
+title: "research-explainer-video: a dual-mode editorial research promo film skill"
+abstract: "Turn any research paper (PDF or LaTeX, either one) plus repo/README and website into a 2-3 minute 1920x1080@60fps research promo film. Palette, motif, shots, narration and soundtrack are derived from the paper itself; a deterministic HTML timeline is rendered frame by frame; five delivery gates must pass. Examples: one public third-party paper (SoftLimb, arXiv:2612.25893) and a synthetic zero-asset starter demo."
+authors:
+  - name: "KTommy-star"
+version: 3.7
+date-released: "2026-12-20"
+license: MIT
+repository-code: "https://github.com/KTommy-star/research-explainer-video"
+url: "https://ktommy-star.github.io/research-explainer-video/"
+keywords:
+  - research explainer video
+  - research promo film
+  - storyboard
+  - text-to-speech
+  - HTML timeline
+  - agent skill
