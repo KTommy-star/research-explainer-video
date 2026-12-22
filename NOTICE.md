@@ -1,5 +1,12 @@
 # Notices, licenses, and third-party material
 
+## Brand assets
+
+- **Tomphie brand assets** — the name "Tomphie" and any Tomphie signature
+  wordmark, monogram/icon, or character are the author's brand assets. All
+  rights reserved. They are **not** licensed under the MIT License and may not
+  be reused without the author's prior written permission.
+
 ## Original work
 
 Original code, tools, engine, and documentation in this repository are
