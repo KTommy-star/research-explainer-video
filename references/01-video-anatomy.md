@@ -50,3 +50,12 @@ Deterministic HTML timeline (theme-driven CSS variables, `window.__setTime(t)` p
 | transition envelopes, shot-rhythm alphabet, dual-mode semantics, loudness & SFX craft, typographic hierarchy, motion rules | palette (paper figures / site CSS), type pairing, mascot / hero object, props, chapter words, story spine, copy, brand mark, QR targets |
 
 If you want to guard against accidentally reproducing a reference film's identity, put its words / colours / narration lines / asset hashes into the git-ignored `assets/template/identity_blocklist.local.json` and `seed_manifest.local.json`; `qa_semantics.py` then enforces them.
+
+## 8. Observed craft details (grammar, reusable for any paper)
+
+- **Hero branch wires**: a second hero phase can replace the keyword row with 2–4 wires fanning from the subject to labelled endpoints (ring + dot + mono 30 px label); each wire draws over 0.7 s, staggered 0.2 s, labels land 0.55 s after their wire starts. Use when the art's subject sits on the right and the film wants to show "one checkpoint → three choices".
+- **Hero subtitle**: one line (up to two) under a 2–3-line hero title, revealed just after the title words.
+- **Paper identity scene**: eyebrow line, 2–3-line title with serif accent, superscript author markers, stats row with counters, and a big faint chapter numeral behind the copy (7 % ink) — the numeral ties the light scene back to the act index in the header.
+- **Staged captions**: fork / lanes shots can swap their caption bar once mid-shot (first a framing line, then the caveat) instead of showing one caption.
+- **Lane axis**: a start and deadline rule with top labels turn two horizontal lanes into a before/after comparison with a shared clock.
+- **Outro**: superscript authors, a small affiliation line and a footnote legend (equal contribution / corresponding author) sit between the title block and the QR cards.

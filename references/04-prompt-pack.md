@@ -80,6 +80,7 @@ Rules:
 - hero may carry `phases` (2 copies, at 0 and ~6 s); 3-part series chapters add `series:{index,labels:["01","02","03"]}`;
   same-mode pillar transitions use `trans:"whip"` (with `whipDir`); `art` images accept `camPan:[dx,dy]`.
 - matrix codes are free 1–2 letters — add `legend:[{code,label}]` whenever they are not self-explanatory.
+- optional craft: hero phase 2 may use `wires:[{l,c}]` (branch connectors to labelled endpoints, replaces that phase's keyword row; needs art with the subject on the right) and any phase may carry a `subtitle`; paper may carry a `watermark` numeral; authors accept `"Name^{1,2}"` superscripts; gauge may carry `gauge.note`; fork / lanes accept `captions:[{at,text}]` for two-beat captions; lanes accepts `axis:{start,end}`; outro accepts `affiliations[]` + `legend[]`.
 - audio: one narration cue per sentence with voice/rate; start times from measured TTS durations; sentence must end ≥0.15 s before the
   next transition pre-roll (curtain −0.32 s, tunnel −0.98 s, whip −0.18 s, flash −0.20 s).
 - Return the JSON in a single code block. Do not append commentary to the JSON; if unsure about a field, still output valid JSON and list

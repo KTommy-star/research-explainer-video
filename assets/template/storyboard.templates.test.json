@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Template regression fixture — matrix, chart, gauge, fork, lanes, outro (neutral, fictional sample data)",
+    "title": "Template regression fixture — all 9 shot templates (neutral, fictional sample data)",
     "width": 1920,
     "height": 1080,
     "fps": 60,
-    "duration": 47.0,
+    "duration": 67.0,
     "brand": "DEMO",
     "brandSub": "TEMPLATE REGRESSION",
     "theme": {
@@ -34,7 +34,7 @@
         "track": "#dde1e8"
       }
     },
-    "themeNote": "Neutral default theme; all copy and numbers below are fictional placeholders for layout regression only (not a paper claim).",
+    "themeNote": "Neutral default theme; all copy and numbers below are fictional placeholders for layout regression only (not a paper claim). Exercises hero subtitle + wires, paper watermark + superscript authors, chapter series tabs, matrix + legend, chart + delta, gauge with note, fork captions[], lanes axis, outro affiliations + legend.",
     "referenceDemo": false,
     "project": {
       "title": "Template regression fixture (fictional sample data)",
@@ -48,10 +48,129 @@
   },
   "scenes": [
     {
+      "id": "hf",
+      "type": "hero",
+      "start": 0.0,
+      "end": 6.0,
+      "mode": "dark",
+      "trans": "cut",
+      "chrome": false,
+      "art": "builtin:motif:branch",
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "NEUTRAL FIXTURE",
+          "title": [
+            {
+              "t": "One choice.\n"
+            },
+            {
+              "t": "Three paths.",
+              "s": "serif-i c-mint"
+            }
+          ],
+          "subtitle": "A text-only hero with a subtitle and branch wires.",
+          "wires": [
+            {
+              "l": "Path A",
+              "c": "mint"
+            },
+            {
+              "l": "Path B",
+              "c": "amber"
+            },
+            {
+              "l": "Path C",
+              "c": "coral"
+            }
+          ],
+          "footnote": "fictional sample content"
+        }
+      ]
+    },
+    {
+      "id": "pf",
+      "type": "paper",
+      "start": 6.0,
+      "end": 14.0,
+      "mode": "light",
+      "trans": "tunnel",
+      "chapter": "02 / EVIDENCE",
+      "eyebrow": "NEUTRAL FIXTURE / PAPER",
+      "title": [
+        {
+          "t": "Your paper\ntitle "
+        },
+        {
+          "t": "goes here.",
+          "s": "serif c-green"
+        }
+      ],
+      "authors": [
+        "A. Author^{1,2}",
+        "B. Author^{2}",
+        "C. Author^{1}"
+      ],
+      "stats": [
+        {
+          "v": 42,
+          "l": "Items",
+          "c": "green"
+        },
+        {
+          "v": 7,
+          "l": "Runs",
+          "c": "gold"
+        },
+        {
+          "v": 3,
+          "l": "Sites",
+          "c": "red"
+        }
+      ],
+      "statsAt": 2.2,
+      "watermark": "01",
+      "pages": [
+        "assets/fixture_page.png"
+      ]
+    },
+    {
+      "id": "cp",
+      "type": "chapter",
+      "start": 14.0,
+      "end": 20.0,
+      "mode": "dark",
+      "trans": "curtain",
+      "chapter": "01 / PIPELINE",
+      "accent": "mint",
+      "art": "builtin:motif:stack",
+      "series": {
+        "index": 1,
+        "labels": [
+          "01",
+          "02"
+        ]
+      },
+      "phases": [
+        {
+          "at": 0.0,
+          "eyebrow": "FROM PAPER TO FILM",
+          "accent": "mint",
+          "title": [
+            {
+              "t": "Ground",
+              "s": "c-mint"
+            }
+          ],
+          "subtitle": "Every number goes into a ledger with its condition."
+        }
+      ]
+    },
+    {
       "id": "mx",
       "type": "matrix",
-      "start": 0,
-      "end": 8,
+      "start": 20,
+      "end": 28,
       "mode": "light",
       "trans": "cut",
       "chapter": "05 / COVERAGE MATRIX",
@@ -182,8 +301,8 @@
     {
       "id": "ch",
       "type": "chart",
-      "start": 8,
-      "end": 19,
+      "start": 28,
+      "end": 39,
       "mode": "light",
       "trans": "cut",
       "chapter": "06 / EFFORT",
@@ -238,8 +357,8 @@
     {
       "id": "gg",
       "type": "gauge",
-      "start": 19,
-      "end": 28,
+      "start": 39,
+      "end": 48,
       "mode": "light",
       "trans": "cut",
       "chapter": "07 / GAIN",
@@ -258,7 +377,8 @@
         "to": 8,
         "max": 10,
         "at": 1.6,
-        "dur": 3.2
+        "dur": 3.2,
+        "note": "runs favoured the guided plan"
       },
       "stat": {
         "label": "Mean paired gain",
@@ -281,8 +401,8 @@
     {
       "id": "fk",
       "type": "fork",
-      "start": 28,
-      "end": 34,
+      "start": 48,
+      "end": 54,
       "mode": "dark",
       "trans": "cut",
       "chapter": "08 / DECISION",
@@ -310,14 +430,22 @@
         }
       ],
       "drawAt": 1.4,
-      "caption": "Placeholder copy for the fork template.",
-      "captionAt": 5.0
+      "captions": [
+        {
+          "at": 3.6,
+          "text": "Placeholder copy for the fork template."
+        },
+        {
+          "at": 4.6,
+          "text": "Both paths share the same deadline."
+        }
+      ]
     },
     {
       "id": "ln",
       "type": "lanes",
-      "start": 34,
-      "end": 41,
+      "start": 54,
+      "end": 61,
       "mode": "dark",
       "trans": "cut",
       "chapter": "09 / PLAN",
@@ -375,13 +503,17 @@
         }
       ],
       "caption": "Placeholder copy for the lanes template.",
-      "captionAt": 4.0
+      "captionAt": 4.0,
+      "axis": {
+        "start": "START CLOCK",
+        "end": "DEADLINE"
+      }
     },
     {
       "id": "ou",
       "type": "outro",
-      "start": 41,
-      "end": 47,
+      "start": 61,
+      "end": 67,
       "mode": "light",
       "trans": "cut",
       "chapter": "10 / OUTRO",
@@ -396,7 +528,9 @@
       ],
       "subtitle": "Your venue and one-line claim",
       "authors": [
-        "Your Name"
+        "A. Author^{1,2}",
+        "B. Author^{2}",
+        "C. Author^{1}"
       ],
       "footer": [
         {
@@ -411,6 +545,14 @@
           "label": "Source code",
           "sub": "GITHUB"
         }
+      ],
+      "affiliations": [
+        "1 Example University",
+        "2 Second Institute"
+      ],
+      "legend": [
+        "Equal contribution",
+        "Corresponding author"
       ]
     }
   ]

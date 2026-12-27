@@ -20,6 +20,10 @@
   const $ = (sel, root) => (root || document).querySelector(sel);
   function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  // Author names: "Name^{1,2}" or "Name^1" -> superscript markers (shared by paper + outro)
+  function fmtName(s) {
+    return esc(s).replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/\^([A-Za-z0-9*]+)/g, "<sup>$1</sup>");
+  }
 
   /* ---------- rich text runs -> word spans ---------- */
   function buildRuns(container, runs) {
@@ -263,13 +267,40 @@
       let html = "";
       if (ph.eyebrow) html += "<div class='eyebrow hero-eyebrow c-" + (ph.eyebrowColor || "mint") + "'>" + esc(ph.eyebrow) + "</div>";
       html += "<div class='hero-title runs'></div>";
-      if (ph.keywords && ph.keywords.length) html += "<div class='hero-kw'>" + ph.keywords.map((k) => "<div class='kw c-" + (k.c || "mint") + "'><div class='lbl'>" + esc(k.l) + "</div><div class='bar'><i></i></div></div>").join("") + "</div>";
+      if (ph.subtitle) html += "<div class='hero-sub runs'></div>";
+      if (ph.keywords && ph.keywords.length && !(ph.wires && ph.wires.length)) html += "<div class='hero-kw'>" + ph.keywords.map((k) => "<div class='kw c-" + (k.c || "mint") + "'><div class='lbl'>" + esc(k.l) + "</div><div class='bar'><i></i></div></div>").join("") + "</div>";
       box.innerHTML = html;
       copy.appendChild(box);
       const words = buildRuns($(".hero-title", box), ph.title);
+      const subWords = ph.subtitle ? buildRuns($(".hero-sub", box), typeof ph.subtitle === "string" ? [{ t: ph.subtitle }] : ph.subtitle) : [];
       const eyebrow = $(".hero-eyebrow", box);
       const kwEls = Array.from(box.querySelectorAll(".kw"));
-      return { ph, box, words, eyebrow, kwEls };
+      return { ph, box, words, subWords, eyebrow, kwEls };
+    });
+    // optional phase "wires": curved connectors from the hero subject to labelled endpoints (e.g. "One checkpoint → three choices")
+    const wireNodes = [];
+    phases.forEach((ph) => {
+      if (!ph.wires || !ph.wires.length) return;
+      const n = ph.wires.length, ox = 1118, oy = 560, ex = 1584, ys = [];
+      for (let i = 0; i < n; i++) ys.push(oy + (i - (n - 1) / 2) * 176);
+      const wrap = el("div", "hero-wires"); wrap.style.opacity = 0;
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 1920 1080"); svg.setAttribute("fill", "none");
+      svg.innerHTML = ph.wires.map((w, i) => {
+        const col = w.c === "amber" ? "var(--amber)" : w.c === "coral" ? "var(--coral)" : "var(--mint)";
+        const y = ys[i];
+        return "<path class='hw-line hw-line-" + i + "' d='M " + ox + " " + oy + " C " + (ox + 150) + " " + oy + " " + (ex - 250) + " " + y + " " + (ex - 34) + " " + y + "' stroke='" + col + "' stroke-width='4' stroke-linecap='round' pathLength='1' stroke-dasharray='1 1' stroke-dashoffset='1'/>" +
+          "<circle class='hw-dot hw-dot-" + i + "' cx='" + ex + "' cy='" + y + "' r='11' fill='" + col + "' opacity='0'/>" +
+          "<circle class='hw-dot hw-dot-" + i + "' cx='" + ex + "' cy='" + y + "' r='21' fill='none' stroke='" + col + "' stroke-width='3' opacity='0'/>";
+      }).join("");
+      wrap.appendChild(svg);
+      const labs = ph.wires.map((w, i) => {
+        const L = el("div", "hw-label c-" + (w.c || "mint"), esc(w.l));
+        L.style.left = (ex + 36) + "px"; L.style.top = (ys[i] - 22) + "px"; L.style.opacity = 0;
+        wrap.appendChild(L); return L;
+      });
+      root.appendChild(wrap);
+      wireNodes.push({ ph, wrap, labs });
     });
     const foot = $(".hero-foot", root);
     const img = $(".hero-art img", root), shade = $(".hero-shade", root), sheen = $(".hero-sheen", root);
@@ -308,11 +339,31 @@
           const lt2 = lt - n.ph.at;
           if (n.eyebrow) revealEl(n.eyebrow, lt2, 0.06, 0.4, 10);
           revealWords(n.words, lt2, 0.12, { stagger: 0.07, dur: 0.58 });
+          if (n.subWords && n.subWords.length) revealWords(n.subWords, lt2, 0.44, { stagger: 0.06, dur: 0.55 });
           n.kwEls.forEach((k, i) => {
             const e = revealEl(k, lt2, 0.82 + i * 0.14, 0.45, 18);
             const bar = $(".bar i", k);
             const base = 0.36 + 0.08 * Math.sin(lt * 1.3 + i * 1.7);
             bar.style.width = (e * base * 100).toFixed(1) + "%";
+          });
+        });
+        wireNodes.forEach((wn) => {
+          const idx = phases.indexOf(wn.ph);
+          const nextAt = idx + 1 < phases.length ? phases[idx + 1].at : Infinity;
+          const pin = easeOut(seg(lt, wn.ph.at, 0.4));
+          const pout = idx + 1 < phases.length ? easeInOut(seg(lt, nextAt - 0.28, 0.26)) : 0;
+          const vis = pin * (1 - pout);
+          wn.wrap.style.opacity = vis <= 0.001 ? "0" : vis.toFixed(3);
+          if (vis <= 0.001) return;
+          const lt2 = lt - wn.ph.at;
+          wn.ph.wires.forEach((w, i) => {
+            const t0 = 0.62 + i * 0.2, p = easeInOut(seg(lt2, t0, 0.7));
+            const ln = wn.wrap.querySelector(".hw-line-" + i); if (ln) ln.setAttribute("stroke-dashoffset", (1 - p).toFixed(3));
+            const de = easeOut(seg(lt2, t0 + 0.62, 0.3));
+            wn.wrap.querySelectorAll(".hw-dot-" + i).forEach((d, k) => d.setAttribute("opacity", (de * (k === 0 ? 1 : 0.5)).toFixed(3)));
+            const le = easeOut(seg(lt2, t0 + 0.55, 0.45));
+            wn.labs[i].style.opacity = le.toFixed(3);
+            wn.labs[i].style.transform = "translateX(" + (12 * (1 - le)).toFixed(2) + "px)";
           });
         });
         if (foot) {
@@ -458,11 +509,12 @@
     (sc.pages || []).forEach((p, i) => {
       fan += "<div class='pg' data-i='" + i + "'><img src='" + p + "' alt=''></div>";
     });
-    root.innerHTML = "<div class='paperfan'>" + fan + "</div>" +
+    root.innerHTML = (sc.watermark ? "<div class='lt-mark'>" + esc(sc.watermark) + "</div>" : "") +
+      "<div class='paperfan'>" + fan + "</div>" +
       "<div class='lt-copy'>" +
       "<div class='eyebrow lt-eyebrow'>" + esc(sc.eyebrow || "") + "</div>" +
       "<div class='lt-title runs'></div>" +
-      (sc.authors ? "<div class='lt-authors'>" + sc.authors.map((a) => "<span>" + esc(a) + "</span>").join("<span class='sl'>/</span>") + "</div>" : "") +
+      (sc.authors ? "<div class='lt-authors'>" + sc.authors.map((a) => "<span>" + fmtName(a) + "</span>").join("") + "</div>" : "") +
       (sc.stats ? "<div class='lt-stats'>" + sc.stats.map((s) => "<div class='lt-stat'><div class='num c-" + (s.c || "green") + "'>0</div><div class='cap'>" + esc(s.l) + "</div></div>").join("") + "</div>" : "") +
       "</div>";
     const words = buildRuns($(".lt-title", root), sc.title);
@@ -628,15 +680,15 @@
       "<div class='g-ringwrap'><svg viewBox='0 0 460 460'>" +
       "<circle cx='230' cy='230' r='" + Rr + "' stroke='var(--gauge-track)' stroke-width='16' fill='none'/>" +
       "<circle class='g-arc' cx='230' cy='230' r='" + Rr + "' stroke='var(--green)' stroke-width='16' fill='none' stroke-linecap='round' transform='rotate(-90 230 230)' stroke-dasharray='0 " + C.toFixed(1) + "'/>" +
-      "</svg><div class='g-center'><div class='g-num'>0</div><div class='g-den'>/ " + g.max + "</div></div></div>" +
-      "<div class='g-stat'><div class='lbl'>" + esc(st.label) + "</div><div class='g-big'>+" + st.from.toFixed(2) + "</div><div class='g-unit'>" + esc(st.unit) + "</div>" +
+      "</svg><div class='g-center'><div class='g-num'>0</div><div class='g-den'>/ " + g.max + "</div>" + (g.note ? "<div class='g-note'>" + esc(g.note) + "</div>" : "") + "</div></div>" +
+      "<div class='g-stat'><div class='lbl'>" + esc(st.label) + "</div><div class='g-bigline'><div class='g-big'>+" + st.from.toFixed(2) + "</div><div class='g-unit'>" + esc(st.unit) + "</div></div>" +
       "<div class='g-ci'><span class='ci-lbl'>" + esc(sc.ci.text) + "</span><span class='chipv'>" + esc(sc.ci.from) + "</span><span style='opacity:.6'>to</span><span class='chipv'>" + esc(sc.ci.to) + "</span></div></div>" +
       (sc.caption ? "<div class='g-caption'>" + esc(sc.caption) + "</div>" : "") +
       (sc.footnote ? "<div class='g-foot'>" + esc(sc.footnote) + "</div>" : "");
     root.appendChild(wrap);
     const words = buildRuns($(".g-title", wrap), sc.title);
     const eyebrow = $(".g-wrap > .eyebrow", wrap);
-    const arc = $(".g-arc", wrap), num = $(".g-num", wrap), big = $(".g-big", wrap), den = $(".g-den", wrap);
+    const arc = $(".g-arc", wrap), num = $(".g-num", wrap), big = $(".g-big", wrap), den = $(".g-den", wrap), note = $(".g-note", wrap);
     const ci = $(".g-ci", wrap), cap = $(".g-caption", wrap), foot = $(".g-foot", wrap);
     return {
       root,
@@ -651,6 +703,7 @@
         const v = lerp(st.from, st.to, ps);
         big.textContent = "+" + v.toFixed(2);
         den.style.opacity = easeOut(seg(lt, g.at - 0.2, 0.4)).toFixed(3);
+        if (note) note.style.opacity = easeOut(seg(lt, g.at + 0.3, 0.5)).toFixed(3);
         ci.style.opacity = easeOut(seg(lt, sc.ci.at, 0.5)).toFixed(3);
         ci.style.transform = "translateY(" + (12 * (1 - easeOut(seg(lt, sc.ci.at, 0.5)))).toFixed(2) + "px)";
         if (cap) { const e = easeOut(seg(lt, sc.captionAt == null ? 6.5 : sc.captionAt, 0.55)); cap.style.opacity = e.toFixed(3); cap.style.transform = "translateY(" + (26 * (1 - e)).toFixed(2) + "px)"; }
@@ -695,8 +748,8 @@
     const sl = el("div", "fk-label", esc(sc.startLabel || "Start") + "<small>" + esc(sc.startSub || "") + "</small>");
     sl.style.left = (x0 - 16) + "px"; sl.style.top = (y + 40) + "px"; sl.style.opacity = 0; root.appendChild(sl);
     const elx0 = $(".fk-dot0", root), elxf = $(".fk-dotf", root);
-    const caption = sc.caption ? el("div", "ch-caption", esc(sc.caption)) : null;
-    if (caption) { caption.style.opacity = 0; root.appendChild(caption); }
+    const caps = (sc.captions && sc.captions.length ? sc.captions : (sc.caption ? [{ at: sc.captionAt == null ? 6 : sc.captionAt, text: sc.caption }] : []))
+      .map((c) => { const e = el("div", "ch-caption", esc(c.text)); e.style.opacity = 0; root.appendChild(e); return { at: c.at == null ? 6 : c.at, e }; });
     const tDraw = sc.drawAt == null ? 1.2 : sc.drawAt;
     return {
       root,
@@ -720,11 +773,13 @@
           const e = revealEl(labels[i], lt, tb + 0.55, 0.45, 16);
           labels[i].style.opacity = e.toFixed(3);
         });
-        if (caption) {
-          const e = easeOut(seg(lt, sc.captionAt == null ? 6 : sc.captionAt, 0.5));
-          caption.style.opacity = e.toFixed(3);
-          caption.style.transform = "translateY(" + (14 * (1 - e)).toFixed(2) + "px)";
-        }
+        caps.forEach((c, i) => {
+          const nextAt = i + 1 < caps.length ? caps[i + 1].at : Infinity;
+          const pin = easeOut(seg(lt, c.at, 0.5));
+          const pout = easeInOut(seg(lt, nextAt, 0.3));
+          c.e.style.opacity = (pin * (1 - pout)).toFixed(3);
+          c.e.style.transform = "translateY(" + (14 * (1 - pin) - 10 * pout).toFixed(2) + "px)";
+        });
       },
     };
   };
@@ -747,8 +802,25 @@
         svgParts.push("<circle class='ln-node ln-node-" + li + "-" + si + "' cx='" + x + "' cy='" + laneYs[li] + "' r='9' fill='" + col + "' opacity='0'/>");
       });
     });
+    // optional time axis: start / deadline rules + end rings (film: START CLOCK … DEADLINE)
+    const AX = sc.axis || null;
+    if (AX) {
+      const y0 = laneYs[0] - 78, y1 = laneYs[laneYs.length - 1] + 86;
+      svgParts.push("<path class='ln-axisline' d='M " + LX0 + " " + y0 + " V " + y1 + " M " + LX1 + " " + y0 + " V " + y1 + "' stroke='var(--muted-d)' stroke-width='2' opacity='.42'/>");
+      sc.lanes.forEach((ln, li) => {
+        const col = ln.color === "amber" ? "var(--amber)" : ln.color === "coral" ? "var(--coral)" : "var(--mint)";
+        svgParts.push("<circle class='ln-end ln-end-" + li + "' cx='" + LX1 + "' cy='" + laneYs[li] + "' r='15' fill='none' stroke='" + col + "' stroke-width='4' opacity='0'/>"
+          + "<circle class='ln-end ln-end-" + li + "' cx='" + LX1 + "' cy='" + laneYs[li] + "' r='6' fill='" + col + "' opacity='0'/>");
+      });
+    }
     const svg = "<svg class='ln-svg' viewBox='0 0 1920 1080' fill='none'>" + svgParts.join("") + "</svg>";
     const sw = el("div", "", svg); root.appendChild(sw.firstChild);
+    const axisEls = [];
+    if (AX) {
+      const a0 = el("div", "ln-axis", esc(AX.start || "START")); a0.style.left = (LX0 - 2) + "px"; a0.style.top = (laneYs[0] - 122) + "px"; a0.style.opacity = 0; root.appendChild(a0);
+      const a1 = el("div", "ln-axis", esc(AX.end || "DEADLINE")); a1.style.right = (1920 - LX1 - 2) + "px"; a1.style.top = (laneYs[0] - 122) + "px"; a1.style.opacity = 0; root.appendChild(a1);
+      axisEls.push(a0, a1);
+    }
     sc.lanes.forEach((ln, li) => {
       const lab = el("div", "ln-lbl c-" + ln.color, esc(ln.label)); lab.style.left = "96px"; lab.style.top = (laneYs[li] - 18) + "px"; lab.style.opacity = 0; root.appendChild(lab);
       ln.steps.forEach((st, si) => {
@@ -758,8 +830,8 @@
         boxes.push({ bx, lab, li, si, at: st.at });
       });
     });
-    const caption = sc.caption ? el("div", "ch-caption", esc(sc.caption)) : null;
-    if (caption) { caption.style.opacity = 0; root.appendChild(caption); }
+    const caps = (sc.captions && sc.captions.length ? sc.captions : (sc.caption ? [{ at: sc.captionAt == null ? 5 : sc.captionAt, text: sc.caption }] : []))
+      .map((c) => { const e = el("div", "ch-caption", esc(c.text)); e.style.opacity = 0; root.appendChild(e); return { at: c.at == null ? 5 : c.at, e }; });
     return {
       root,
       update(lt) {
@@ -767,6 +839,7 @@
         if (eyebrow) revealEl(eyebrow, lt, 0.05, 0.4, 8);
         revealWords(words, lt, 0.12, { stagger: 0.07, dur: 0.55 });
         if (sc.subtitle) revealEl($(".ln-sub", head), lt, 0.55, 0.45, 10);
+        axisEls.forEach((a, i) => { const e = easeOut(seg(lt, 0.45 + i * 0.15, 0.5)); a.style.opacity = e.toFixed(3); });
         sc.lanes.forEach((ln, li) => {
           const t0 = (ln.at == null ? 1.0 + li * 0.5 : ln.at);
           const pl = easeInOut(seg(lt, t0, 1.5));
@@ -780,11 +853,18 @@
           if (b.si === 0) b.lab.style.opacity = e.toFixed(3);
           const node = $(".ln-node-" + b.li + "-" + b.si, root); if (node) node.setAttribute("opacity", e.toFixed(3));
         });
-        if (caption) {
-          const e = easeOut(seg(lt, sc.captionAt == null ? 5 : sc.captionAt, 0.5));
-          caption.style.opacity = e.toFixed(3);
-          caption.style.transform = "translateY(" + (14 * (1 - e)).toFixed(2) + "px)";
-        }
+        if (AX) sc.lanes.forEach((ln, li) => {
+          const t0 = (ln.at == null ? 1.0 + li * 0.5 : ln.at);
+          const e = easeOut(seg(lt, t0 + 1.3, 0.4));
+          root.querySelectorAll(".ln-end-" + li).forEach((n) => n.setAttribute("opacity", (e * (n.getAttribute("r") === "15" ? 0.9 : 1)).toFixed(3)));
+        });
+        caps.forEach((c, i) => {
+          const nextAt = i + 1 < caps.length ? caps[i + 1].at : Infinity;
+          const pin = easeOut(seg(lt, c.at, 0.5));
+          const pout = easeInOut(seg(lt, nextAt, 0.3));
+          c.e.style.opacity = (pin * (1 - pout)).toFixed(3);
+          c.e.style.transform = "translateY(" + (14 * (1 - pin) - 10 * pout).toFixed(2) + "px)";
+        });
       },
     };
   };
@@ -796,26 +876,32 @@
     const foot = sc.footer ? "<div class='ou-foot'>" + sc.footer.map((f, i) => "<div class='fitem'>" + (f.logo ? "<img class='flogo' src='" + f.logo + "' alt=''>" : "<div class='dot'>" + esc(f.mark || "U") + "</div>") + "<div>" + esc(f.name) + "<small>" + esc(f.sub || "") + "</small></div></div>" + (i < sc.footer.length - 1 ? "<div class='fdiv'></div>" : "")).join("") + "</div>" : "";
     root.innerHTML =
       "<div class='ou-title'><div class='t1 runs'></div><div class='ou-sub'>" + esc(sc.subtitle).replace(/\n/g, "<br>") + "</div>" +
-      "<div class='ou-authors'>" + (sc.authors || []).map((a) => "<span>" + esc(a) + "</span>").join("<span class='sl'>/</span>") + "</div></div>" +
+      "<div class='ou-authors'>" + (sc.authors || []).map((a) => "<span>" + fmtName(a) + "</span>").join("") + "</div>" +
+      (sc.affiliations && sc.affiliations.length ? "<div class='ou-affil'>" + sc.affiliations.map((a) => "<span>" + esc(a) + "</span>").join("") + "</div>" : "") +
+      (sc.legend && sc.legend.length ? "<div class='ou-legend'>" + sc.legend.map((a) => "<span>" + esc(a) + "</span>").join("") + "</div>" : "") +
+      "</div>" +
       "<div class='ou-qr'>" + qrs + "</div>" +
       "<div class='ou-tricolor'><i style='background:var(--green)'></i><i style='background:var(--gold-d)'></i><i style='background:var(--red-d)'></i></div>" + foot;
     const words = buildRuns($(".ou-title .t1", root), sc.title);
     if (sc.titlePx) $(".ou-title .t1", root).style.fontSize = sc.titlePx + "px";
     const sub = $(".ou-sub", root), authors = $(".ou-authors", root);
     const qrEls = Array.from(root.querySelectorAll(".ou-q")), tri = $(".ou-tricolor", root), footEl = $(".ou-foot", root);
+    const affil = $(".ou-affil", root), legend = $(".ou-legend", root);
     return {
       root,
       update(lt) {
         revealWords(words, lt, 0.1, { stagger: 0.055, dur: 0.55 });
         revealEl(sub, lt, 0.55, 0.5, 14);
         revealEl(authors, lt, 0.85, 0.5, 12);
+        if (affil) revealEl(affil, lt, 1.02, 0.5, 10);
+        if (legend) revealEl(legend, lt, 1.16, 0.5, 10);
         qrEls.forEach((q, i) => {
           const e = easeOut(seg(lt, 0.4 + i * 0.16, 0.6));
           q.style.opacity = e.toFixed(3);
           q.style.transform = "translateY(" + (22 * (1 - e)).toFixed(2) + "px) scale(" + (0.96 + 0.04 * e).toFixed(3) + ")";
         });
         tri.style.opacity = easeOut(seg(lt, 1.1, 0.5)).toFixed(3);
-        if (footEl) { const e = easeOut(seg(lt, 0.3, 0.6)); footEl.style.transform = "translateY(" + (40 * (1 - e)).toFixed(2) + "px)"; footEl.style.opacity = e.toFixed(3); }
+        if (footEl) { const e = easeOut(seg(lt, 0.08, 0.36)); footEl.style.transform = "translateY(" + (40 * (1 - e)).toFixed(2) + "px)"; footEl.style.opacity = e.toFixed(3); }
       },
     };
   };

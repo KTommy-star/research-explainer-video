@@ -165,3 +165,18 @@ Theme-aware animated SVG casts for `chapter.art` and `hero.art` (zero assets; co
 - `paper.stats[].d` (decimal places, e.g. 8.5) and `paper/outro.titlePx` (font-size override for long official titles; serif accent scales with `0.98em`).
 - `builtin:motif:*` support `motifLabels:[{t,x,y,size}]` in SVG coordinates (e.g. branch: Pre-commitment/Commit/Defer; flow: State/Act/Defer/Gate).
 - `render.py` preference: `$FFMPEG` → imageio-ffmpeg (libx264, H.264 High, bt709 x264 params) → PATH/Homebrew → bilibili → Downie → Trae; requires `image2pipe`; audio input gets `-ss` with `--start`.
+
+## 10. Optional craft fields (v3.8 — observed in frame-level craft of the reference grammar)
+
+All fields below are optional and back-compatible; the 9-template fixture (`storyboard.templates.test.json`) exercises every one.
+
+| Field | Where | Effect |
+|---|---|---|
+| `phases[].subtitle` | hero | String or run list under the title, above the keyword row: 40 px / 1.26, max-width 780 px (revealed at +0.44 s after the phase starts). |
+| `phases[].wires:[{l,c}]` | hero | 2–4 branch connectors drawn from the subject (origin 1118, 560) to labelled endpoints (x = 1584, 176 px apart) with a ring + dot and a 30 px mono label. Each wire draws in 0.7 s starting at 0.62 s, then +0.2 s per wire; when `wires` is present the phase's `keywords` row is not rendered. Designed for hero art whose subject sits on the right. |
+| `"Name^{1,2}"` / `"Name^1"` | `paper.authors`, `outro.authors` | Superscript markers (0.5 em, raised). Authors sit in a flex gap (26 px paper / 24 px outro) — no slash separators. |
+| `watermark` | paper | Big faint serif numeral bottom-left (300 px, 7 % ink, z behind the copy) — e.g. the chapter index `"02"`. |
+| `gauge.note` | gauge | Short caption inside the ring under `n / max` (22 px, max 330 px wide). The unit of `stat` now sits inline to the right of the big value. |
+| `captions:[{at,text}]` | fork, lanes | Sequence of caption bars: each fades in at `at`, the previous one fades out when the next arrives (single `caption` / `captionAt` still works). |
+| `axis:{start,end}` | lanes | Thin vertical rules at the first and last step column, top mono labels (e.g. `"START CLOCK"` / `"DEADLINE"`) and ring end-points on every lane. |
+| `affiliations[]`, `legend[]` | outro | Affiliation line (22 px, gaps 34 px) and footnote legend (22 px, `·` separated) under the authors. |
