@@ -6,6 +6,7 @@
 <title>Research Explainer Video — 把一篇论文做成一支科研宣传片</title>
 <meta name="description" content="research-explainer-video：一个装在本地 Agent 里的独立 Skill。给一篇论文（PDF 或 LaTeX 任一）+ 仓库/README + 网站，产出 1920×1080@60fps 的 2–3 分钟科研宣传片；配色、母题、分镜、旁白与配乐由论文自己推导，交付前过五道闸。">
 <link rel="canonical" href="https://ktommy-star.github.io/research-explainer-video/">
+<link rel="icon" type="image/svg+xml" href="film.svg">
 <meta name="theme-color" content="#f7f5f0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Research Explainer Video — 把一篇论文做成一支科研宣传片">
@@ -50,6 +51,14 @@ nav.top .brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:1
 nav.top a{padding:6px 2px;color:var(--muted);text-decoration:none;font-size:14.5px}
 nav.top a:hover{color:var(--ink)}
 nav.top a.active{color:var(--ink);font-weight:600}
+nav.top .tool-entry{font-weight:700;color:var(--sky);margin-left:auto}
+@media (max-width:800px){
+  nav.top{position:static}
+  nav.top .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto;gap:0;padding-block:8px}
+  nav.top a{font-size:13px;text-align:center;padding-block:8px}
+  nav.top .brand{grid-column:span 3;text-align:left;font-size:clamp(13px,4vw,15px)}
+  nav.top .tool-entry{text-align:right}
+}
 
 /* hero */
 header.hero{padding:58px 0 18px;text-align:center}
@@ -109,7 +118,7 @@ ul.clean li{margin:6px 0}
 .films{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media (max-width:860px){ .films{grid-template-columns:1fr} }
 .film{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-.film img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0b1018}
+.film img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0b1018}
 .film .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .film h3{margin:0;font-size:18px}
 .film p{margin:0;color:var(--muted);font-size:14.5px}
@@ -117,7 +126,7 @@ ul.clean li{margin:6px 0}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
 @media (max-width:860px){ .gallery{grid-template-columns:repeat(2,1fr)} }
 .gallery figure{margin:0}
-.gallery img{display:block;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+.gallery img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
 .gallery figcaption{font-size:13px;color:var(--muted);margin-top:6px}
 
 /* repo map */
@@ -167,6 +176,7 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
 <nav class="top" aria-label="页面章节">
   <div class="wrap">
     <a class="brand" href="#top">Research Explainer Video</a>
+    <a class="tool-entry" href="tool/">在线使用 ↗</a>
     <a href="#capabilities">能力</a>
     <a href="#pipeline">流水线</a>
     <a href="#grammar">镜头</a>
@@ -185,7 +195,8 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
     <p class="tagline">给任意论文（PDF <b>或</b> LaTeX，给一个即可）加上仓库与网站，产出一支 2–3 分钟的 1920×1080@60fps 成片：配色、母题、分镜、旁白与配乐都由论文自己长出来，交付前过五道闸。</p>
     <p class="byline">KTommy-star · MIT · SKILL.md + 10 本手册 + 18 个工具 + 公开成片</p>
     <div class="actions">
-      <a class="btn primary" href="https://github.com/KTommy-star/research-explainer-video">GitHub 仓库</a>
+      <a class="btn primary" href="tool/">在线制作视频 →</a>
+      <a class="btn" href="https://github.com/KTommy-star/research-explainer-video">GitHub 仓库</a>
       <a class="btn" href="#quickstart">快速开始</a>
       <a class="btn" href="#films">看真实成片</a>
       <a class="btn" href="https://github.com/KTommy-star/research-explainer-video/blob/main/references/08-paper-agnostic-understanding.md">语义理解手册</a>
@@ -482,7 +493,7 @@ python assets/template/tools/pipeline.py full --storyboard &lt;project&gt;/story
     <p class="lede">仓库 <code>examples/</code> 里有两个可运行示例：一篇<b>第三方公开论文</b>的 150 s 成片项目（含分镜、证据台账、论文摘要与 QA 日志），以及一个<b>合成的 21 s starter demo</b>。下图均为成片画面。</p>
     <div class="films" style="grid-template-columns:repeat(2,1fr)">
       <article class="film" data-reveal>
-        <img src="assets/softlimb_hero.jpg" alt="SoftLimb 成片第 2.6 秒真实帧：暖灯下的拾取式软体机械臂原型，暗场标题“No pump. No motor. Just heat?”">
+        <img loading="lazy" decoding="async" width="960" height="540" src="assets/softlimb_hero.jpg" alt="SoftLimb 成片第 2.6 秒真实帧：暖灯下的拾取式软体机械臂原型，暗场标题“No pump. No motor. Just heat?”">
         <div class="body">
           <h3>SoftLimb · 150 s · 第三方 PDF-only</h3>
           <p>arXiv:2612.25893（金泽大学的公开论文，与作者无关），只给 1 个 PDF：15 镜 · 30 句 · 生成主视觉 + 2 个内置母题 + 真实稿页与图版，配色取自论文自己的热像与原型图。</p>
@@ -494,7 +505,7 @@ python assets/template/tools/pipeline.py full --storyboard &lt;project&gt;/story
         </div>
       </article>
       <article class="film" data-reveal>
-        <img src="assets/demo_hero.jpg" alt="中性 starter demo 第 2.5 秒真实帧：默认蓝色主题下的暗场标题“Any paper. One film.”与内置 flow 母题">
+        <img loading="lazy" decoding="async" width="960" height="540" src="assets/demo_hero.jpg" alt="中性 starter demo 第 2.5 秒真实帧：默认蓝色主题下的暗场标题“Any paper. One film.”与内置 flow 母题">
         <div class="body">
           <h3>Starter demo · 21 s · 合成示例</h3>
           <p><code>assets/template/storyboard.demo.json</code>（虚构样例内容）：4 镜 · 4 句 · 全部使用内置母题（flow / stack / branch）与中性默认主题，<b>零图片素材</b>；outro 二维码指向本仓库。</p>
@@ -507,12 +518,12 @@ python assets/template/tools/pipeline.py full --storyboard &lt;project&gt;/story
       </article>
     </div>
     <div class="gallery">
-      <figure data-reveal><img src="assets/softlimb_chart.jpg" alt="SoftLimb 成片 63 s 真实帧：亮场图表“Does a thicker pouch expand more?”，柱值 8.5 mm 与 4.5 mm"><figcaption>SoftLimb · 63 s · 亮场图表（报告值，带口径）</figcaption></figure>
-      <figure data-reveal><img src="assets/softlimb_hero.jpg" alt="SoftLimb 成片开场真实帧"><figcaption>SoftLimb · 2.6 s · 暗场开场</figcaption></figure>
-      <figure data-reveal><img src="assets/demo_chapter.jpg" alt="starter demo 第 8.6 秒真实帧：章节镜头“Paper, repo, site.”，节点链 01/02/03"><figcaption>Starter demo · 8.6 s · 章节镜头 + 节点链</figcaption></figure>
-      <figure data-reveal><img src="assets/demo_hero.jpg" alt="starter demo 开场真实帧"><figcaption>Starter demo · 2.5 s · 暗场开场（builtin flow）</figcaption></figure>
-      <figure data-reveal><img src="assets/demo_branch.jpg" alt="starter demo 第 13.4 秒真实帧：第二章节“Branch the story.”与 branch 母题"><figcaption>Starter demo · 13.4 s · 闪白转场后的第二章节</figcaption></figure>
-      <figure data-reveal><img src="assets/demo_outro.jpg" alt="starter demo 第 19.2 秒真实帧：亮场片尾卡“Your paper. Your film.”与仓库二维码"><figcaption>Starter demo · 19.2 s · 亮场片尾 + QR</figcaption></figure>
+      <figure data-reveal><img loading="lazy" decoding="async" width="960" height="540" src="assets/softlimb_chart.jpg" alt="SoftLimb 成片 63 s 真实帧：亮场图表“Does a thicker pouch expand more?”，柱值 8.5 mm 与 4.5 mm"><figcaption>SoftLimb · 63 s · 亮场图表（报告值，带口径）</figcaption></figure>
+      <figure data-reveal><img loading="lazy" decoding="async" width="960" height="540" src="assets/softlimb_hero.jpg" alt="SoftLimb 成片开场真实帧"><figcaption>SoftLimb · 2.6 s · 暗场开场</figcaption></figure>
+      <figure data-reveal><img loading="lazy" decoding="async" width="960" height="540" src="assets/demo_chapter.jpg" alt="starter demo 第 8.6 秒真实帧：章节镜头“Paper, repo, site.”，节点链 01/02/03"><figcaption>Starter demo · 8.6 s · 章节镜头 + 节点链</figcaption></figure>
+      <figure data-reveal><img loading="lazy" decoding="async" width="960" height="540" src="assets/demo_hero.jpg" alt="starter demo 开场真实帧"><figcaption>Starter demo · 2.5 s · 暗场开场（builtin flow）</figcaption></figure>
+      <figure data-reveal><img loading="lazy" decoding="async" width="960" height="540" src="assets/demo_branch.jpg" alt="starter demo 第 13.4 秒真实帧：第二章节“Branch the story.”与 branch 母题"><figcaption>Starter demo · 13.4 s · 闪白转场后的第二章节</figcaption></figure>
+      <figure data-reveal><img loading="lazy" decoding="async" width="960" height="540" src="assets/demo_outro.jpg" alt="starter demo 第 19.2 秒真实帧：亮场片尾卡“Your paper. Your film.”与仓库二维码"><figcaption>Starter demo · 19.2 s · 亮场片尾 + QR</figcaption></figure>
     </div>
   </div>
 </section>

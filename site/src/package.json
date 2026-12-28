@@ -1,0 +1,14 @@
+{
+  "name": "research-explainer-video-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node vendor.mjs"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "6.5.438",
+    "fflate": "0.8.4",
+    "mediabunny": "1.66.8",
+    "esbuild": "0.28.2"
+  }
+}

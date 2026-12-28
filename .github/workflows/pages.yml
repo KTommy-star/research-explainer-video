@@ -22,6 +22,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Prepare same-origin browser dependencies
+        working-directory: site/src
+        run: |
+          npm ci --ignore-scripts --no-fund --no-audit
+          npm run build
+          node --test tool.test.mjs
+      - name: Assemble artwork and check generated page
+        run: |
+          python3 site/src/build_site.py
+          git diff --exit-code -- site/index.html
 
       - name: Publish site/ to gh-pages
         env:

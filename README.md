@@ -25,6 +25,8 @@
 
 ---
 
+**[在浏览器中在线制作视频 →](https://ktommy-star.github.io/research-explainer-video/tool/)**　导入论文或讲稿，编辑分镜与字幕，在浏览器预览并导出影片。文件由当前设备处理，无需登录。
+
 ## What it is · 这是什么
 
 > **TL;DR** — 给一篇论文（PDF **或** LaTeX 任一）+ 仓库 / README + 网站，运行 `python tools/pipeline.py full --storyboard storyboard.json` 即可出片：生成语音并自动排程 → 混音 → 四道预检 → 自动分块渲染 → 质量闸 → 接触表 / 评审包 / 海报。成片 1920×1080@60fps、H.264 **High** + AAC 立体声、−14 LUFS，时长 2:00–2:30（另有 90 / 60 / 30 s 剪辑版）。

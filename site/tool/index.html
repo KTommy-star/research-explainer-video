@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN" data-key="rev-theme">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="把论文或讲稿拆成镜头，调整字幕和节奏，直接导出视频。文件仅在浏览器内处理。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>科研短片剪辑台 · research-explainer-video</title>
+  <link rel="icon" href="../film.svg">
+  <link rel="canonical" href="https://ktommy-star.github.io/research-explainer-video/tool/">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="tool.css">
+  <link rel="modulepreload" href="ui.js">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到工具</a>
+  <header><div class="wrap bar">
+    <a href="../" class="brand" title="返回项目主页"><img src="../film.svg" alt="" width="29" height="29">research-explainer-video</a>
+    <nav aria-label="项目导航"><a href="../">项目主页</a><a class="home" href="https://ktommy-star.github.io/personal-website-tomphie/notes/#skills">更多工具</a><button type="button" id="theme">自动</button></nav>
+  </div></header>
+  <main class="wrap" id="main">
+    <div class="intro">
+      <div><h1>科研短片剪辑台</h1><p>把论文或讲稿拆成镜头，调整字幕和节奏，直接导出视频。</p></div>
+      <span class="local"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg>文件仅在本机处理</span>
+    </div>
+    <noscript>请在浏览器启用 JavaScript 以使用此工具。</noscript>
+    <div class="toolbar panel between">
+      <div class="row">
+        <label class="button primary">导入资料<input id="paper" class="sr-only" type="file" accept=".pdf,.tex,.txt,.md,.zip"></label>
+        <button id="paste" aria-expanded="false" aria-controls="script">粘贴讲稿</button>
+        <button id="demo">示例</button>
+      </div>
+      <div class="row">
+        <select id="quality" aria-label="视频分辨率和帧率">
+          <option value="720-30">720p · 30 fps</option>
+          <option value="1080-30">1080p · 30 fps</option>
+          <option value="1080-60">1080p · 60 fps</option>
+        </select>
+        <button id="export" class="primary">导出视频 ↓</button>
+      </div>
+    </div>
+    <section class="panel stack" id="script" hidden>
+      <div class="between"><h2>从讲稿开始</h2><button id="close" class="small">收起</button></div>
+      <label>影片标题<input type="text" id="name" maxlength="140" placeholder="输入论文题目或短片标题"></label>
+      <label>摘要或讲稿<textarea id="copy" rows="6" maxlength="24000" placeholder="粘贴正文，或按段落组织镜头。也可以使用「标题 | 旁白」逐行指定镜头。"></textarea></label>
+      <div class="between">
+        <span class="hint" id="sourceInfo">按原句切分，不补写结论。生成后会替换当前分镜。</span>
+        <button id="generate" class="primary">生成分镜</button>
+      </div>
+    </section>
+    <p class="hint" id="feedback" role="status">可拖入 PDF、LaTeX、TXT、Markdown 或本工具的工程 ZIP。点击播放预览示例。</p>
+    <div id="work">
+      <section class="stack">
+        <div class="monitor">
+          <canvas id="preview" width="1280" height="720" aria-label="影片画面预览"></canvas>
+          <div class="transport">
+            <button id="play" title="播放或暂停（空格）" aria-label="播放">
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M5 2 18 10 5 18Z"/></svg>
+            </button>
+            <span id="clock" class="mono">00:00.0</span>
+            <input type="range" id="scrub" min="0" max="10" step="0.01" value="0" aria-label="播放进度">
+            <span id="total" class="mono">00:00.0</span>
+            <button id="still" title="下载当前帧 PNG" aria-label="下载当前帧 PNG">
+              <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" width="19" height="19" aria-hidden="true"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
+            </button>
+          </div>
+        </div>
+        <section class="panel stack reel">
+          <div class="between">
+            <h2>分镜 <span class="mono" id="count"></span></h2>
+            <div class="row">
+              <button id="previous" class="small" aria-label="将此镜头前移">← 前移</button>
+              <button id="next" class="small" aria-label="将此镜头后移">后移 →</button>
+              <button id="add" class="small">＋ 镜头</button>
+            </div>
+          </div>
+          <div class="rail"><div id="clips" role="group" aria-label="分镜时间线"></div></div>
+          <div class="between">
+            <div class="row" id="audioRow">
+              <label class="button small">导入旁白<input id="voice" class="sr-only" type="file" accept="audio/wav,audio/mpeg,audio/mp4,audio/ogg,audio/webm,.m4a,.wav,.mp3"></label>
+              <span class="hint" id="audioInfo">无音轨</span>
+              <button id="removeAudio" class="small" hidden>移除</button>
+            </div>
+            <div class="row">
+              <button class="small" id="captions">字幕 SRT ↓</button>
+              <button class="small" id="project">工程 ZIP ↓</button>
+            </div>
+          </div>
+        </section>
+      </section>
+      <aside class="panel stack inspector">
+        <div class="between"><h2 id="current">镜头 01</h2><button id="delete" class="small">删除镜头</button></div>
+        <label>画面标题<input type="text" id="title" maxlength="140"></label>
+        <label>旁白与字幕<textarea id="caption" rows="4" maxlength="330"></textarea></label>
+        <div class="between">
+          <span class="hint" id="pace"></span>
+          <button id="auto" class="small">匹配阅读时长</button>
+        </div>
+        <div class="fields">
+          <label>时长 / 秒<input type="number" min="1" max="30" step="0.1" id="seconds"></label>
+          <label>转场<select id="transition"><option value="cut">直切</option><option value="curtain">开幕</option><option value="whip">横移</option></select></label>
+          <label>画面<select id="motif"><option value="lens">聚焦</option><option value="stack">堆叠</option><option value="flow">流动</option><option value="branch">分支</option><option value="grid">矩阵</option></select></label>
+          <label>底色<select id="mode"><option value="dark">深色</option><option value="light">浅色</option></select></label>
+        </div>
+        <div class="row">
+          <label class="button small">插入原图<input type="file" class="sr-only" id="image" accept="image/png,image/jpeg,image/webp"></label>
+          <button id="pdfPage" class="small" hidden>选论文页</button>
+          <span class="hint" id="imageInfo">PNG / JPG / WebP</span>
+          <button class="small" id="removeImage" hidden>移除原图</button>
+        </div>
+        <div id="choosePage" class="row" hidden>
+          <input id="page" type="number" value="1" min="1" step="1" aria-label="PDF 页码">
+          <button id="usePage" class="small">插入这一页</button>
+        </div>
+        <hr>
+        <details>
+          <summary>核对来源 <span class="hint" id="hint"></span></summary>
+          <label>原文摘录或出处<textarea id="evidence" rows="4" maxlength="2400"></textarea></label>
+          <p class="hint">仅比对数字与摘录，语义、单位和结论仍需人工确认。摘录只会保存在工程中。</p>
+        </details>
+      </aside>
+    </div>
+    <div id="progress" class="panel" hidden>
+      <div class="between"><span id="progressText" role="status"></span><button id="cancel" class="small">取消</button></div>
+      <progress max="1" value="0" id="bar" aria-label="视频编码进度"></progress>
+    </div>
+    <details class="help"><summary>支持的资料与导出格式</summary>
+      <p>PDF 读取前 12 页文字层，优先选摘要。LaTeX 读取主文件标题、摘要与正文。长文先取开头的完整句子，请在生成分镜前核对选段。可用「标题 | 旁白」单独指定镜头。最多 24 个镜头，总长 180 秒。</p>
+      <p>视频默认无声，可加入一条自己有权使用的旁白，从零点开始，超出影片的部分会截断。字幕直接呈现在画面中，也可单独下载 SRT。建议使用近期的桌面版 Chrome 或 Edge，优先导出 MP4，其次为 WebM。高帧率需要更多内存。</p>
+      <p>工程 ZIP 包含可重新导入的剪辑数据、素材、已选旁白、核对表、封面及适合本地 Skill 继续编辑的 storyboard.json。原始论文不会自动打包。分享前请检查摘录与素材是否可公开。</p>
+    </details>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/KTommy-star/research-explainer-video">GitHub 源码 ↗</a>
+    <a href="vendor/licenses.txt" target="_blank" rel="noopener">组件许可</a>
+    <span>Tomphie</span>
+  </footer>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
