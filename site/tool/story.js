@@ -63,7 +63,14 @@ function splitLong(text, limit = 84) {
       if (/\s/.test(ch)) space = i
       if (/[，、。！？；：,;!?]/.test(ch)) punct = i
     }
-    if (i < rest.length) i = punct >= i * 0.45 ? punct : space || i
+    if (i < rest.length) {
+      const chunk = rest.slice(0, i)
+      const clause = [...chunk.matchAll(/\s+(?=(?:and|but|or|including|which|that|with|for)\s)/gi)]
+        .filter((m) => m.index > i * 0.35 && rest.length - m.index < limit)
+        .sort((a, b) => Math.abs(a.index - rest.length / 2) - Math.abs(b.index - rest.length / 2))[0]
+      if (punct >= i * 0.35 && rest.length - punct >= 22) i = punct
+      else i = clause?.index || space || i
+    }
     parts.push(rest.slice(0, i).trim())
     rest = rest.slice(i).trim()
   }
@@ -83,8 +90,19 @@ export function draft(name, source) {
   let limited = false,
     heading = ''
   function add(label, text, quote) {
+    // Remove leading connective words from the display heading only.
+    // The full sentence remains available as evidence in every split shot.
+    const clean = text
+      .replace(/\s+(?:see |at )?\([^()]*\b(?:19|20)\d\d[a-z]?\)/g, '')
+      .replace(/^(?:(?:but|and|also|including|for|with|or|that|which)\s+)+/i, '')
+      .replace(/[.。]$/, '')
+    const phrase = clean.split(/[，：。！？,;:!?]/)[0] || text
+    const lead = splitLong(phrase, 46)[0]
     const title =
-      label || heading || (shots.length === 0 && name.trim()) || text.split(/[，：。！？,;:!?]/)[0] || text
+      label ||
+      heading ||
+      (shots.length === 0 && name.trim()) ||
+      (lead.length < phrase.length ? lead + '…' : lead)
     const shot = makeShot(shots.length, String(title).slice(0, 140), text, quote.slice(0, 2400))
     if (shots.length >= maxShots || duration(shots) + shot.seconds > maxTime) {
       limited = true

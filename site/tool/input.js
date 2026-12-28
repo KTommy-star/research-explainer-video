@@ -9,11 +9,13 @@ function section(text) {
 export async function contents(file) {
   if (/\.pdf$/i.test(file.name)) {
     const { readPaper } = await import('./paper.js')
-    const { title, abstract, text } = await readPaper(file)
+    const { title, abstract, text, page, checkEnd, section: label } = await readPaper(file)
     return {
       title,
       text: abstract || section(text),
-      note: abstract ? 'PDF 摘要' : 'PDF 文字层，最多前 12 页',
+      note: abstract
+        ? '第 ' + page + ' 页 · ' + label + (checkEnd ? '，摘要结尾可能不完整，请对照下页补齐。' : '')
+        : '未定位摘要，已取前 12 页以内的文字，请先删去页眉和作者信息',
       pdf: file,
     }
   }
